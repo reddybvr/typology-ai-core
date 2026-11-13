@@ -1,0 +1,182 @@
+# PM Context — Typology AI Core
+
+**Purpose of this document:** A single working reference for the project manager — the architectural decisions already resolved, the open questions still outstanding, the C-suite pressure points to expect, and the governance frameworks needing alignment.
+
+**Document type:** PM Context
+**Version:** 0.3
+**Last updated:** 2026-11-07
+**Owner:** PM
+**Depends on / cross-referenced by:** Project Charter, Project Initiation Document, MVP Definition, Project Playbook, High-Level Design V2, AI SDLC Build Phase
+
+---
+
+#### 0. Document Status & Source of Truth
+
+This document is designated the **source of truth for shared facts** across the Typology AI Core document set — architectural decisions, open decisions, financial framing, and stakeholder positioning. The Charter, Project Initiation Document, MVP Definition, Playbook and High-Level Design each restate relevant facts for their own audience, but where a shared fact changes (e.g., an architectural decision resolves, an open item closes, a guardrail is revised), it should be updated here first, logged in the Change Log below, then propagated to the other documents per their "Depends on" listings.
+
+The decisions recorded in version 0.2 come from the architecture and MVP review, captured in **Typology AI Core — Review Findings and Agreed Decisions** (31 Oct 2026).
+
+##### Change Log
+
+| **Date** | **Doc changed** | **Section** | **Change** | **Updated by** |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-11-07 | Document set | New file | Added sprint_changelog_template.md (v1.0), built from AI SDLC §12: what must be logged, entry form and the six required columns; audit Finding ID recorded in Description; README lists it | PM |
+| 2026-11-07 | Document set | New file | Added sprint_retrospective_template.md (v1.0), built from AI SDLC §11, §14 and §16 (G7), with an evidence column per question; README lists it | PM |
+| 2026-11-07 | Document set | New files | Added sprint_spec_audit_template.md and sprint_audit_report_template.md (v1.0), built from AI SDLC §2, §7, §9, §13 and §16; README lists them | PM |
+| 2026-11-07 | AI SDLC | §7, §9 | Version 0.5. Audit weights: Responsible AI / guardrails added (10); Observability 10 → 5 (Phase 1 uses PostgreSQL traces only); AI governance 10 → 5 (MRM not in Phase 1); total stays 100. Code Quality removed from the §9 audit structure (covered by Security, Testing and static analysis at VERIFY); §9 now has eleven parts matching §7 | PM |
+| 2026-11-07 | AI SDLC | §17 (new), §18 | Version 0.4. Added Definition of Done (§17): nine steps (analysis, plan review, development, verification, testing, independent review, evidence and documentation, acceptance, close), each pointing to the section that defines it; no new steps. Final Build-Phase Principle renumbered §18 | PM |
+| 2026-11-07 | AI SDLC | §16 (new), §1, §5, §7, §15, §17 | Version 0.3. Added Stage Gates and Remediation (§16): gates G0–G7 with approver and return point on failure; project mandatory controls taken from MVP §2 and §8; remediation rules (return to the stage where the fault started, change log entry, re-scope after two FAILs). Audit starts only after G4; §15 checklist completed at G4 and added to the auditor's inputs. Final Build-Phase Principle renumbered §17 | PM |
+| 2026-11-07 | Document set | New file | Added sprint_comprehension_grid_template.md (v1.0): readiness checks, understanding check and sign-off, used at the start of each sprint (gate G0) | PM |
+| 2026-11-07 | PM Context, README | Header, §2, document set | Version 0.3; change log and open decisions updated; README lists the comprehension grid template | PM |
+| 2026-10-31 | All docs | Header | Version 0.2; review decisions applied across the set; HLD V2 added to the document set | PM |
+| 2026-10-31 | PM Context | §1.6 | Added Phase 1 scope decisions from the architecture/MVP review | PM |
+| 2026-10-31 | Charter, MVP, Playbook, HLD | Disposition | Phase 1 is recommendation only: every alert is scored and dispositioned as FP / Medium / Escalate; nothing is closed; all alerts go to analysts. Auto-close only after validation and MRM sign-off | PM |
+| 2026-10-31 | Playbook, MVP, HLD | Routing | Two score thresholds set by the AML SME; six-rule routing order (red flag > evidence failure > partial match > score band) | PM |
+| 2026-10-31 | Charter, Playbook, MVP, HLD | Fail-safe | Evidence-completeness check added; any step failure or incomplete evidence → Medium (Hold) with error reason, never FP | PM |
+| 2026-10-31 | Charter, PID, MVP, Playbook, HLD | Ingestion | Kafka removed from Phase 1. Existing process loads alerts into the DB; a new monthly batch job starts the agentic process | PM |
+| 2026-10-31 | Charter, Playbook, MVP, HLD | Secure Enclave | Hit/No Hit replaced by match score, match type, list name and list version; strong → Escalate, partial → Medium, weak → no flag. Phase 1 lists: free public sanctions files; PEP and adverse media from AML SME test entries; no paid sources | PM |
+| 2026-10-31 | PM Context §1.1, Playbook, HLD | Tokenization | Review gaps accepted (priority P0): keys removed from AlertState; enclave fetches raw identity itself; HMAC linking token plus encrypted ID; KMS permissions by role; audit-logged reveal for L1 and L2 | PM |
+| 2026-10-31 | MVP, Playbook, HLD | Data Researcher | Fixed, versioned evidence playbooks per alert type, owned by the AML SME; no LLM-driven tool selection | PM |
+| 2026-10-31 | MVP, Playbook, HLD | Narrative | Placeholders for all facts; 8 deterministic grounding checks; three configurable templates (one per disposition); template fallback instead of halting | PM |
+| 2026-10-31 | MVP, Playbook | Prompt injection | Source text passed as delimited data; free text minimized; instruction-like content flagged; injection cases in the evaluation harness | PM |
+| 2026-10-31 | PID, MVP, Playbook, HLD | Persistence & observability | Phase 1 uses PostgreSQL only, including step-level traces; Langfuse / OpenTelemetry deferred to Phase 2. Hot-storage open item closed | PM |
+| 2026-10-31 | PID, MVP, Playbook, HLD | Retention | 90-day retention in Phase 1; evidence hash saved at decision time. Long-term retention to be reviewed before production | PM |
+| 2026-10-31 | Charter, PID, MVP | Versions | Scorer, ruleset, playbook, prompt, template, LLM model, watchlist date and pipeline versions recorded on every decision | PM |
+| 2026-10-31 | MVP, PID | LLM access | Phase 1 narrative starts on synthetic / de-identified data with a sandbox LLM behind the model port; real data only after VPC + DPA | PM |
+| 2026-10-31 | Charter, PID | KPIs | KPIs restated by stage: Phase 1 pipeline quality, Phase 1 validation, after auto-close | PM |
+| 2026-10-31 | PID, Charter | MRM | MRM engagement moved from "ahead of Phase 2" to "before auto-close"; not engaged in Phase 1 | PM |
+| 2026-10-31 | PID, MVP, HLD | pgvector | pgvector and semantic similarity out of Phase 1; Phase 3 | PM |
+| 2026-10-31 | PID | Regulatory clock | Alert aging and SAR timelines handled by existing functionality outside the agentic process | PM |
+| 2026-10-31 | MVP, PID | Milestones | Phase 1 milestones M0–M5 defined; golden alert data prepared by the AML SME before each feature is coded (M1) | PM |
+| 2026-10-31 | README | Document set | Filenames corrected; AI SDLC and HLD V2 added | PM |
+| 2026-09-11 | MVP | §5 | Resolved Step 6 (Narrative Generator) dual-ownership — split into orchestration integration (Backend/Orchestration Engineer) vs. prompt/schema design (Agent/Integration Engineer) | PM |
+| 2026-09-11 | All 5 docs | Header | Added version, last-updated date, owner, and cross-reference metadata | PM |
+| 2026-09-11 | Charter, PID | Risk registers | Added L1 analyst adoption/workforce-impact risk + mitigation | PM |
+| 2026-09-11 | Playbook | §2 | Added Phase 2 placeholder for L2 narration-sufficiency retry-cap fallback (routes to senior human reviewer queue) | PM |
+| 2026-09-11 | All 5 docs | Various | Expanded acronyms (DPA, VPC, PII, SAR) on first use; added glossary pointer to Playbook §9 | PM |
+| 2026-09-11 | Charter | Top | Added executive summary lead-in, sourced from talking points in this document (§5) | PM |
+
+---
+
+#### 1. Architectural Decision Log
+
+##### 1.1 The PII Tokenization Paradox — RESOLVED (revised 2026-10-31)
+
+**The conflict:** Early claims that PII is masked before any evidence enters the workflow conflicted with watchlist-screening steps requiring checks against real customer identity.
+
+**The resolution — Secure Enclave pattern:**
+1. **Identity retrieval inside the enclave** — The Data Researcher sends **only the customer ID** to the enclave. The enclave fetches name, date of birth and address itself, over a dedicated read-only route to the customer system. Raw PII never passes through an AI component.
+2. **Watchlist Execution** — Inside the enclave, raw PII is screened against the watchlists (Phase 1: free public sanctions files; PEP and adverse media from AML SME test entries).
+3. **Match result** — The enclave returns match score, match type (exact / fuzzy / alias / transliteration), list name and list version — not a bare Hit/No Hit.
+4. **Tokenization & handoff** — The enclave produces two values per customer and returns them with the match result:
+   - **Linking token:** a keyed hash (HMAC) of the customer ID — the same every time, so alerts for one customer link together.
+   - **Encrypted ID:** used only to reveal identity to an authorized person.
+5. **Memory wiping** — Raw PII is zeroed in memory after each check; short-lived containers; no disk, swap or logs.
+
+**Key management and reveal (agreed 2026-10-31, priority P0/P1):**
+- Encryption and decryption keys **never leave KMS**; AlertState and the database carry only the encrypted ID and its `key_id`.
+- KMS permissions by role, enforced in the KMS key policy: enclave — encrypt and hash only; re-link service — decrypt only; agents, LLM and logs — no KMS access.
+- A dedicated **re-link service** is the only path from token back to identity: role-based reveal for **L1 and L2 analysts**, on demand, one alert at a time, never available to AI components. Every reveal is logged in `pii_reveal_log` (analyst ID, alert ID, timestamp, reason).
+- PII fields inside evidence (counterparty and beneficiary names, account numbers, wire memo content) are defined by the AML SME and Security and masked or tokenized before evidence leaves the Data Researcher.
+- Key rotation and key destruction after retention (P2).
+
+##### 1.2 Buy vs. Build — Competitive Positioning
+
+When evaluating whether to buy an incumbent module (e.g., Verafin's Agentic AML Analyst or NICE Actimize's agentic layer):
+* **Differentiator:** Incumbent agents are often narrow at launch (e.g., structuring-only) and consortium-data-dependent. Typology AI Core is deterministic-core-first with full auditability from day one, rather than a generative layer bolted onto a black-box detection engine.
+* **Auditability:** Vendor black boxes dictate their own audit trails. Own-building ensures the full evidence-to-outcome chain is verifiable for regulator inquiry.
+
+##### 1.3 Vendor Lock-In — Hexagonal Model Integration Layer
+
+To prevent LLM vendor lock-in:
+* **Model Integration Layer (Hexagonal Boundary):** The Orchestrator and specialist agents never call an LLM vendor's SDK directly. They interact through a defined internal interface ("model port"). The underlying provider (Anthropic, OpenAI, Bedrock) sits behind it as a swappable adapter.
+* Swapping providers requires swapping the adapter without touching orchestration, agent logic, prompt handling, or the deterministic core.
+* Phase 1 starts with a sandbox endpoint (or stub adapter) on synthetic / de-identified data; the production adapter is switched in by configuration once the vendor gate clears.
+
+##### 1.4 Security / Network Boundary
+
+* Database sits in a private network segment reachable only from application services; all traffic is TLS-encrypted in transit with encryption at rest.
+* The Secure Enclave operates in an isolated segment with no database access; it returns results to the Data Researcher, which writes the tokenized outcome.
+* **LLM Endpoint Governance:** Vendor selection requires private Virtual Private Cloud (VPC)/tenant hosting and a signed zero-retention Data Processing Agreement (DPA) before customer data touches the system.
+
+##### 1.5 Model Risk Management (MRM) Contingency
+
+* MRM is **not engaged in Phase 1**. MRM is engaged **before auto-close goes live**, and reviews the documented Phase 1 validation (samples, ground truth, results).
+* If MRM requires a formal statistical power analysis rather than SME dataset sign-off, it will be incorporated into the auto-close approval conditions without delaying the Phase 1 build.
+
+##### 1.6 Phase 1 Scope Decisions (from the architecture/MVP review, 2026-10-31)
+
+Phase 1 builds the agentic process only: it scores every alert, recommends a disposition, closes nothing, and sends all alerts to analysts for review. Governance items — MRM, formal sign-offs, baseline capture — move to the review after Phase 1.
+
+| **Area** | **Decision** |
+| :--- | :--- |
+| **Disposition** | Probabilistic score → deterministic disposition. FP → Auto-Close candidate, Medium → Hold, Escalation → Escalate. Two thresholds set by the AML SME (example 0.3 / 0.7). Phase 1 is recommendation only; full automation after a few months of validation and MRM sign-off. |
+| **Routing order** | First match wins: (1) strong watchlist match or known laundering pattern → Escalate; (2) incomplete evidence or failure → Medium; (3) partial watchlist match → Medium; (4) above high threshold → Escalate; (5) between thresholds → Medium; (6) below low threshold, no flags, complete evidence → FP (recommendation only). |
+| **Fail-safe** | Evidence-completeness check; any failure → Medium (Hold) with error reason, never FP; errors flagged on the analyst screen; failure scenarios in the test suite. |
+| **Ingestion** | No Kafka in Phase 1. The existing process loads alerts into the DB; a new monthly batch job picks up newly added alerts and starts the agentic process. |
+| **Evidence** | Fixed, versioned playbooks per alert type, owned by the AML SME; read-only; no LLM-driven tool selection; unknown alert type → Medium. |
+| **Watchlists** | Match score / type / list / version. Free public sanctions files (OFAC SDN, UN, EU, UK HMT) refreshed before each monthly batch; PEP and adverse media from AML SME test entries; no paid sources in Phase 1. |
+| **Narrative** | Three configurable, versioned templates (FP / Medium / Escalate) with alert-type sections; facts via placeholders; 8 grounding checks; template fallback filled from data fields only; narrative never affects score or disposition. |
+| **Prompt injection** | Source text as delimited data; free text minimized; instruction-like content flagged; injection cases in the evaluation harness; LLM has no tools. |
+| **Storage & tracing** | PostgreSQL only, including step-level traces linked by `trace_id`; automated PII scan. Langfuse / OpenTelemetry deferred to Phase 2. |
+| **Retention** | 90 days; evidence hash saved at decision time. Long-term retention reviewed before production. |
+| **Versions** | Scorer, ruleset, playbook, prompt, template, LLM model, watchlist date and pipeline versions on every decision. |
+| **LLM access** | Synthetic / de-identified data with a sandbox LLM behind the model port; real data only after VPC hosting and DPA. |
+| **Evaluation** | Golden alert data prepared by the AML SME before the coding agent starts each feature; the coding agent may read but not change it. |
+| **Deferred** | Analyst action model (Approve / Reject / Correction Directive), auto-close governance, MRM, automation-bias controls (with UI requirements), BRE (Phase 2), Langfuse / OpenTelemetry (Phase 2), pgvector (Phase 3). |
+| **Out of scope** | Regulatory clock — alert aging and SAR deadlines stay in existing functionality. |
+
+---
+
+#### 2. Open Decisions Log
+
+| **Item** | **Status** | **Owner** |
+| :--- | :--- | :--- |
+| **Production risk model** | **Not decided.** Build in-house vs. license from vendor. Phase 1 uses a placeholder scorer (simple weighted formula). | ML/AI Engineer + Architecture |
+| **Hot-storage backend** | **Resolved (2026-10-31).** PostgreSQL is the Phase 1 store for all records and traces. pgvector not used in Phase 1. | Systems/Infra Engineer |
+| **LLM vendor/endpoint** | **Not provisioned.** Evaluating Azure OpenAI vs. Anthropic on AWS Bedrock, pending private hosting + zero-retention DPA. Phase 1 starts on a sandbox endpoint with synthetic data. | CTO/CISO |
+| **BRE timing** | Phase 1 uses fixed, versioned config values (threshold changes logged and approved by the AML SME). Compliance-officer-editable BRE with maker-checker, effective dating, backtesting, role restrictions and rollback is a Phase 2 deliverable. | Backend/Orchestration Engineer |
+| **ROI recognition mechanism** | Reallocating freed-up analyst capacity to L2/backlog clearance rather than headcount attrition. | Finance |
+| **L2 narration-retry exhaustion path** | **Placeholder set (Phase 2).** On second insufficient-narration verdict, route to senior human reviewer queue. Exact routing target, SLA, and `review_status` modeling still open. | Backend/Orchestration Engineer |
+| **Long-term decision record** | **Pending confirmation.** Keep a compact, append-only decision record (about 2–5 KB per alert) for 5–7 years so an alert's score can be answered after the 90-day window. BSA record-keeping generally requires 5 years. | PM + Compliance |
+| **Batch-job safeguards** | **Pending confirmation.** Wait for load completion; status-based control table; each alert processed once; resume after failure; input validation (REJECTED records reported); reconciliation; run notification; controlled reprocessing. | Backend/Orchestration Engineer |
+| **Prompt-injection tools** | **Pending confirmation.** LLM Guard (runtime), Presidio (PII masking and log scanning), garak or promptfoo (testing); all free. | Agent/Integration Engineer |
+| **Phase 1 KPI target owner** | **Open.** Some validation targets say "set with MRM", but MRM is not in Phase 1. Decide whether the AML SME sets Phase 1 targets. | PM + AML SME |
+| **Analyst decision log** | **Open.** Validation, auto-close governance and automation-bias checks need at least a simple log of analyst decisions (alert ID, decision, time taken), while no analyst action model is planned in Phase 1. | PM |
+| **LLM pinning** | **Open.** Pin the LLM model version and set temperature to 0 — recommended, not yet confirmed. | Agent/Integration Engineer |
+| **`screening_result` ownership** | **To confirm.** Proposed: the enclave produces the result and the Data Researcher writes it to AlertState; the Security Engineer owns the enclave build. | Backend/Orchestration Engineer + Security Engineer |
+| **G6 quality-gate approver** | **Open.** AI SDLC §16 requires a named human approver for the Development Quality Gate (G6); no person named yet. | PM / Engineering Lead |
+| **Evidence PII field list** | **Open.** AML SME and Security to define which evidence fields count as PII and are masked before leaving the Data Researcher. | AML SME + Security Engineer |
+
+---
+
+#### 3. Financial Reconciliation Framework
+
+Financial discussions accommodate two viewpoints depending on stakeholder context:
+* **Internal Capacity Model (Phase 1 Focus):** MVP built using reprioritized internal FTE capacity, moving to a variable recurring run cost in Phase 2 scaling with alert volume. Phase 1 uses no paid watchlist sources.
+* **Turnkey / Capitalized Model (Enterprise Focus):** Fully loaded upfront software capitalization offset by multi-year operational efficiencies gained by reallocating L1 analyst capacity to L2 investigations.
+* **Value timing:** Phase 1 value comes from shorter research time per alert (the system pre-researches every alert). Volume reduction (60–80%) arrives only after auto-close is approved.
+
+---
+
+#### 4. Stakeholder Question Map
+
+| **Role** | **Will ask about** | **Where the answer lives** |
+| :--- | :--- | :--- |
+| **CEO** | Urgency, differentiation vs. buy | Charter §2–3, this doc §1.2 |
+| **CFO** | Build/run cost, ROI, headcount, when savings arrive | Project Initiation §7, this doc §3 |
+| **CRO** | Missed-laundering exposure, red-flag override, fail-safe | Charter §8–9, Playbook §5, Q&A |
+| **CCO/MLRO** | Audit trail, retention, BRE governance, dataset sign-off | Playbook §3, §6, this doc §1.5–1.6 |
+| **CTO** | Buy vs. build, vendor lock-in, architecture | This doc §1.2–1.3, HLD V2 |
+| **CISO** | PII handling, keys, reveal controls, network boundary, hosting/DPA | This doc §1.1, §1.4, HLD V2 §5 |
+| **Head of Ops / CRO** | L1 analyst workforce/adoption impact | Charter §11, Project Initiation §8 |
+
+---
+
+#### 5. Recommended One-Line Talking Points
+
+* *"In Phase 1 the system recommends; it never closes. Every alert still goes to an analyst."*
+* *"A wrongly auto-closed alert could mean a missed SAR — that's why any red flag forces escalation, and any system failure goes to Medium, never to False Positive."*
+* *"The LLM never scores and never routes. It writes the explanation after a deterministic rule has already decided — and it never types a number; the facts come straight from the evidence."*
+* *"Raw PII lives in one place for one purpose — the enclave, for the length of a screening check — and nowhere else in the system. Keys never leave KMS."*
+* *"If our LLM vendor changes pricing tomorrow, we swap an adapter, not the pipeline."*
