@@ -21,9 +21,6 @@ The decisions recorded in version 0.2 come from the architecture and MVP review,
 | **Date** | **Doc changed** | **Section** | **Change** | **Updated by** |
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-11-15 | Document set | Rename | Numbered every file in the document set with a reading/execution-order prefix (00_Project-Readme.md through 16_PM-Context.md); all cross-references updated across the set | PM |
-| 2026-11-16 | Document set | Folder rename | `audit/` renamed to `auditor/`; all cross-references and git tracking updated to match | PM |
-| 2026-11-16 | New template | Stage 1 gap | Added `pm/17_sprint_spec_template.md` — Stage 1 had no template for `<SprintID>_spec.md`, only for the audit spec | PM |
-| 2026-11-16 | New template | Stage 8 gap | Added `18_sprint_handshake_template.md` — Stage 8 (Handshake/G8) required confirming every sprint item done or handed off, but had no artifact to record it | PM |
 | 2026-11-14 | Document set | Rename | Renamed sprint_comprehension_grid_template.md to 10_comprehension_grid.md (file is a generic template, not sprint-specific; per-sprint filled artifacts keep the `sprint_<ID>_comprehension_grid.md` name); README and AI SDLC Build Phase updated | PM |
 | 2026-11-07 | Document set | New file | Added 12_sprint_changelog_template.md (v1.0), built from AI SDLC §12: what must be logged, entry form and the six required columns; audit Finding ID recorded in Description; README lists it | PM |
 | 2026-11-07 | Document set | New file | Added 14_sprint_retrospective_template.md (v1.0), built from AI SDLC §11, §14 and §16 (G7), with an evidence column per question; README lists it | PM |
@@ -143,7 +140,7 @@ Phase 1 builds the agentic process only: it scores every alert, recommends a dis
 | **BRE timing** | Phase 1 uses fixed, versioned config values (threshold changes logged and approved by the AML SME). Compliance-officer-editable BRE with maker-checker, effective dating, backtesting, role restrictions and rollback is a Phase 2 deliverable. | Backend/Orchestration Engineer |
 | **ROI recognition mechanism** | Reallocating freed-up analyst capacity to L2/backlog clearance rather than headcount attrition. | Finance |
 | **L2 narration-retry exhaustion path** | **Placeholder set (Phase 2).** On second insufficient-narration verdict, route to senior human reviewer queue. Exact routing target, SLA, and `review_status` modeling still open. | Backend/Orchestration Engineer |
-| **Long-term decision record** | **Pending confirmation.** Keep a compact, append-only decision record (about 2–5 KB per alert) for 5–7 years so an alert's score can be answered after the 90-day window. BSA record-keeping generally requires 5 years. | PM + Compliance |
+| **Long-term decision record** | **Resolved (2026-11-17).** Keep a compact, append-only decision record (about 2–5 KB per alert) for 5–7 years so an alert's score can be answered after the 90-day window. BSA record-keeping generally requires 5 years. | PM + Compliance |
 | **Batch-job safeguards** | **Pending confirmation.** Wait for load completion; status-based control table; each alert processed once; resume after failure; input validation (REJECTED records reported); reconciliation; run notification; controlled reprocessing. | Backend/Orchestration Engineer |
 | **Prompt-injection tools** | **Pending confirmation.** LLM Guard (runtime), Presidio (PII masking and log scanning), garak or promptfoo (testing); all free. | Agent/Integration Engineer |
 | **Phase 1 KPI target owner** | **Open.** Some validation targets say "set with MRM", but MRM is not in Phase 1. Decide whether the AML SME sets Phase 1 targets. | PM + AML SME |
