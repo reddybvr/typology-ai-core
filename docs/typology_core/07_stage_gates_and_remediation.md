@@ -4,7 +4,7 @@
 **Version:** 1.0
 **Last updated:** 2026-11-11
 **Owner:** PM / Engineering Lead
-**Applies to:** every sprint in the AI SDLC build phase (AI_SDLC_Development_Build_Phase.md)
+**Applies to:** every sprint in the AI SDLC build phase ([`06_AI_SDLC_Development_Build_Phase.md`](06_AI_SDLC_Development_Build_Phase.md))
 
 ---
 
@@ -16,7 +16,7 @@ G0 is the sprint entry gate; G1–G8 close their stages (G3 per session). A gate
 | G1 Specification | End of Stage 1 | Specification, audit specification, golden data / harness agreed | Engineering Lead + AML SME | Stage 1 |
 | G2 Plan | End of Stage 2 | Sessions, tasks and concurrence levels approved | Engineering Lead | Stage 2 |
 | G3 Session | End of each session | CONCUR given; VERIFY passed; work committed | Session concurrence owner | Same session |
-| G4 Evaluation | End of Stage 4 | Thresholds met; mandatory controls pass; `build_phase_checklist.md` complete | Evaluation owner | Stage 3 (build fault) or Stage 1 (spec fault) |
+| G4 Evaluation | End of Stage 4 | Thresholds met; mandatory controls pass; [`09_build_phase_checklist.md`](code_builder/09_build_phase_checklist.md) complete | Evaluation owner | Stage 3 (build fault) or Stage 1 (spec fault) |
 | G5 Audit | End of Stage 5 | AI SDLC Stage 5 pass rule met | Independent reviewer + human approver | Stage where the fault started |
 | G6 Quality gate | Stage 6 | AI SDLC Stage 6 conditions met; conditions resolved and approved | Named human approver | Stage of the open item |
 | G7 Sprint close | After G6 | Retrospective held; lessons logged; change log reconciled | PM | Stage 7 |

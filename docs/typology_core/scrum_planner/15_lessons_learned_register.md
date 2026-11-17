@@ -5,7 +5,7 @@
 **Last updated:** 2026-11-11
 **Owner:** PM / Engineering Lead
 
-Kept across sprints, not reset per sprint. Fed by retrospective findings (Stage 7, sprint_retrospective_template.md) and recurring audit findings (sprint_audit_report_template.md). Reviewed at the start of each sprint's Stage 1 (Development Specification), so lessons are applied forward.
+Kept across sprints, not reset per sprint. Fed by retrospective findings (Stage 7, [`14_sprint_retrospective_template.md`](14_sprint_retrospective_template.md)) and recurring audit findings ([`13_sprint_audit_report_template.md`](../auditor/13_sprint_audit_report_template.md)). Reviewed at the start of each sprint's Stage 1 (Development Specification), so lessons are applied forward.
 
 ---
 

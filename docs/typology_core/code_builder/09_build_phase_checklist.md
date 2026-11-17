@@ -4,7 +4,7 @@
 **Version:** 1.0
 **Last updated:** 2026-11-11
 **Owner:** PM / Engineering Lead
-**Applies to:** every sprint in the AI SDLC build phase (AI_SDLC_Development_Build_Phase.md)
+**Applies to:** every sprint in the AI SDLC build phase ([`06_AI_SDLC_Development_Build_Phase.md`](../06_AI_SDLC_Development_Build_Phase.md))
 
 ---
 

@@ -3,20 +3,20 @@
 **Project:** Typology AI Core
 **Artifact name per sprint:** `sprint_<ID>_changelog.md` (AI SDLC §12)
 **Used:** throughout the sprint, from the moment the sprint and audit specifications are approved (Gate G1). Reconciled at sprint close (Gate G7, AI SDLC §16).
-**Template version:** 1.0
-**Last updated:** 2026-11-07
+**Template version:** 2.0
+**Last updated:** 2026-11-16
 
 The change log records material changes to specification, scope, plan, or approved code after initial approval, so the Session Register (AI SDLC §3) and the audit trail remain reconcilable. It is evidence: an input to the Independent AI Audit (AI SDLC §7) and to the Lessons Learned Register (AI SDLC §14).
 
+*CRITICAL MANDATE: Apply the strict ISO-8601 UTC timestamp format `[YYYY-MM-DDTHH:MM:SSZ]` to every entry header below, so entries parse in linear order across sprints.*
+
 ---
 
-## Header
+## Sprint metadata
 
-| Field | Entry |
-| :--- | :--- |
-| Sprint ID | |
-| Milestone (MVP-build §4) | |
-| Change log owner | |
+*   **Sprint ID:**
+*   **Milestone (MVP-build §4):**
+*   **Change log owner:**
 
 ---
 
@@ -30,25 +30,18 @@ The change log records material changes to specification, scope, plan, or approv
 
 ---
 
-## Entry form
+## Change log entries
 
-Copy this form for each change, then add the entry as one row in the log below.
+[Template Entry Form] — copy the block below once per change and fill it in.
 
-| Field | How to fill it in | Entry |
-| :--- | :--- | :--- |
-| Date | Date the change was made | |
-| Item Changed | The artifact or item changed (e.g. sprint specification, audit specification, approved PLAN, evaluation threshold, code) | |
-| Description | What changed. For a remediation, include the audit Finding ID (AI SDLC §13) | |
-| Reason | Why it changed | |
-| Approved By | Name and role of the approver | |
-| Related Session/Task | Session and WBS task IDs from the Session Register (AI SDLC §3) | |
-
+```markdown
+## [YYYY-MM-DDTHH:MM:SSZ] — [Item changed]
+*   **Item changed:** [The artifact or item changed, e.g. sprint specification, audit specification, approved PLAN, evaluation threshold, code]
+*   **Description:** [What changed. For a remediation, include the audit Finding ID (AI SDLC §13)]
+*   **Reason:** [Why it changed]
+*   **Approved by:** [Name and role of the approver]
+*   **Related Session/Task:** [Session and WBS task IDs from the Session Register (AI SDLC §3)]
 ---
+```
 
-## Change log
-
-The columns below are the required schema in AI SDLC §12 and are not varied without updating that section first.
-
-| Date | Item Changed | Description | Reason | Approved By | Related Session/Task |
-|------|--------------|-------------|--------|-------------|----------------------|
-| | | | | | |
+The fields represented above are the required schema in AI SDLC §12 and are not varied without updating that section first.

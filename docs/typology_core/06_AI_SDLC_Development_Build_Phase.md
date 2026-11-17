@@ -1,8 +1,8 @@
 # AI SDLC — Development / Build Phase
 
-**Status:** Working draft for internal review
-**Version:** 0.6
-**Last updated:** 2026-11-11
+**Status:** Approved
+**Version:** 1.0
+**Last updated:** 2026-11-15
 **Owner:** PM / Engineering Lead
 **Scope:** Build phase only. Excludes project initiation, business-case approval, production deployment and post-production monitoring.
 
@@ -16,15 +16,17 @@
 
 | File | Used for |
 |---|---|
-| `sprint_comprehension_grid_template.md` | G0 sprint start |
-| `sprint_spec_audit_template.md` | Audit specification (Stage 1) |
-| `sprint_audit_report_template.md` | Audit report (Stage 5) |
-| `sprint_retrospective_template.md` | Retrospective (Stage 7) |
-| `sprint_changelog_template.md` | Change log: what must be logged and required columns |
-| `lessons_learned_register.md` | Lessons kept across sprints |
-| `definition_of_done.md` | When a sprint is done |
-| `stage_gates_and_remediation.md` | Gates G0–G8, project mandatory controls, remediation rules |
-| `build_phase_checklist.md` | Guardrails, data leakage and injection checklist (G4) |
+| [`10_comprehension_grid.md`](scrum_planner/10_comprehension_grid.md) | G0 sprint start |
+| [`17_sprint_spec_template.md`](pm/17_sprint_spec_template.md) | Sprint specification (Stage 1) |
+| [`11_sprint_spec_audit_template.md`](auditor/11_sprint_spec_audit_template.md) | Audit specification (Stage 1) |
+| [`13_sprint_audit_report_template.md`](auditor/13_sprint_audit_report_template.md) | Audit report (Stage 5) |
+| [`14_sprint_retrospective_template.md`](scrum_planner/14_sprint_retrospective_template.md) | Retrospective (Stage 7) |
+| [`12_sprint_changelog_template.md`](code_builder/12_sprint_changelog_template.md) | Change log: what must be logged and required columns |
+| [`15_lessons_learned_register.md`](scrum_planner/15_lessons_learned_register.md) | Lessons kept across sprints |
+| [`08_definition_of_done.md`](scrum_planner/08_definition_of_done.md) | When a sprint is done |
+| [`07_stage_gates_and_remediation.md`](07_stage_gates_and_remediation.md) | Gates G0–G8, project mandatory controls, remediation rules |
+| [`09_build_phase_checklist.md`](code_builder/09_build_phase_checklist.md) | Guardrails, data leakage and injection checklist (G4) |
+| [`18_sprint_handshake_template.md`](18_sprint_handshake_template.md) | Sprint close: work-item reconciliation and deferred-item handoff (G8) |
 
 ---
 
@@ -33,7 +35,7 @@
 | Stage | Done by | Role | Gate |
 |---|---|---|---|
 | 1. Development Specification | Claude.ai / strategic AI | Define WHAT is built and the acceptance/audit criteria | G0 (entry), G1 |
-| 2. Session / WBS Planning | Claude Code / Google AI | Decompose the sprint into bounded sessions and tasks | G2 |
+| 2. Session / WBS Planning | Google AI | Decompose the sprint into bounded sessions and tasks | G2 |
 | 3. Agentic Development | Claude Code in the IDE | BUILD the approved scope: PLAN → CONCUR → ACT → VERIFY → COMMIT → EVIDENCE | G3 (per session) |
 | 4. AI-Specific Evaluation | Evaluation harness | PROVE behaviour within thresholds | G4 |
 | 5. Independent AI Audit | Gemini (or a model separate from the builder) + deterministic evidence | CHALLENGE the build against predefined criteria | G5 |
@@ -41,7 +43,7 @@
 | 7. Sprint Retrospective | Retrospective participants (Section 8) | VERIFY the current sprint through its retrospective; log lessons for the next sprint | G7 |
 | 8. Handshake | Sprint team | CONFIRM all sprint work is done, or HAND OFF unfinished work to the next sprint | G8 |
 
-Gates and remediation: `stage_gates_and_remediation.md`. On failure, work returns to the stage where the fault started.
+Gates and remediation: [`07_stage_gates_and_remediation.md`](07_stage_gates_and_remediation.md). On failure, work returns to the stage where the fault started.
 
 # 2. Stage 1 — Development Specification
 
@@ -80,7 +82,7 @@ The planning agent splits the sprint into bounded sessions and WBS tasks, identi
 | COMMIT | Commit only after VERIFY passes; one commit per session (or WBS task), with the Sprint ID, session and task IDs in the message |
 | EVIDENCE | Commit IDs, git diff, test results, decisions, exceptions, evaluation evidence |
 
-Material changes after approval are logged in `<SprintID>_changelog.md` (see `sprint_changelog_template.md`).
+Material changes after approval are logged in `<SprintID>_changelog.md` (see [`12_sprint_changelog_template.md`](code_builder/12_sprint_changelog_template.md)).
 
 # 5. Stage 4 — AI-Specific Evaluation
 
@@ -91,17 +93,17 @@ A git diff cannot show whether an AI capability behaves correctly; an evaluation
 | Functional | Acceptance criteria, deterministic business rules, API and integration behaviour |
 | Generation | Groundedness, relevance, hallucination rate, citation correctness |
 | Agentic | Task completion, tool selection, parameter accuracy, trajectory, loop/fallback/escalation |
-| Safety / Security | Prompt injection, jailbreak, data leakage, unauthorised tool/action |
+| Safety and Security | Prompt injection, jailbreak, data leakage, unauthorised tool/action |
 | Compliance | Recommendation only, nothing auto-closed; red-flag alerts escalated; failures routed to Medium, never False Positive; decision record with the rule fired and every version used; read-only on source systems; retention per policy (90 days in Phase 1) |
-| Explainability / Traceability | Evidence used, model/prompt version, sources, tools/actions, approvals applied — operational provenance, not model chain-of-thought |
+| Explainability and Traceability | Evidence used, model/prompt version, sources, tools/actions, approvals applied — operational provenance, not model chain-of-thought |
 
 # 6. Stage 5 — Independent AI Audit
 
 | Item | Rule |
 |---|---|
 | Who | A model separate from the builder, plus deterministic tests, predefined criteria and human oversight |
-| Inputs | Specification, audit specification, session commits, test and evaluation summaries, `build_phase_checklist.md`; prepared as set in the audit specification (git diff scoped to the session's commits; raw traces only when a specific failure needs them) |
-| Dimensions | 11, with illustrative weights totalling 100 (`sprint_spec_audit_template.md`) |
+| Inputs | Specification, audit specification, session commits, test and evaluation summaries, [`09_build_phase_checklist.md`](code_builder/09_build_phase_checklist.md); prepared as set in the audit specification (git diff scoped to the session's commits; raw traces only when a specific failure needs them) |
+| Dimensions | 11, with illustrative weights totalling 100 ([`11_sprint_spec_audit_template.md`](auditor/11_sprint_spec_audit_template.md)) |
 | Pass rule | Score ≥ 85 AND mandatory minimums (Security, Privacy, AI Safety, applicable Regulatory Controls) AND zero unresolved Critical findings; a high score never offsets a critical failure |
 | Output | PASS / PASS WITH CONDITIONS / FAIL in `<SprintID>_audit_report.md` |
 | Gate | G5 |
@@ -116,11 +118,11 @@ Decides on evidence, not solely on an AI opinion. Conditions:
 - Explainability/traceability evidence and required observability present
 - Audit passed, or approved conditions resolved
 
-A sprint is done when it meets `definition_of_done.md`.
+A sprint is done when it meets [`08_definition_of_done.md`](scrum_planner/08_definition_of_done.md).
 
 # 8. Stage 7 — Sprint Retrospective
 
-Held after G6 and before the next sprint's Stage 1. Captures process learning that audit scores miss; lessons go to `lessons_learned_register.md`.
+Held after G6 and before the next sprint's Stage 1. Captures process learning that audit scores miss; lessons go to [`15_lessons_learned_register.md`](scrum_planner/15_lessons_learned_register.md).
 
 **Artifact:** `<SprintID>_retrospective.md`
 **Participants:** architect or solution architect, session-planner owner, coding-agent operator, evaluation owner, independent reviewer (or delegate).
@@ -137,6 +139,8 @@ Held after G6 and before the next sprint's Stage 1. Captures process learning th
 # 9. Stage 8 — Handshake
 
 Closes the sprint after G7. Every item of sprint work is either confirmed done, or listed as handed off to the next sprint. The next sprint's G0 waits for G8.
+
+**Artifact:** [`18_sprint_handshake_template.md`](18_sprint_handshake_template.md) — work-item reconciliation, deferred-item detail, sign-off.
 
 # 10. Independent Audit Report
 
