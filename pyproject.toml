@@ -45,6 +45,7 @@ postgres-checkpoint = [
   "langgraph-checkpoint-postgres==3.1.2",
   "psycopg[binary]==3.3.6",
 ]
-
+[project.scripts]
+typology-batch = "typology_core.batch.job:main"
 [tool.ruff]
 line-length = 100
