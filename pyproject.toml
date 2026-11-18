@@ -2,7 +2,49 @@
 name = "agentic-ai-project"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+  # --- Orchestration ---------------------------------------------------
+  "langgraph==1.2.12",
+  # --- State schema -----------------------------------------------------
+  "pydantic==2.13.5",
+  # --- Database access / migrations -------------------------------------
+  # SQLAlchemy is capped at the 2.0 line: the latest release is 2.1.x, but the stack specifies 2.0
+  "sqlalchemy==2.0.54",
+  "alembic==1.20.0",
+  # psycopg2-binary = prebuilt wheel, no libpq-dev / compiler needed (dev use; see notes)
+  "psycopg2-binary==2.9.13",
+  # Python-side vector column type. Only used once vector tables exist; the Postgres
+  # extension itself comes from the pgvector Docker image
+  "pgvector==0.5.0",
+  # --- Mock data API ------------------------------------------------------
+  "fastapi==0.142.2",
+  "uvicorn[standard]==0.54.0",
+  # --- Config (routing thresholds YAML) -----------------------------------
+  "pyyaml==6.0.3",
+  # --- Observability (OpenTelemetry to console) ---------------------------
+  # ConsoleSpanExporter ships inside opentelemetry-sdk
+  "opentelemetry-api==1.45.0",
+  "opentelemetry-sdk==1.45.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest==9.1.1",
+  "httpx==0.28.1",  # required by FastAPI's TestClient
+]
+
+[project.optional-dependencies]
+# Verified compatible with the above, but not installed by default.
+langfuse = [
+  # Langfuse Python SDK (the Langfuse *server* runs in Docker; this is only the client)
+  "langfuse==4.16.0",
+]
+postgres-checkpoint = [
+  # LangGraph Postgres checkpointer. NOTE: this uses psycopg v3, a different driver
+  # than psycopg2 above. They coexist, but see notes on SQLAlchemy URL dialects.
+  "langgraph-checkpoint-postgres==3.1.2",
+  "psycopg[binary]==3.3.6",
+]
 
 [tool.ruff]
 line-length = 100
