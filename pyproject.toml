@@ -31,6 +31,10 @@ dependencies = [
 dev = [
   "pytest==9.1.1",
   "httpx==0.28.1",  # required by FastAPI's TestClient
+  # Strips notebook cell outputs via the git filter in .gitattributes, so that
+  # raw evidence/PII run in notebooks/ never lands in git history (guardrail #4).
+  # Run `uv run nbstripout --install` once per clone to activate the filter.
+  "nbstripout==0.8.1",
 ]
 
 [project.optional-dependencies]

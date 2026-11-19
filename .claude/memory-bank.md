@@ -5,6 +5,9 @@ summary, not the source of truth — for anything not covered here, or if someth
 here looks out of date, check `docs/typology_core/pm/16_PM-Context.md` (the
 designated source of truth) and update this file to match.
 
+**Never record golden-data labels (guardrail #6, no ground-truth leakage) or real
+customer/PII data (guardrail #4) here — synthetic/de-identified references only.**
+
 ## What this system is
 
 Typology AI Core automates first-level (L1) AML alert triage: gather evidence

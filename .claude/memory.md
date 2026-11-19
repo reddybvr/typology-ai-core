@@ -4,6 +4,9 @@ Short-lived session/sprint state. This file changes constantly — unlike `memor
 (stable facts), this is "where things stand right now." Overwrite freely; stale entries
 should be removed, not accumulated.
 
+**Never record golden-data labels (guardrail #6, no ground-truth leakage) or real
+customer/PII data (guardrail #4) here — synthetic/de-identified references only.**
+
 ## Current sprint
 
 - **Sprint ID:**

@@ -1,8 +1,8 @@
 # AI SDLC — Development / Build Phase
 
 **Status:** Approved
-**Version:** 1.0
-**Last updated:** 2026-11-15
+**Version:** 1.1
+**Last updated:** 2026-11-19
 **Owner:** PM / Engineering Lead
 **Scope:** Build phase only. Excludes project initiation, business-case approval, production deployment and post-production monitoring.
 
@@ -102,7 +102,7 @@ A git diff cannot show whether an AI capability behaves correctly; an evaluation
 | Item | Rule |
 |---|---|
 | Who | A model separate from the builder, plus deterministic tests, predefined criteria and human oversight |
-| Inputs | Specification, audit specification, session commits, test and evaluation summaries, [`09_build_phase_checklist.md`](code_builder/09_build_phase_checklist.md); prepared as set in the audit specification (git diff scoped to the session's commits; raw traces only when a specific failure needs them) |
+| Inputs | Specification, audit specification, session commits, test and evaluation summaries, [`09_build_phase_checklist.md`](code_builder/09_build_phase_checklist.md); prepared as set in the audit specification (git diff scoped to the session's commits; raw traces only when a specific failure needs them). EVIDENCE artifacts (commit IDs, git diff, test results, decisions/exceptions, evaluation evidence) live under `sprints/<SprintID>/evidence/` — the single location for this; no other folder holds sprint evidence. |
 | Dimensions | 11, with illustrative weights totalling 100 ([`11_sprint_spec_audit_template.md`](auditor/11_sprint_spec_audit_template.md)) |
 | Pass rule | Score ≥ 85 AND mandatory minimums (Security, Privacy, AI Safety, applicable Regulatory Controls) AND zero unresolved Critical findings; a high score never offsets a critical failure |
 | Output | PASS / PASS WITH CONDITIONS / FAIL in `<SprintID>_audit_report.md` |

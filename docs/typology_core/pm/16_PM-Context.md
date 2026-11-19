@@ -3,8 +3,8 @@
 **Purpose of this document:** A single working reference for the project manager — the architectural decisions already resolved, the open questions still outstanding, the C-suite pressure points to expect, and the governance frameworks needing alignment.
 
 **Document type:** PM Context
-**Version:** 0.4
-**Last updated:** 2026-11-18
+**Version:** 0.5
+**Last updated:** 2026-11-19
 **Owner:** PM
 **Depends on / cross-referenced by:** Project Charter, Project Initiation Document, MVP Definition, Project Playbook, High-Level Design V2, AI SDLC Build Phase
 
@@ -20,6 +20,7 @@ The decisions recorded in version 0.2 come from the architecture and MVP review,
 
 | **Date** | **Doc changed** | **Section** | **Change** | **Updated by** |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-11-19 | Repository, 06_AI_SDLC_Development_Build_Phase.md, .claude/memory.md, .claude/memory-bank.md | Structure review (Section 2, folders) | Moved docs/code_builder/repo-structure-proposal.md to docs/typology_core/code_builder/ (was one level short of its siblings); documented sprints/\<SprintID\>/evidence/ as the sole EVIDENCE location in 06_AI_SDLC §6 Inputs; removed docs/sprints/, docs/prompts/, docs/archive/, docs/scriptsdocs/ (empty, untracked, no stated purpose — config/prompts/ remains the sole prompts location); added a guardrail reminder against golden-data labels (#6) and real customer/PII data (#4) to .claude/memory.md and memory-bank.md; closed finding #9 by adding the nbstripout safeguard for notebooks/ (.gitattributes filter, nbstripout dev dependency, README setup note, CI check in .github/workflows/notebook-outputs.yml) | PM |
 | 2026-11-18 | Repository, CLAUDE.md | Structure review (Low items) | L1 examples/ removed; L2 batch entry point rule in CLAUDE.md §3 and typology-batch command in pyproject.toml; L3 .venv/.vscode confirmed untracked; L4 HLD code samples marked as pseudo-code in CLAUDE.md; L5 table-creation order moved to first-sprint acceptance criteria | PM |
 | 2026-11-15 | Document set | Rename | Numbered every file in the document set with a reading/execution-order prefix (00_Project-Readme.md through 16_PM-Context.md); all cross-references updated across the set | PM |
 | 2026-11-14 | Document set | Rename | Renamed sprint_comprehension_grid_template.md to 10_comprehension_grid.md (file is a generic template, not sprint-specific; per-sprint filled artifacts keep the `sprint_<ID>_comprehension_grid.md` name); README and AI SDLC Build Phase updated | PM |
