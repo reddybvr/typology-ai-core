@@ -18,10 +18,11 @@ Full narrative: `docs/typology_core/pm/01_Project-Charter.md`. Shared facts (gua
 If a change touches one of these, stop and ask.
 
 ## 3. Layer rules
-- **No vendor SDK outside `src/typology_core/adapters/llm/`.** Every agent talks to the `LLMModelPort` interface, never to `azureClient`/`bedrockClient`/etc. directly. A file outside `adapters/` importing a vendor SDK package is a guardrail violation, not a style nit.
-- **Routing never imports an LLM.** `src/typology_core/orchestration/` (the Orchestrator) applies fixed, versioned rules over `risk_score`/`pattern_signals`/`screening_result` — it never calls the model port. The disposition is derived from rules, not from a model call.
-- **Nothing in `src/` imports `services/`.** `services/enclave` and `services/relink` are separate, independently deployed services reached only through their own ports/adapters — never imported as library code from `src/typology_core/`.
-- **Production entry points live in `src/typology_core/batch/`.** `scripts/` is developer tooling only (sprint activation, drift checks, doc sync) — nothing in `scripts/` is part of the production pipeline.
+- **No LLM vendor SDK outside `src/typology_core/adapters/llm/`.** Every agent talks to the `LLMModelPort` interface, never to `azureClient`/`bedrockClient`/etc. directly. Any other file importing an LLM vendor SDK package is a guardrail violation, not a style nit.
+- **Routing never touches an LLM.** `src/typology_core/orchestration/routing.py`, `red_flags.py` and `failsafe.py` apply fixed, versioned rules over `risk_score`/`pattern_signals`/`screening_result`/`evidence_complete`. They never import or call the model port. The disposition comes from rules, not from a model call. (The graph in `orchestration/graph.py` may start the Narrative Generator, which runs only after `routing_decision` is set and cannot change it.)
+- **Nothing in `src/` imports `services/`.** `services/enclave` and `services/relink` are separate, independently deployed services reached only through their own ports/adapters, never imported as library code from `src/typology_core/`.
+- **Production entry points live in `src/typology_core/batch/`** and are started only through the `typology-batch` command defined in `pyproject.toml`. `scripts/` is developer tooling only (sprint activation, doc sync, synthetic fixture generation). Nothing in `src/` imports from `scripts/`, and no script may run the pipeline or read the bank's alert table.
+- **HLD code samples are pseudo-code.** The code examples in `05_Typology-AI-Core-High-Level-Design-V2.md` are written TypeScript-style for illustration only. Implement them in Python; never copy TypeScript syntax.
 
 ## 4. Paths you must not change
 Must match the `.claude/settings.json` deny list:
