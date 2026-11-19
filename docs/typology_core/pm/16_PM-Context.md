@@ -3,8 +3,8 @@
 **Purpose of this document:** A single working reference for the project manager — the architectural decisions already resolved, the open questions still outstanding, the C-suite pressure points to expect, and the governance frameworks needing alignment.
 
 **Document type:** PM Context
-**Version:** 0.3
-**Last updated:** 2026-11-07
+**Version:** 0.4
+**Last updated:** 2026-11-18
 **Owner:** PM
 **Depends on / cross-referenced by:** Project Charter, Project Initiation Document, MVP Definition, Project Playbook, High-Level Design V2, AI SDLC Build Phase
 
@@ -20,6 +20,7 @@ The decisions recorded in version 0.2 come from the architecture and MVP review,
 
 | **Date** | **Doc changed** | **Section** | **Change** | **Updated by** |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-11-18 | Repository, CLAUDE.md | Structure review (Low items) | L1 examples/ removed; L2 batch entry point rule in CLAUDE.md §3 and typology-batch command in pyproject.toml; L3 .venv/.vscode confirmed untracked; L4 HLD code samples marked as pseudo-code in CLAUDE.md; L5 table-creation order moved to first-sprint acceptance criteria | PM |
 | 2026-11-15 | Document set | Rename | Numbered every file in the document set with a reading/execution-order prefix (00_Project-Readme.md through 16_PM-Context.md); all cross-references updated across the set | PM |
 | 2026-11-14 | Document set | Rename | Renamed sprint_comprehension_grid_template.md to 10_comprehension_grid.md (file is a generic template, not sprint-specific; per-sprint filled artifacts keep the `sprint_<ID>_comprehension_grid.md` name); README and AI SDLC Build Phase updated | PM |
 | 2026-11-07 | Document set | New file | Added 12_sprint_changelog_template.md (v1.0), built from AI SDLC §12: what must be logged, entry form and the six required columns; audit Finding ID recorded in Description; README lists it | PM |
