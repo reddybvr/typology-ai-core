@@ -58,6 +58,9 @@ Three requirements drive the decision:
 
 ## 6. Approval
 
+Maker-checker: the Engineering Lead (Code Builder) drafted this ADR, so a second, independent reviewer must co-sign before G1 (AI SDLC §16).
+
 | Role | Name | Date |
 |---|---|---|
 | Engineering Lead | | |
+| AML SME / Architect (independent co-signer) | | |
