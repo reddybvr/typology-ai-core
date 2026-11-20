@@ -1,8 +1,8 @@
 # Project README — Typology AI Core
 
 **Status:** Working draft for internal review — this document set is not final or audited until formal sign-off (see Project Charter §13).
-**Version:** 0.3
-**Last updated:** 2026-11-07
+**Version:** 0.4
+**Last updated:** 2026-11-20
 **Owner:** PM
 
 ---
@@ -17,7 +17,7 @@ For the full narrative, start with **pm/01_Project-Charter.md**. The decisions b
 
 ## Document set overview
 
-This project is documented across seven files plus seven sprint templates, each written for a different audience. **pm/16_PM-Context.md is the designated source of truth** for shared facts (guardrails, architectural decisions, open items, financial framing) — the other documents restate relevant facts for their own audience but should be checked against PM Context when a shared fact changes.
+This project is documented across seven files plus nineteen numbered files (00–18) plus the ADRs in docs/adr/, each written for a different audience. **pm/16_PM-Context.md is the designated source of truth** for shared facts (guardrails, architectural decisions, open items, financial framing) — the other documents restate relevant facts for their own audience but should be checked against PM Context when a shared fact changes.
 
 | **File** | **Audience** | **Use it for** | **Owner** |
 | :--- | :--- | :--- | :--- |
@@ -26,11 +26,15 @@ This project is documented across seven files plus seven sprint templates, each 
 | **code_builder/03_MVP-build.md** | Engineering team | Phase 1 build steps (Steps 0–8), milestones M0–M5, success bar, module ownership, exit criteria. | Backend/Orchestration Engineer |
 | **pm/04_Project-Playbook.md** | Operations, stakeholder Q&A, new team members | Workflow, agent responsibilities, AlertState schema, Secure Enclave pattern, routing rules, glossary (§9), stakeholder Q&A bank. | PM (jointly with Backend/Orchestration Engineer and AML SME) |
 | **code_builder/05_Typology-AI-Core-High-Level-Design-V2.md** | Architects, engineering leads | Node contracts, model port and adapters, database tables, enclave and BRE design. | Tech Lead / Architecture |
-| **06_AI_SDLC_Development_Build_Phase.md** | Engineering team, reviewers | How each feature is specified, built, evaluated, audited and passed through the quality gate; stage gates G0–G7 and remediation (§16); Definition of Done (§17). | PM / Engineering Lead |
-| **scrum_planner/10_comprehension_grid.md** | Engineering team, AML SME | Template filled at the start of each sprint: readiness checks, understanding check and sign-off (gate G0, AI SDLC §16). | PM / Engineering Lead |
+| **06_AI_SDLC_Development_Build_Phase.md** | Engineering team, reviewers | How each feature is specified, built, evaluated, audited and passed through the quality gate; eight stages; gates G0-G8 in 07_stage_gates_and_remediation.md; Definition of Done in scrum_planner/08_definition_of_done.md. | PM / Engineering Lead |
+| **07_stage_gates_and_remediation.md** | Engineering team, reviewers | Gates G0–G8, project mandatory controls, remediation rules. | PM / Engineering Lead |
+| **scrum_planner/08_definition_of_done.md** | Engineering team, reviewers | When a sprint is done — the nine-step Definition of Done. | PM / Engineering Lead |
+| **scrum_planner/10_comprehension_grid.md** | Engineering team, AML SME | Template filled at the start of each sprint: readiness checks, understanding check and sign-off (gate G0, see 07_stage_gates_and_remediation.md). | PM / Engineering Lead |
 | **auditor/11_sprint_spec_audit_template.md** | Engineering team, AML SME | Audit specification written before coding: criteria by dimension, mandatory controls, pass rule, auditor input preparation (Stage 1, gate G1). | PM / Engineering Lead |
+| **code_builder/09_build_phase_checklist.md** | Engineering team | Guardrails, data leakage and injection checklist (G4) — completed during the build, consumed as audit evidence. | PM / Engineering Lead |
 | **auditor/13_sprint_audit_report_template.md** | Independent reviewer, human approver | Audit report after evaluation: scores, critical-control status, findings register, outcome, sign-off (Stage 5, gate G5). | PM / Engineering Lead |
 | **scrum_planner/14_sprint_retrospective_template.md** | Retrospective participants (AI SDLC §11) | Sprint retrospective: the six §11 questions with evidence, lessons for the Lessons Learned Register, sprint close checks (gate G7). | PM / Engineering Lead |
+| **scrum_planner/15_lessons_learned_register.md** | Engineering team, PM | Lessons kept across sprints, fed by retrospectives and audit findings, reviewed at the start of each sprint. | PM / Engineering Lead |
 | **code_builder/12_sprint_changelog_template.md** | Engineering team, reviewers | Sprint change log: what must be logged, entry form and the six required columns from AI SDLC §12. | PM / Engineering Lead |
 | **18_sprint_handshake_template.md** | Sprint team | Stage 8 Handshake: work-item reconciliation, deferred-item detail, sign-off (gate G8). | PM / Engineering Lead |
 | **pm/16_PM-Context.md** | PM (internal working reference) | Architectural decision log, Phase 1 scope decisions, open decisions log, stakeholder question map, talking points, and the **change log** tracking edits across all documents. | PM |
@@ -59,7 +63,7 @@ This project is documented across seven files plus seven sprint templates, each 
 
 ## Open items to resolve before these documents can be considered final
 
-* Named owners still needed in place of role placeholders (e.g., "Backend/Orchestration Engineer") in each document header, and a named approver for the G6 quality gate (AI SDLC §16).
+* Named owners still needed in place of role placeholders (e.g., "Backend/Orchestration Engineer") in each document header, and a named approver for the G6 quality gate (see 07_stage_gates_and_remediation.md).
 * No dollar figures or baseline metrics (current alert volume, cost per manual review, research time per alert) yet — needed before validation starts.
 * LLM vendor and production risk model sourcing remain open decisions — tracked in pm/16_PM-Context.md §2.
 * Items pending confirmation from the review (long-term decision record, batch-job safeguards, prompt-injection tools, Phase 1 KPI target owner, analyst decision log, LLM pinning) — tracked in pm/16_PM-Context.md §2.
