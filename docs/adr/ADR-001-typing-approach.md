@@ -10,7 +10,7 @@
 
 ## 1. Context
 
-Typology AI Core is built in Python (system_context.md, "Tech stack"). The HLD writes its contracts in TypeScript-style pseudo-code (§1b node signatures, §2a `LLMModelPort`), so the Python form must be decided once, before code is written.
+Typology AI Core is built in Python 3.11 (`pyproject.toml` `requires-python = ">=3.11"`), for `tomllib` and current typing features. The HLD writes its contracts in TypeScript-style pseudo-code (§1b node signatures, §2a `LLMModelPort`), so the Python form must be decided once, before code is written.
 
 Three requirements drive the decision:
 
@@ -23,7 +23,7 @@ Three requirements drive the decision:
 | Part of the code | Python form | Rule |
 |---|---|---|
 | Shared alert state (`AlertState`) | `typing.TypedDict` | LangGraph's native state type; serialises cleanly to PostgreSQL checkpoints. Contains no keys (05_HLD §1a). |
-| Each node's return value | One Pydantic v2 model per node, `extra="forbid"`, `strict=True` | A `write_allowlist` wrapper validates every node's return A `write_allowlist` wrapper validates every node's return against its model before LangGraph merges it. On a violation the output is rejected (never partly applied), the event is written to `agent_status_log` with `SYSTEM_ERROR:ALLOWLIST_VIOLATION` in `flags`, and the batch continues. **Before routing** (Data Researcher, AML Specialist): the step counts as failed and routing rule 2 sends the alert to Medium (guardrail #3). **After routing** (Narrative Generator): the disposition is unchanged and the template fallback is used (05_HLD §1d). Violations are listed in the batch run summary.against its model before LangGraph merges it. On a violation the output is rejected (never partly applied), the event is written to `agent_status_log` with `SYSTEM_ERROR:ALLOWLIST_VIOLATION` in `flags`, and the batch continues. **Before routing** (Data Researcher, AML Specialist): the step counts as failed and routing rule 2 sends the alert to Medium (guardrail #3). **After routing** (Narrative Generator): the disposition is unchanged and the template fallback is used (05_HLD §1d). Violations are listed in the batch run summary. |
+| Each node's return value | One Pydantic v2 model per node, `extra="forbid"`, `strict=True` | A `write_allowlist` wrapper validates every node's return against its model before LangGraph merges it. On a violation the output is rejected (never partly applied), the event is written to `agent_status_log` with `SYSTEM_ERROR:ALLOWLIST_VIOLATION` in `flags`, and the batch continues. **Before routing** (Data Researcher, AML Specialist): the step counts as failed and routing rule 2 sends the alert to Medium (guardrail #3). **After routing** (Narrative Generator): the disposition is unchanged and the template fallback is used (05_HLD §1d). Violations are listed in the batch run summary. |
 | Ports | `typing.Protocol` | Defined in `src/typology_core/ports/`. Adapters match by shape; `mypy --strict` checks conformance in CI. |
 | Narrative output | Pydantic v2 model mirroring the 05_HLD §1d JSON Schema | `reason_codes` is a fixed enum; validation failure triggers the retry-then-template-fallback path (05_HLD §1d). |
 | Configuration (rules, playbooks, masking, templates) | Pydantic v2 models, loaded by `src/typology_core/config/loader.py` | Malformed configuration fails at load time, not at decision time. The loader records each config version on the decision. |
@@ -54,7 +54,6 @@ Three requirements drive the decision:
 
 ## 5. Open points ✏️
 
-- Confirm Python version (3.11 or later assumed, for `tomllib` and current typing features).
 - Confirm whether `mypy --strict` applies to `services/` from the start or from M4.
 
 ## 6. Approval
