@@ -53,3 +53,52 @@ postgres-checkpoint = [
 typology-batch = "typology_core.batch.job:main"
 [tool.ruff]
 line-length = 100
+
+[tool.importlinter]
+root_packages = ["typology_core"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Core never imports adapters (only batch/, the composition root, may)"
+type = "forbidden"
+source_modules = [
+  "typology_core.domain",
+  "typology_core.ports",
+  "typology_core.orchestration",
+  "typology_core.agents",
+  "typology_core.audit",
+  "typology_core.config",
+]
+forbidden_modules = ["typology_core.adapters"]
+
+[[tool.importlinter.contracts]]
+name = "Routing never touches an LLM (guardrails #1, #7)"
+type = "forbidden"
+source_modules = [
+  "typology_core.orchestration.routing",
+  "typology_core.orchestration.red_flags",
+  "typology_core.orchestration.failsafe",
+]
+forbidden_modules = ["typology_core.ports.llm", "typology_core.adapters"]
+
+[[tool.importlinter.contracts]]
+name = "LLM vendor SDKs only in adapters/llm"
+type = "forbidden"
+source_modules = [
+  "typology_core.domain",
+  "typology_core.ports",
+  "typology_core.orchestration",
+  "typology_core.agents",
+  "typology_core.audit",
+  "typology_core.batch",
+  "typology_core.config",
+  "typology_core.adapters.gateway",
+  "typology_core.adapters.persistence",
+]
+forbidden_modules = ["openai", "anthropic", "boto3"]
+
+[[tool.importlinter.contracts]]
+name = "Nothing in src imports the enclave or re-link services"
+type = "forbidden"
+source_modules = ["typology_core"]
+forbidden_modules = ["typology_enclave", "typology_relink"]

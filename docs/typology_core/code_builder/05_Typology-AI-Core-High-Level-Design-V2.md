@@ -285,7 +285,7 @@ This is the actual implementation of the commitment made in the C-suite prep: mo
 
 All tables live in the agent's own PostgreSQL. The bank's alert table (loaded by the existing process) is **read only** and never updated. Encrypted identity is stored as ciphertext with a KMS key reference; keys never live in the database.
 
-**Retention and immutability:** full-detail records are kept 90 days. Decision records are append-only: the application can insert but not update or delete them (database permissions); a re-run creates a new record linked to the original. *Pending confirmation:* a compact decision record kept 5–7 years (see PM Context §2).
+**Retention and immutability:** full-detail records are kept 90 days. Decision records are append-only: the application can insert but not update or delete them (database permissions); a re-run creates a new record linked to the original. **Long-term:** a compact, append-only decision record is kept in `decision_records_compact` for the period set by Compliance (5–7 years), excluded from the 90-day purge (PM Context §2; ADR-002)
 
 ### **alerts — one row per alert picked up**
 
@@ -702,7 +702,7 @@ ELSE:
 
 → delete full trace from hot storage
 
-*Phase 1 note:* whether a compact decision record is kept long-term from Phase 1 onward (in PostgreSQL, append-only, 5–7 years) is pending confirmation (PM Context §2). Long-term retention must be decided before production.
+*Phase 1 note:* resolved 2026-11-17 — from Phase 1 onward the compact decision record above is kept in PostgreSQL, append-only, for the period set by Compliance (5–7 years). Glacier tiering remains Phase 2 (PM Context §2; ADR-002).
 
 # **4. Shadow-Mode Pipeline & MLOps (MRM Readiness)**
 

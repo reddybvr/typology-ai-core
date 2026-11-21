@@ -105,7 +105,7 @@ Threshold values are examples; the AML SME sets them (match thresholds can diffe
 * **Phase 1 — PostgreSQL only:** decision records, evidence (with hash), screening results, narratives and grounding results, step-level traces (each step, timing, LLM call, errors) and batch run summaries, all linked by `trace_id`. Automated scan confirms no raw PII outside the enclave.
 * **Phase 2:** Langfuse (LLM prompts, completions, token usage, latency) and OpenTelemetry (spans across tool calls), dashboards, high availability.
 * **Hexagonal Model Integration Layer:** Orchestrator and specialist agents access LLMs via an internal "model port" interface. Provider implementations (Azure OpenAI, Bedrock) act as swappable adapters, preventing vendor lock-in. Phase 1 starts with a sandbox endpoint on synthetic data.
-* **Retention (Phase 1):** 90 days in PostgreSQL; the evidence hash saved at decision time proves which evidence was used. Long-term retention of decision records is to be decided before production (see PM Context §2).
+* **Retention (Phase 1):** 90 days in PostgreSQL; the evidence hash saved at decision time proves which evidence was used. A compact, append-only decision record is kept long-term (5–7 years; period set by Compliance) — see PM Context §2.
 
 ---
 
@@ -140,7 +140,7 @@ Threshold values are examples; the AML SME sets them (match thresholds can diffe
 * **Q: How will compliance officers update thresholds?**
   *A:* Phase 1: thresholds are versioned configuration changed only with AML SME approval. Phase 2: a governed BRE with maker-checker approval, backtesting and rollback; every change versioned and logged.
 * **Q: Can we reconstruct a past decision?**
-  *A:* Every decision records the rule that fired and every version used; the evidence hash proves which evidence was used. Phase 1 keeps full detail for 90 days; long-term retention is decided before production.
+  *A:* Every decision records the rule that fired and every version used; the evidence hash proves which evidence was used. Phase 1 keeps full detail for 90 days and a compact decision record (rule fired, versions, evidence hash, narrative) for 5–7 years.
 
 ##### Pillar 3 — Engineering & Architecture
 * **Q: How do we stop the LLM inventing facts?**

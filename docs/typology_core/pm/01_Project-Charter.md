@@ -128,7 +128,7 @@ Baseline metrics (alert volume, cost per alert, research time per alert, current
 * **Batch Throughput & Completeness:**
   * *Mitigation:* Monthly batch job with parallel processing up to a fixed limit; fail-safe routing; reconciliation of alerts loaded versus dispositioned. Event streaming considered only if alert frequency increases.
 * **Record Retention:**
-  * *Mitigation:* 90-day retention in Phase 1 with an evidence hash saved at decision time; long-term retention of decision records to be decided before production, in line with record-keeping rules.
+  * *Mitigation:* 90-day retention in Phase 1 with an evidence hash saved at decision time; a compact decision record kept long-term (5–7 years, period set by Compliance), in line with BSA record-keeping.
 * **Model Drift Over Time:**
   * *Mitigation:* Continuous drift monitoring against baseline, automated re-validation triggers, shadow-mode testing prior to model promotion, and instant rollback capabilities (Phase 2).
 * **Evaluation Dataset Representativeness:**

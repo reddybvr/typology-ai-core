@@ -121,7 +121,7 @@ Transaction-monitoring systems generate more AML alerts than analysts can review
 | Prompt injection via transaction text | Source text passed as delimited data; instruction-like content flagged; injection test cases; LLM has no tools |
 | PII exposure | Secure Enclave fetches identity itself; keys stay in KMS; role-based KMS permissions; audit-logged identity reveal; PII in evidence masked |
 | Batch completeness | Monthly batch job; reconciliation of alerts loaded vs. dispositioned |
-| Record retention | 90-day retention with evidence hash in Phase 1; long-term retention decided before production |
+| Record retention | 90-day full-detail retention with evidence hash; compact decision record kept 5–7 years (period set by Compliance; ADR-002) |
 | Model drift | Continuous monitoring, automatic re-validation triggers, shadow-mode testing before promotion, rollback available (Phase 2) |
 | Dataset representativeness | Golden data from the AML SME covering every alert type and edge cases; SME sign-off on methodology |
 | L1 analyst resistance/disengagement as automated triage reduces manual review volume | Framed and communicated as capacity redeployment to L2/backlog work, not reduction; L1 involved in UI design and dataset curation; reskilling plan tied to the rollout of automatic closure |
@@ -140,7 +140,7 @@ Transaction-monitoring systems generate more AML alerts than analysts can review
 **Before automatic closure (Phase 2):**
 4. **MRM Sign-Off & Contingency Fallback:** MRM sign-off on the validation methodology and the documented Phase 1 validation results. *If MRM requires a formal statistical power analysis rather than SME dataset sign-off, it will be incorporated into the auto-close approval conditions.*
 5. **Auto-close controls:** Validation criteria met; blind QA sampling of auto-closed alerts in place.
-6. **Retention decision:** Long-term retention of decision records agreed with Compliance.
+6. **Retention decision:** Resolved 2026-11-17 (PM Context §2); Compliance to confirm the exact period (ADR-002).
 
 **Before Phase 2 model work:**
 7. **Vendor Cost Firming:** Watchlist/screening data provider quote obtained.
