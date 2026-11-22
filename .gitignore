@@ -11,3 +11,5 @@ evaluation/datasets/raw/
 evaluation/reports/
 .mypy_cache/
 .pytest_cache/
+.import_linter_cache/
+*.egg-info/

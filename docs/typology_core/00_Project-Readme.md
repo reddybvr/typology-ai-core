@@ -17,7 +17,7 @@ For the full narrative, start with **pm/01_Project-Charter.md**. The decisions b
 
 ## Document set overview
 
-This project is documented across seven files plus nineteen numbered files (00–18) plus the ADRs in docs/adr/, each written for a different audience. **pm/16_PM-Context.md is the designated source of truth** for shared facts (guardrails, architectural decisions, open items, financial framing) — the other documents restate relevant facts for their own audience but should be checked against PM Context when a shared fact changes.
+This project is documented across nineteen numbered files (00–18) plus the ADRs in docs/adr/, each written for a different audience. **pm/16_PM-Context.md is the designated source of truth** for shared facts (guardrails, architectural decisions, open items, financial framing) — the other documents restate relevant facts for their own audience but should be checked against PM Context when a shared fact changes.
 
 | **File** | **Audience** | **Use it for** | **Owner** |
 | :--- | :--- | :--- | :--- |
@@ -66,5 +66,5 @@ This project is documented across seven files plus nineteen numbered files (00�
 * Named owners still needed in place of role placeholders (e.g., "Backend/Orchestration Engineer") in each document header, and a named approver for the G6 quality gate (see 07_stage_gates_and_remediation.md).
 * No dollar figures or baseline metrics (current alert volume, cost per manual review, research time per alert) yet — needed before validation starts.
 * LLM vendor and production risk model sourcing remain open decisions — tracked in pm/16_PM-Context.md §2.
-* Items pending confirmation from the review (long-term decision record, batch-job safeguards, prompt-injection tools, Phase 1 KPI target owner, analyst decision log, LLM pinning) — tracked in pm/16_PM-Context.md §2.
+* Items pending confirmation from the review (batch-job safeguards, prompt-injection tools, Phase 1 KPI target owner, analyst decision log, LLM pinning) — tracked in pm/16_PM-Context.md §2.
 * Formal sign-off still required from: AML SME/Business Analyst, Security Engineer, Compliance/Audit Liaison, Finance, and — before automatic closure — Model Risk Management (per pm/01_Project-Charter.md §13).

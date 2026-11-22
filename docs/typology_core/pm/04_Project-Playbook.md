@@ -3,8 +3,8 @@
 **Purpose:** The operational reference — architecture, workflow, agent responsibilities, governance rules, and a ready-to-use Q&A bank for executive briefing and ongoing stakeholder communication.
 
 **Document type:** Playbook
-**Version:** 0.2
-**Last updated:** 2026-10-31
+**Version:** 0.3 (adds §6/§8 long-term retention decision — ADR-002)
+**Last updated:** 2026-11-20
 **Owner:** PM (maintained jointly with Backend/Orchestration Engineer and AML SME)
 **Depends on / cross-referenced by:** Project Charter, Project Initiation Document, MVP Definition, High-Level Design V2, PM Context (PM Context is designated source of truth for shared facts — see PM Context §0)
 

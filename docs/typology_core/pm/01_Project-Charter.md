@@ -2,8 +2,8 @@
 
 **Status:** Working draft for internal review. Figures are targets/projections, not audited results.
 **Document type:** Project Charter
-**Version:** 0.2
-**Last updated:** 2026-10-31
+**Version:** 0.3 (adds §11 long-term retention decision — ADR-002)
+**Last updated:** 2026-11-20
 **Owner:** PM / Project Sponsor
 **Depends on / cross-referenced by:** Project Initiation Document, MVP Definition, Project Playbook, High-Level Design V2, PM Context (PM Context is designated source of truth for shared facts — see PM Context §0)
 

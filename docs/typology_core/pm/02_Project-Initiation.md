@@ -2,8 +2,8 @@
 
 **Status:** Working draft for internal review. Timelines are placeholders pending sign-off.
 **Document type:** Project Initiation
-**Version:** 0.2
-**Last updated:** 2026-10-31
+**Version:** 0.3 (adds §8 retention risk row and §9 Gate 6 retention decision — ADR-002)
+**Last updated:** 2026-11-20
 **Owner:** PM
 **Depends on / cross-referenced by:** Project Charter, MVP Definition, Project Playbook, High-Level Design V2, PM Context (PM Context is designated source of truth for shared facts — see PM Context §0)
 

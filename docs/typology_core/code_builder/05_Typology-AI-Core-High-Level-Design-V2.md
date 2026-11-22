@@ -2,8 +2,8 @@
 
 **High-Level Design**
 
-**Version:** 0.3 (V2 aligned with Phase 1 review decisions)
-**Last updated:** 2026-10-31
+**Version:** 0.4 (adds §3a/§3e long-term retention decision — ADR-002)
+**Last updated:** 2026-11-20
 **Owner:** Tech Lead / Architecture
 **Depends on / cross-referenced by:** MVP Definition, Project Playbook, PM Context (source of truth for shared facts — see PM Context §0 and §1.6)
 

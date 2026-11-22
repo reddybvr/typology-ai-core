@@ -2,8 +2,8 @@
 
 **Status:** Working draft. Placeholder scorer; recommendation only — nothing is closed; no live bank systems or real customer data at scale until the vendor gate clears.
 **Document type:** MVP Scope
-**Version:** 0.2
-**Last updated:** 2026-10-31
+**Version:** 0.3
+**Last updated:** 2026-11-20
 **Owner:** Backend/Orchestration Engineer
 **Depends on / cross-referenced by:** Project Charter, Project Initiation Document, Project Playbook, High-Level Design V2, AI SDLC Build Phase, PM Context (PM Context is designated source of truth for shared facts — see PM Context §0)
 
@@ -102,7 +102,7 @@ Build and validate the foundational **Typology AI Core** pipeline: pick up each 
 ##### Platform & Governance Scope
 * Compliance-officer-editable Business Rules Engine (BRE) UI (uses fixed, versioned configuration).
 * Kafka event streaming (monthly batch job instead).
-* Langfuse / OpenTelemetry observability stack and long-term tiered storage (PostgreSQL only, 90 days).
+* Langfuse / OpenTelemetry observability stack and long-term tiered storage such as S3 Glacier (Phase 2). Phase 1 uses PostgreSQL only: full detail for 90 days, plus a compact decision record kept long-term (ADR-002).
 * Analyst action capture (Approve / Reject / Correction Directive) and the L2 re-review loop (Correction Assistant Agent and narration-sufficiency judge).
 * Automation-bias controls (taken up with UI requirements).
 * MRM engagement (before automatic closure).
