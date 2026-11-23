@@ -3,7 +3,7 @@
 **Status:** Working draft. Placeholder scorer; recommendation only — nothing is closed; no live bank systems or real customer data at scale until the vendor gate clears.
 **Document type:** MVP Scope
 **Version:** 0.3
-**Last updated:** 2026-11-20
+**Last updated:** 2026-11-22
 **Owner:** Backend/Orchestration Engineer
 **Depends on / cross-referenced by:** Project Charter, Project Initiation Document, Project Playbook, High-Level Design V2, AI SDLC Build Phase, PM Context (PM Context is designated source of truth for shared facts — see PM Context §0)
 
@@ -40,7 +40,7 @@ Build and validate the foundational **Typology AI Core** pipeline: pick up each 
 * **State Management & Orchestration Skeleton (Step 1):**
   * `AlertState` schema carrying: `alert_id`, `trace_id`, `customer_link_token`, `encrypted_customer_id` + `key_id`, `evidence_ref` + `evidence_hash`, `playbook_version`, `screening_result` (match score, match type, list name, list version), `risk_score`, `pattern_signals`, `red_flags`, `routing_decision` (FP / Medium / Escalate), `rule_fired`, `justification`, `flags`, and version fields (scorer, ruleset, playbook, prompt, template, LLM model, watchlist date, pipeline). No encryption or decryption keys in state.
   * LangGraph stateful orchestration shell for node execution and state handoff, with checkpoints in PostgreSQL.
-  * PostgreSQL store for decision records, evidence, screening results, narratives, step-level traces and batch summaries; 90-day retention.
+  * PostgreSQL store for decision records, evidence, screening results, narratives, step-level traces and batch summaries; full detail kept 90 days (long-term compact record: ADR-002).
 
 ##### Specialist Agent Capabilities
 * **Data Researcher Agent (Step 2):**

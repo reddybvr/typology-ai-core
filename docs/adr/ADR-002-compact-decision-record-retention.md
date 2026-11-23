@@ -1,7 +1,7 @@
 # ADR-002 — Long-term compact decision record
 
 **Version:** 0.2 (draft)
-**Last updated:** 2026-11-20
+**Last updated:** 2026-11-22
 **Owner:** PM + Compliance
 **Status:** Proposed — decision recorded in 16_PM-Context.md §2 (resolved 2026-11-17); retention period to be pinned by Compliance ✏️
 **Related:** 16_PM-Context.md §2, §1.6; 05_Typology-AI-Core-High-Level-Design-V2.md §3a, §3e; 03_MVP-build.md §5; 02_Project-Initiation.md §8, §9
@@ -36,7 +36,7 @@ Phase 1 keeps full-detail records (evidence, traces, checkpoints, decision rows)
 - New database migration for `decision_records_compact` and a `retention_purge` role (db/migrations, db/roles).
 - Purge job for full-detail records must exclude this table; a separate job handles expiry of compact records.
 - PII scan scope extended to this table.
-- Storage: about 2–5 KB per alert per year of retention.
+- Storage: about 2–5 KB per alert, kept for the retention period.
 
 **Documents to update (propagation, PM-Context §0)**
 - 05_HLD §3a and §3e: replace "pending confirmation" notes with this decision.
