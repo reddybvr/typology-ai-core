@@ -2,8 +2,8 @@
 
 **High-Level Design**
 
-**Version:** 0.4 (adds §3a/§3e long-term retention decision — ADR-002)
-**Last updated:** 2026-11-20
+**Version:** 0.5 (corrects the source of the Phase 1 decisions)
+**Last updated:** 2026-11-26
 **Owner:** Tech Lead / Architecture
 **Depends on / cross-referenced by:** MVP Definition, Project Playbook, PM Context (source of truth for shared facts — see PM Context §0 and §1.6)
 
@@ -11,7 +11,7 @@
 
 ***Interim Note : Sections 1 and 2 are fully specified; sections 3-5 remain as directives pending further work.***
 
-> **Phase 1 alignment (2026-10-31).** This version applies the decisions from *Typology AI Core — Review Findings and Agreed Decisions*:
+> **Phase 1 alignment (2026-10-31).** This version applies the Phase 1 decisions recorded in PM Context §1.6:
 > - **Recommendation only.** Every alert is scored and dispositioned FP / Medium / Escalate; nothing is closed. Auto-close only after validation and MRM sign-off.
 > - **Monthly batch, no Kafka.** The existing process loads alerts into the DB; a monthly batch job starts the agentic process. Kafka topics (§3) are Phase 2+, only if alert frequency increases.
 > - **PostgreSQL only.** All records and step-level traces in PostgreSQL, 90-day retention. OpenTelemetry/Langfuse and Glacier tiering (§3) are Phase 2.

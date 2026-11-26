@@ -1,8 +1,8 @@
 # Project README — Typology AI Core
 
 **Status:** Working draft for internal review — this document set is not final or audited until formal sign-off (see Project Charter §13).
-**Version:** 0.4
-**Last updated:** 2026-11-20
+**Version:** 0.5
+**Last updated:** 2026-11-26
 **Owner:** PM
 
 ---
@@ -11,7 +11,7 @@
 
 **Typology AI Core** is an agentic AI system that automates first-level (L1) research of anti-money-laundering (AML) alerts — gathering evidence through fixed playbooks, screening watchlists inside a Secure Enclave, scoring risk, and assigning every alert a disposition (False Positive, Medium, or Escalate) through fixed, deterministic rules, never model judgment. Phase 1 builds this pipeline on the monthly alert batch with a placeholder scorer and **recommends only: nothing is closed, and every alert goes to an analyst**. After months of validation and Model Risk Management sign-off, Phase 2 scales toward a live pilot with automatic closure of false positives inside a Tier-1 institution.
 
-For the full narrative, start with **pm/01_Project-Charter.md**. The decisions behind version 0.2 are recorded in **Typology AI Core — Review Findings and Agreed Decisions** and summarized in **pm/16_PM-Context.md** §1.6.
+For the full narrative, start with **pm/01_Project-Charter.md**. The decisions behind version 0.2 were developed through internal working reviews and are recorded in **pm/16_PM-Context.md** §1.6 (no separate review-findings document exists).
 
 ---
 
@@ -66,5 +66,5 @@ This project is documented across nineteen numbered files (00–18) plus the ADR
 * Named owners still needed in place of role placeholders (e.g., "Backend/Orchestration Engineer") in each document header, and a named approver for the G6 quality gate (see 07_stage_gates_and_remediation.md).
 * No dollar figures or baseline metrics (current alert volume, cost per manual review, research time per alert) yet — needed before validation starts.
 * LLM vendor and production risk model sourcing remain open decisions — tracked in pm/16_PM-Context.md §2.
-* Items pending confirmation from the review (batch-job safeguards, prompt-injection tools, Phase 1 KPI target owner, analyst decision log, LLM pinning) — tracked in pm/16_PM-Context.md §2.
+* Items pending confirmation (batch-job safeguards, prompt-injection tools, Phase 1 KPI target owner, analyst decision log, LLM pinning) — tracked in pm/16_PM-Context.md §2.
 * Formal sign-off still required from: AML SME/Business Analyst, Security Engineer, Compliance/Audit Liaison, Finance, and — before automatic closure — Model Risk Management (per pm/01_Project-Charter.md §13).

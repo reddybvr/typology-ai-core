@@ -2,8 +2,8 @@
 
 **Status:** Working draft for internal review. Timelines are placeholders pending sign-off.
 **Document type:** Project Initiation
-**Version:** 0.3 (adds §8 retention risk row and §9 Gate 6 retention decision — ADR-002)
-**Last updated:** 2026-11-20
+**Version:** 0.4 (corrects M0 status in §6)
+**Last updated:** 2026-11-26
 **Owner:** PM
 **Depends on / cross-referenced by:** Project Charter, MVP Definition, Project Playbook, High-Level Design V2, PM Context (PM Context is designated source of truth for shared facts — see PM Context §0)
 
@@ -88,7 +88,7 @@ Transaction-monitoring systems generate more AML alerts than analysts can review
 
 | **Milestone** | **Target** |
 | :--- | :--- |
-| M0 — Alignment Gate (Phase 1 build decisions) | Complete (review decisions, 2026-10-31) |
+| M0 — Alignment Gate (Phase 1 build decisions) | Decisions recorded (2026-10-31); sign-off pending |
 | M1 — Evaluation Harness First (golden data before each feature) | Current phase, ongoing |
 | M2 — Foundation (batch pickup, AlertState, orchestration, PostgreSQL, traces) | Current phase |
 | M3 — Evidence (playbooks, hash, completeness check) | Current phase |

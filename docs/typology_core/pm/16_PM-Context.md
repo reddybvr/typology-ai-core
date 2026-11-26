@@ -3,8 +3,8 @@
 **Purpose of this document:** A single working reference for the project manager — the architectural decisions already resolved, the open questions still outstanding, the C-suite pressure points to expect, and the governance frameworks needing alignment.
 
 **Document type:** PM Context
-**Version:** 0.6
-**Last updated:** 2026-11-20
+**Version:** 0.7
+**Last updated:** 2026-11-26
 **Owner:** PM
 **Depends on / cross-referenced by:** Project Charter, Project Initiation Document, MVP Definition, Project Playbook, High-Level Design V2, AI SDLC Build Phase
 
@@ -14,12 +14,13 @@
 
 This document is designated the **source of truth for shared facts** across the Typology AI Core document set — architectural decisions, open decisions, financial framing, and stakeholder positioning. The Charter, Project Initiation Document, MVP Definition, Playbook and High-Level Design each restate relevant facts for their own audience, but where a shared fact changes (e.g., an architectural decision resolves, an open item closes, a guardrail is revised), it should be updated here first, logged in the Change Log below, then propagated to the other documents per their "Depends on" listings.
 
-The decisions recorded in version 0.2 come from the architecture and MVP review, captured in **Typology AI Core — Review Findings and Agreed Decisions** (31 Oct 2026).
+The decisions recorded in version 0.2 were developed through internal working reviews (PM-led) and recorded directly in this document from 2026-10-31. No separate review-findings document exists; this document is the record.
 
 ##### Change Log
 
 | **Date** | **Doc changed** | **Section** | **Change** | **Updated by** |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-11-26 | PM Context §0, §1.1, §1.6; README; HLD; MVP §4; PID §6 | Source of decisions | Correction: removed references to a "Review Findings and Agreed Decisions" document (31 Oct 2026) that does not exist; decisions described as recorded 2026-10-31 from internal working reviews; M0 status changed to "Decisions recorded; sign-off pending". Earlier change-log rows left unchanged as history | PM |
 | 2026-11-20 | README | Document set | Gate references and file list updated to AI SDLC v1.1 | PM |
 | 2026-11-20 | PM Context §1.6; HLD §3a, §3e; MVP §5; Playbook §6, §8; Charter §11; PID §8, §9; ADR-002 (new) | Retention | Long-term decision record resolved 2026-11-17 (§2) propagated: full detail 90 days; compact, append-only decision record kept 5–7 years in a separate table, period to be pinned by Compliance; ADR-002 drafted (Proposed) | PM |
 | 2026-11-19 | Repository, 06_AI_SDLC_Development_Build_Phase.md, .claude/memory.md, .claude/memory-bank.md | Structure review (Section 2, folders) | Moved docs/code_builder/repo-structure-proposal.md to docs/typology_core/code_builder/ (was one level short of its siblings); documented sprints/\<SprintID\>/evidence/ as the sole EVIDENCE location in 06_AI_SDLC §6 Inputs; removed docs/sprints/, docs/prompts/, docs/archive/, docs/scriptsdocs/ (empty, untracked, no stated purpose — config/prompts/ remains the sole prompts location); added a guardrail reminder against golden-data labels (#6) and real customer/PII data (#4) to .claude/memory.md and memory-bank.md; closed finding #9 by adding the nbstripout safeguard for notebooks/ (.gitattributes filter, nbstripout dev dependency, README setup note, CI check in .github/workflows/notebook-outputs.yml) | PM |
@@ -79,7 +80,7 @@ The decisions recorded in version 0.2 come from the architecture and MVP review,
    - **Encrypted ID:** used only to reveal identity to an authorized person.
 5. **Memory wiping** — Raw PII is zeroed in memory after each check; short-lived containers; no disk, swap or logs.
 
-**Key management and reveal (agreed 2026-10-31, priority P0/P1):**
+**Key management and reveal (recorded 2026-10-31, priority P0/P1):**
 - Encryption and decryption keys **never leave KMS**; AlertState and the database carry only the encrypted ID and its `key_id`.
 - KMS permissions by role, enforced in the KMS key policy: enclave — encrypt and hash only; re-link service — decrypt only; agents, LLM and logs — no KMS access.
 - A dedicated **re-link service** is the only path from token back to identity: role-based reveal for **L1 and L2 analysts**, on demand, one alert at a time, never available to AI components. Every reveal is logged in `pii_reveal_log` (analyst ID, alert ID, timestamp, reason).
@@ -110,7 +111,7 @@ To prevent LLM vendor lock-in:
 * MRM is **not engaged in Phase 1**. MRM is engaged **before auto-close goes live**, and reviews the documented Phase 1 validation (samples, ground truth, results).
 * If MRM requires a formal statistical power analysis rather than SME dataset sign-off, it will be incorporated into the auto-close approval conditions without delaying the Phase 1 build.
 
-##### 1.6 Phase 1 Scope Decisions (from the architecture/MVP review, 2026-10-31)
+##### 1.6 Phase 1 Scope Decisions (recorded 2026-10-31)
 
 Phase 1 builds the agentic process only: it scores every alert, recommends a disposition, closes nothing, and sends all alerts to analysts for review. Governance items — MRM, formal sign-offs, baseline capture — move to the review after Phase 1.
 
