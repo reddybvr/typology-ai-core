@@ -4,7 +4,7 @@
 ## 1. What this repository is
 Typology AI Core is an agentic AI system that automates first-level (L1) AML alert research: gathering evidence through fixed playbooks, screening watchlists inside a Secure Enclave, scoring risk, and assigning every alert a disposition (False Positive, Medium, or Escalate) through fixed, versioned rules — never model judgment.
 Phase 1 builds this pipeline on the monthly alert batch with a placeholder scorer and **recommends only**: nothing is closed, and every alert goes to an analyst.
-Full narrative: `docs/typology_core/pm/01_Project-Charter.md`. Shared facts (guardrails, architecture decisions, open items) are sourced from `docs/typology_core/pm/16_PM-Context.md` — check there before trusting a stale restatement elsewhere.
+Full narrative: `docs/pm/01_Project-Charter.md`. Shared facts (guardrails, architecture decisions, open items) are sourced from `docs/pm/16_PM-Context.md` — check there before trusting a stale restatement elsewhere.
 
 ## 2. Non-negotiable guardrails
 1. **The AI never makes the final call.** The model produces a probabilistic risk score; fixed, versioned, auditable rules turn it into a disposition. In Phase 1 every disposition is a recommendation reviewed by an analyst.
