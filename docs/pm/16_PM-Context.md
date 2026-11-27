@@ -3,7 +3,7 @@
 **Purpose of this document:** A single working reference for the project manager — the architectural decisions already resolved, the open questions still outstanding, the C-suite pressure points to expect, and the governance frameworks needing alignment.
 
 **Document type:** PM Context
-**Version:** 0.7
+**Version:** 0.8
 **Last updated:** 2026-11-26
 **Owner:** PM
 **Depends on / cross-referenced by:** Project Charter, Project Initiation Document, MVP Definition, Project Playbook, High-Level Design V2, AI SDLC Build Phase
@@ -20,6 +20,7 @@ The decisions recorded in version 0.2 were developed through internal working re
 
 | **Date** | **Doc changed** | **Section** | **Change** | **Updated by** |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-11-26 | MVP §4; PID §6; G1 Retrospective §M0 | M0 sign-off | M0 — Alignment Gate signed off by reddybvr as Reviewer and Engineering Lead (one person, two roles; see G1 Retrospective lesson L1); status set to Complete | PM |
 | 2026-11-26 | Repository, CLAUDE.md, .claude/memory-bank.md, .claude/skills/sprint-start/SKILL.md, repo-structure-proposal §3 | Structure | Removed the redundant docs/typology_core/ level; documents now sit directly under docs/ (adr, auditor, code_builder, pm, scrum_planner); references updated; 2026-11-19 row left as history | PM |
 | 2026-11-26 | PM Context §0, §1.1, §1.6; README; HLD; MVP §4; PID §6 | Source of decisions | Correction: removed references to a "Review Findings and Agreed Decisions" document (31 Oct 2026) that does not exist; decisions described as recorded 2026-10-31 from internal working reviews; M0 status changed to "Decisions recorded; sign-off pending". Earlier change-log rows left unchanged as history | PM |
 | 2026-11-20 | README | Document set | Gate references and file list updated to AI SDLC v1.1 | PM |

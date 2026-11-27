@@ -2,7 +2,7 @@
 
 **Status:** Working draft. Placeholder scorer; recommendation only — nothing is closed; no live bank systems or real customer data at scale until the vendor gate clears.
 **Document type:** MVP Scope
-**Version:** 0.4
+**Version:** 0.5
 **Last updated:** 2026-11-26
 **Owner:** Backend/Orchestration Engineer
 **Depends on / cross-referenced by:** Project Charter, Project Initiation Document, Project Playbook, High-Level Design V2, AI SDLC Build Phase, PM Context (PM Context is designated source of truth for shared facts — see PM Context §0)
@@ -81,7 +81,7 @@ Build and validate the foundational **Typology AI Core** pipeline: pick up each 
 
 | **Milestone** | **Scope** | **Exit checks** | **Concurrence** |
 | :--- | :--- | :--- | :--- |
-| **M0 — Alignment Gate** | Build decisions settled (disposition mapping, fail-safe, playbooks, LLM role, PostgreSQL) | Recorded in PM Context §1.6 | Decisions recorded (2026-10-31); sign-off pending  |
+| **M0 — Alignment Gate** | Build decisions settled (disposition mapping, fail-safe, playbooks, LLM role, PostgreSQL) | Recorded in PM Context §1.6 | Reviewer + Engineering Lead — Complete (2026-11-26)  |
 | **M1 — Evaluation Harness First** | AML SME golden alerts (input, expected disposition, expected reason, rule tested) before each feature; 50–100 alerts plus 20–30 edge cases, growing over time | Tests exist before coding; coding agent can read but not change golden data | Standard |
 | **M2 — Foundation** | Step 0 batch pickup, Step 1 AlertState, LangGraph, PostgreSQL, step-level traces, version stamping | Alerts loaded = alerts recorded; every record has versions and a full trace; no alert processed twice | Standard |
 | **M3 — Evidence** | Step 2 playbooks, evidence hash, completeness check | Same evidence on re-run; blocked source → Medium; unknown type → Medium; hash mismatch detected on altered record; nothing written to source systems | Standard |

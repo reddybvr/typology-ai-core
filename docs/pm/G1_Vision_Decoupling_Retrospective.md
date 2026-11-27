@@ -1,6 +1,6 @@
 # G1 — Vision Decoupling Retrospective
 
-**Version:** 0.2 (draft)
+**Version:** 0.3 (draft)
 **Last updated:** 2026-11-26
 **Owner:** PM
 **Status:** Living document — one section added per milestone
@@ -18,7 +18,7 @@ Status key: **Met** · **Fixed** (corrected, with date) · **Missing**
 
 | Milestone | Scope (03_MVP-build §4) | Status | Open gaps | Section |
 |---|---|---|---|---|
-| M0 — Alignment Gate | Build decisions settled | Decisions recorded; sign-off pending | 1 (sign-off) | §M0 |
+| M0 — Alignment Gate | Build decisions settled | Decisions recorded; signed off (2026-11-26) | — | §M0 |
 | M1 — Evaluation Harness First | Golden alerts and harness before each feature | Not started | — | — |
 | M2 — Foundation | Batch pickup, AlertState, LangGraph, PostgreSQL, traces | Not started | — | — |
 | M3 — Evidence | Playbooks, evidence hash, completeness check | Not started | — | — |
@@ -44,9 +44,9 @@ Status key: **Met** · **Fixed** (corrected, with date) · **Missing**
 | E6 | Exit check: decisions recorded in PM-Context §1.6 | PM-Context §1.6 | Met | — |
 | E7 | Source of the decisions is traceable | PM-Context §0; README; HLD Phase 1 note | Fixed (2026-11-26) | A non-existent "Review Findings and Agreed Decisions" document was cited in five documents; replaced with "internal working reviews, recorded in PM-Context §1.6" |
 | E8 | M0 status matches the evidence | MVP §4; PID §6 | Fixed (2026-11-26) | "Complete" changed to "Decisions recorded (2026-10-31); sign-off pending" |
-| E9 | M0 signed off: who approved, and when | — | **Missing** | Name the signers and record the sign-off below |
+| E9 | M0 signed off: who approved, and when | Sign-off table below  | Met (2026-11-26) | Signed by one person in two roles (Reviewer, Engineering Lead); see L1  |
 
-**Result:** content complete (E1–E6). M0 closes when E9 is done.
+**Result:** M0 closed 2026-11-26 (E1–E9 all Met).
 
 ### Corrections made
 
@@ -70,10 +70,10 @@ Status key: **Met** · **Fixed** (corrected, with date) · **Missing**
 
 | Role | Name | Date |
 |---|---|---|
-| | | |
-| | | |
+| Reviewer | reddybvr | 2026-11-26 |
+| Engineering Lead | reddybvr | 2026-11-26 |
 
-*Signers to be decided (E9).*
+*Both roles held by the same person; no independent second approver for M0 (see L1).*
 
 ---
 
