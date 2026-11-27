@@ -1,7 +1,7 @@
 # Repository Structure Proposal — Typology AI Core
 
 **Version:** 0.2 (draft)
-**Last updated:** 2026-11-22
+**Last updated:** 2026-11-26
 **Owner:** Engineering Lead
 **Status:** Implemented on branch `feature-repo-structure`; for review before merge to `main`
 **Depends on / cross-referenced by:** 03_MVP-build, 05_Typology-AI-Core-High-Level-Design-V2, 06_AI_SDLC_Development_Build_Phase, 07_stage_gates_and_remediation, 16_PM-Context, ADR-001
@@ -50,11 +50,10 @@ Folders only, three levels deep, as of 2026-11-22 (`tree -a -d -L 3`, excluding 
 │   └── roles
 ├── docs
 │   ├── adr
-│   └── typology_core
-│       ├── auditor
-│       ├── code_builder
-│       ├── pm
-│       └── scrum_planner
+│   ├── auditor
+│   ├── code_builder
+│   ├── pm
+│   └── scrum_planner
 ├── evaluation
 │   ├── fixtures
 │   │   └── synthetic

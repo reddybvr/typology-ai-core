@@ -20,6 +20,7 @@ The decisions recorded in version 0.2 were developed through internal working re
 
 | **Date** | **Doc changed** | **Section** | **Change** | **Updated by** |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-11-26 | Repository, CLAUDE.md, .claude/memory-bank.md, .claude/skills/sprint-start/SKILL.md, repo-structure-proposal §3 | Structure | Removed the redundant docs/typology_core/ level; documents now sit directly under docs/ (adr, auditor, code_builder, pm, scrum_planner); references updated; 2026-11-19 row left as history | PM |
 | 2026-11-26 | PM Context §0, §1.1, §1.6; README; HLD; MVP §4; PID §6 | Source of decisions | Correction: removed references to a "Review Findings and Agreed Decisions" document (31 Oct 2026) that does not exist; decisions described as recorded 2026-10-31 from internal working reviews; M0 status changed to "Decisions recorded; sign-off pending". Earlier change-log rows left unchanged as history | PM |
 | 2026-11-20 | README | Document set | Gate references and file list updated to AI SDLC v1.1 | PM |
 | 2026-11-20 | PM Context §1.6; HLD §3a, §3e; MVP §5; Playbook §6, §8; Charter §11; PID §8, §9; ADR-002 (new) | Retention | Long-term decision record resolved 2026-11-17 (§2) propagated: full detail 90 days; compact, append-only decision record kept 5–7 years in a separate table, period to be pinned by Compliance; ADR-002 drafted (Proposed) | PM |
