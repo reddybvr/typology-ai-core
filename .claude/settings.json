@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/evaluation/golden/**)",
+      "Edit(/config/rules/**)",
+      "Edit(/config/playbooks/**)",
+      "Edit(/config/masking/**)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/CLAUDE.md)",
+      "Read(/.env)",
+      "Bash(git push *)"
+    ],
+    "ask": [
+      "Edit(/services/enclave/**)",
+      "Edit(/services/relink/**)",
+      "Edit(/infra/policies/**)",
+      "Edit(/db/roles/**)"
+    ]
+  }
+}

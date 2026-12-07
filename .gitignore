@@ -7,3 +7,9 @@ evaluation/datasets/raw/
 **/*.raw.json
 .ipynb_checkpoints/
 .DS_Store
+.claude/settings.local.json
+evaluation/reports/
+.mypy_cache/
+.pytest_cache/
+.import_linter_cache/
+*.egg-info/

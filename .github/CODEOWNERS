@@ -1,0 +1,13 @@
+# CODEOWNERS — maker-checker for controlled paths (06_AI_SDLC §3, Elevated)
+# Replace YOUR_ORG/<team> with real GitHub teams, then uncomment.
+# /evaluation/golden/   @YOUR_ORG/aml-sme
+# /config/rules/        @YOUR_ORG/aml-sme
+# /config/playbooks/    @YOUR_ORG/aml-sme
+# /config/templates/    @YOUR_ORG/aml-sme
+# /config/masking/      @YOUR_ORG/aml-sme @YOUR_ORG/security
+# /services/enclave/    @YOUR_ORG/security
+# /services/relink/     @YOUR_ORG/security
+# /infra/policies/      @YOUR_ORG/security
+# /db/roles/            @YOUR_ORG/security
+# /CLAUDE.md            @YOUR_ORG/eng-lead
+# /.claude/             @YOUR_ORG/eng-lead

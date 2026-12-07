@@ -1,0 +1,41 @@
+name: Notebook outputs
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check-stripped:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Fail if any notebook has unstripped outputs
+        run: |
+          python3 - <<'EOF'
+          import json
+          import pathlib
+          import sys
+
+          failed = False
+          for path in pathlib.Path(".").rglob("*.ipynb"):
+              if ".ipynb_checkpoints" in path.parts:
+                  continue
+              text = path.read_text()
+              if not text.strip():
+                  continue  # empty placeholder, nothing to check
+              nb = json.loads(text)
+              for i, cell in enumerate(nb.get("cells", [])):
+                  if cell.get("outputs"):
+                      print(f"{path}: cell {i} has non-empty outputs")
+                      failed = True
+                  if cell.get("execution_count") is not None:
+                      print(f"{path}: cell {i} has execution_count set")
+                      failed = True
+
+          if failed:
+              print("\nRun `uv run nbstripout --install` locally and re-commit.")
+              sys.exit(1)
+          EOF
