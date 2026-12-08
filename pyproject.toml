@@ -2,7 +2,103 @@
 name = "agentic-ai-project"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+  # --- Orchestration ---------------------------------------------------
+  "langgraph==1.2.12",
+  # --- State schema -----------------------------------------------------
+  "pydantic==2.13.5",
+  # --- Database access / migrations -------------------------------------
+  # SQLAlchemy is capped at the 2.0 line: the latest release is 2.1.x, but the stack specifies 2.0
+  "sqlalchemy==2.0.54",
+  "alembic==1.20.0",
+  # psycopg2-binary = prebuilt wheel, no libpq-dev / compiler needed (dev use; see notes)
+  "psycopg2-binary==2.9.13",
+  # Python-side vector column type. Only used once vector tables exist; the Postgres
+  # extension itself comes from the pgvector Docker image
+  "pgvector==0.5.0",
+  # --- Mock data API ------------------------------------------------------
+  "fastapi==0.142.2",
+  "uvicorn[standard]==0.54.0",
+  # --- Config (routing thresholds YAML) -----------------------------------
+  "pyyaml==6.0.3",
+  # --- Observability (OpenTelemetry to console) ---------------------------
+  # ConsoleSpanExporter ships inside opentelemetry-sdk
+  "opentelemetry-api==1.45.0",
+  "opentelemetry-sdk==1.45.0",
+]
 
+[dependency-groups]
+dev = [
+  "pytest==9.1.1",
+  "httpx==0.28.1",  # required by FastAPI's TestClient
+  # Strips notebook cell outputs via the git filter in .gitattributes, so that
+  # raw evidence/PII run in notebooks/ never lands in git history (guardrail #4).
+  # Run `uv run nbstripout --install` once per clone to activate the filter.
+  "nbstripout==0.8.1",
+]
+
+[project.optional-dependencies]
+# Verified compatible with the above, but not installed by default.
+langfuse = [
+  # Langfuse Python SDK (the Langfuse *server* runs in Docker; this is only the client)
+  "langfuse==4.16.0",
+]
+postgres-checkpoint = [
+  # LangGraph Postgres checkpointer. NOTE: this uses psycopg v3, a different driver
+  # than psycopg2 above. They coexist, but see notes on SQLAlchemy URL dialects.
+  "langgraph-checkpoint-postgres==3.1.2",
+  "psycopg[binary]==3.3.6",
+]
+[project.scripts]
+typology-batch = "typology_core.batch.job:main"
 [tool.ruff]
 line-length = 100
+
+[tool.importlinter]
+root_packages = ["typology_core"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Core never imports adapters (only batch/, the composition root, may)"
+type = "forbidden"
+source_modules = [
+  "typology_core.domain",
+  "typology_core.ports",
+  "typology_core.orchestration",
+  "typology_core.agents",
+  "typology_core.audit",
+  "typology_core.config",
+]
+forbidden_modules = ["typology_core.adapters"]
+
+[[tool.importlinter.contracts]]
+name = "Routing never touches an LLM (guardrails #1, #7)"
+type = "forbidden"
+source_modules = [
+  "typology_core.orchestration.routing",
+  "typology_core.orchestration.red_flags",
+  "typology_core.orchestration.failsafe",
+]
+forbidden_modules = ["typology_core.ports.llm", "typology_core.adapters"]
+
+[[tool.importlinter.contracts]]
+name = "LLM vendor SDKs only in adapters/llm"
+type = "forbidden"
+source_modules = [
+  "typology_core.domain",
+  "typology_core.ports",
+  "typology_core.orchestration",
+  "typology_core.agents",
+  "typology_core.audit",
+  "typology_core.batch",
+  "typology_core.config",
+  "typology_core.adapters.gateway",
+  "typology_core.adapters.persistence",
+]
+forbidden_modules = ["openai", "anthropic", "boto3"]
+
+[[tool.importlinter.contracts]]
+name = "Nothing in src imports the enclave or re-link services"
+type = "forbidden"
+source_modules = ["typology_core"]
+forbidden_modules = ["typology_enclave", "typology_relink"]
