@@ -1,8 +1,8 @@
 # AI SDLC — Development / Build Phase
 
 **Status:** Approved
-**Version:** 1.1
-**Last updated:** 2026-11-19
+**Version:** 1.2
+**Last updated:** 2026-12-12
 **Owner:** PM / Engineering Lead
 **Scope:** Build phase only. Excludes project initiation, business-case approval, production deployment and post-production monitoring.
 
@@ -32,16 +32,16 @@
 
 # 1. Mental Model and Roles
 
-| Stage | Done by | Role | Gate |
-|---|---|---|---|
-| 1. Development Specification | Claude.ai / strategic AI | Define WHAT is built and the acceptance/audit criteria | G0 (entry), G1 |
-| 2. Session / WBS Planning | Google AI | Decompose the sprint into bounded sessions and tasks | G2 |
-| 3. Agentic Development | Claude Code in the IDE | BUILD the approved scope: PLAN → CONCUR → ACT → VERIFY → COMMIT → EVIDENCE | G3 (per session) |
-| 4. AI-Specific Evaluation | Evaluation harness | PROVE behaviour within thresholds | G4 |
-| 5. Independent AI Audit | Gemini (or a model separate from the builder) + deterministic evidence | CHALLENGE the build against predefined criteria | G5 |
-| 6. Development Quality Gate | Named human approver | DECIDE whether the sprint is complete | G6 |
-| 7. Sprint Retrospective | Retrospective participants (Section 8) | VERIFY the current sprint through its retrospective; log lessons for the next sprint | G7 |
-| 8. Handshake | Sprint team | CONFIRM all sprint work is done, or HAND OFF unfinished work to the next sprint | G8 |
+| Stage | Done by | Role | Gate | Gate Deliverable (Outcome) |
+|---|---|---|---|---|
+| 1. Development Specification | Claude.ai / strategic AI | Define WHAT is built and the acceptance/audit criteria | G0 (entry), G1 | G0: Comprehension grid signed (`<SprintID>_comprehension_grid.md`). G1: Specification + audit specification approved (`<SprintID>_spec.md`, `<SprintID>_spec_audit.md`) |
+| 2. Session / WBS Planning | Google AI | Decompose the sprint into bounded sessions and tasks | G2 | Session/WBS plan with concurrence levels approved |
+| 3. Agentic Development | Claude Code in the IDE | BUILD the approved scope: PLAN → CONCUR → ACT → VERIFY → COMMIT → EVIDENCE | G3 (per session) | Session CONCUR given, VERIFY passed, work committed (per session) |
+| 4. AI-Specific Evaluation | Evaluation harness | PROVE behaviour within thresholds | G4 | Evaluation thresholds + mandatory controls passed, [`09_build_phase_checklist.md`](code_builder/09_build_phase_checklist.md) complete |
+| 5. Independent AI Audit | Gemini (or a model separate from the builder) + deterministic evidence | CHALLENGE the build against predefined criteria | G5 | Independent audit report issued (`<SprintID>_audit_report.md`) — PASS / PASS WITH CONDITIONS / FAIL |
+| 6. Development Quality Gate | Named human approver | DECIDE whether the sprint is complete | G6 | Quality-gate decision recorded — [`08_definition_of_done.md`](scrum_planner/08_definition_of_done.md) met |
+| 7. Sprint Retrospective | Retrospective participants (Section 8) | VERIFY the current sprint through its retrospective; log lessons for the next sprint | G7 | Retrospective held, lessons logged (`<SprintID>_retrospective.md`) |
+| 8. Handshake | Sprint team | CONFIRM all sprint work is done, or HAND OFF unfinished work to the next sprint | G8 | Handshake complete — all work confirmed done or handed off ([`18_sprint_handshake_template.md`](18_sprint_handshake_template.md)) |
 
 Gates and remediation: [`07_stage_gates_and_remediation.md`](07_stage_gates_and_remediation.md). On failure, work returns to the stage where the fault started.
 

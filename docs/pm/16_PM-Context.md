@@ -3,8 +3,8 @@
 **Purpose of this document:** A single working reference for the project manager — the architectural decisions already resolved, the open questions still outstanding, the C-suite pressure points to expect, and the governance frameworks needing alignment.
 
 **Document type:** PM Context
-**Version:** 0.8
-**Last updated:** 2026-11-26
+**Version:** 1.3
+**Last updated:** 2026-12-17
 **Owner:** PM
 **Depends on / cross-referenced by:** Project Charter, Project Initiation Document, MVP Definition, Project Playbook, High-Level Design V2, AI SDLC Build Phase
 
@@ -20,6 +20,13 @@ The decisions recorded in version 0.2 were developed through internal working re
 
 | **Date** | **Doc changed** | **Section** | **Change** | **Updated by** |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-17 | sprints/M1/P1-S01/ (new) | P1-S01 Stage 1 artifacts | Added drafts for the first M1 sprint: P1-S01_comprehension_grid.md v0.5, P1-S01_spec.md v0.2, P1-S01_spec_audit.md v0.2 (all unsigned; G0/G1 pending) and golden_v1.csv (20 alerts, labels approved by the AML SME 2026-12-17; ruleset v0.1). Spec Part 4.4 records the AML SME's rule 6 interpretation: `POSSIBLE_INJECTION` does not block FP in Phase 1; to be re-assessed before auto-close | PM |
+| 2026-12-17 | 00_Project-Readme.md | Header; Open items | Version 0.6. Removed "a named approver for the G6 quality gate" from the first open item, now resolved in PM Context §2 | PM |
+| 2026-12-17 | PM Context | §2 | G6 quality-gate approver resolved: the Independent Reviewer role (human, separate from the maker) approves G6 and is the independent checker for M1 (golden labels, ADR-001 co-signer, G5 human reviewer, M1 close approver), closing the gap in lesson M0-L1. Convention set: documents refer to roles, and name the AI model where an AI performs a stage; personal names appear only in sign-off tables | PM |
+| 2026-12-17 | repo-structure-proposal.md | Header, §3, §5 | Version 0.3. Status updated: branch `feature-repo-structure` merged to `master` on 2026-12-08; §3 tree date corrected to 2026-11-26 (last structure change); §5 records `master` as the default branch (earlier drafts said `main`) for branch protection, CODEOWNERS reviews and CI | PM |
+| 2026-12-13 | Sprint scope (M1, M2) | Table-creation order | Decision: the L5 item "table-creation order" (2026-11-18 row) is reassigned from the first sprint to the acceptance criteria of the first M2 — Foundation sprint, because the PostgreSQL tables are Step 0/1 scope (MVP §3–§4; HLD §3a). The first sprint (P1-S01, M1) has no database scope and lists it as out of scope. The 2026-11-18 row is left as history | PM |
+| 2026-12-12 | 15_lessons_learned_register.md | Header, intro, Register | Version 1.1. Added M0 lessons M0-L1 (Governance / guardrail gap), M0-L2 and M0-L3 (Specification gap) from G1 Vision Decoupling Retrospective §M0; lesson IDs now milestone- or sprint-prefixed and never reused; milestone retrospectives added as a source | PM |
+| 2026-12-12 | 06_AI_SDLC_Development_Build_Phase.md | §1; header | Version 1.2. Added a "Gate Deliverable (Outcome)" column to the §1 Mental Model and Roles table, naming the deliverable each gate (G0–G8) produces; no other content changed | PM |
 | 2026-11-26 | MVP §4; PID §6; G1 Retrospective §M0 | M0 sign-off | M0 — Alignment Gate signed off by reddybvr as Reviewer and Engineering Lead (one person, two roles; see G1 Retrospective lesson L1); status set to Complete | PM |
 | 2026-11-26 | Repository, CLAUDE.md, .claude/memory-bank.md, .claude/skills/sprint-start/SKILL.md, repo-structure-proposal §3 | Structure | Removed the redundant docs/typology_core/ level; documents now sit directly under docs/ (adr, auditor, code_builder, pm, scrum_planner); references updated; 2026-11-19 row left as history | PM |
 | 2026-11-26 | PM Context §0, §1.1, §1.6; README; HLD; MVP §4; PID §6 | Source of decisions | Correction: removed references to a "Review Findings and Agreed Decisions" document (31 Oct 2026) that does not exist; decisions described as recorded 2026-10-31 from internal working reviews; M0 status changed to "Decisions recorded; sign-off pending". Earlier change-log rows left unchanged as history | PM |
@@ -154,7 +161,7 @@ Phase 1 builds the agentic process only: it scores every alert, recommends a dis
 | **Analyst decision log** | **Open.** Validation, auto-close governance and automation-bias checks need at least a simple log of analyst decisions (alert ID, decision, time taken), while no analyst action model is planned in Phase 1. | PM |
 | **LLM pinning** | **Open.** Pin the LLM model version and set temperature to 0 — recommended, not yet confirmed. | Agent/Integration Engineer |
 | **`screening_result` ownership** | **To confirm.** Proposed: the enclave produces the result and the Data Researcher writes it to AlertState; the Security Engineer owns the enclave build. | Backend/Orchestration Engineer + Security Engineer |
-| **G6 quality-gate approver** | **Open.** AI SDLC §16 requires a named human approver for the Development Quality Gate (G6); no person named yet. | PM / Engineering Lead |
+| **G6 quality-gate approver** | **Resolved (2026-12-17).** The **Independent Reviewer** role — a human, separate from the maker — approves G6 (AI SDLC §7; 07_stage_gates). The same role acts as independent checker for M1: golden-label review, ADR-001 co-signer, human reviewer at G5 and M1 close approver (lesson M0-L1). Documents refer to roles; where an AI performs a stage, the model is named (AI SDLC §1). The person holding each role is recorded only in each sprint's sign-off tables. | PM / Engineering Lead |
 | **Evidence PII field list** | **Open.** AML SME and Security to define which evidence fields count as PII and are masked before leaving the Data Researcher. | AML SME + Security Engineer |
 
 ---
