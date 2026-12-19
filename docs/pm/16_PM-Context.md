@@ -3,8 +3,8 @@
 **Purpose of this document:** A single working reference for the project manager — the architectural decisions already resolved, the open questions still outstanding, the C-suite pressure points to expect, and the governance frameworks needing alignment.
 
 **Document type:** PM Context
-**Version:** 1.3
-**Last updated:** 2026-12-17
+**Version:** 1.4
+**Last updated:** 2026-12-18
 **Owner:** PM
 **Depends on / cross-referenced by:** Project Charter, Project Initiation Document, MVP Definition, Project Playbook, High-Level Design V2, AI SDLC Build Phase
 
@@ -20,6 +20,7 @@ The decisions recorded in version 0.2 were developed through internal working re
 
 | **Date** | **Doc changed** | **Section** | **Change** | **Updated by** |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-18 | PM Context §2; 15_lessons_learned_register.md; ADR-001 §6; sprints/M1/P1-S01/ (grid, spec, audit spec) | Sign-off model | Decision: one person (PM / Engineering Lead) holds all manual sign-off roles in the Phase 1 build; the Independent Reviewer role (2026-12-17 row) is withdrawn. Recorded as an accepted risk with compensating controls in §2. Branch protection on `master` changed to PR required with 0 approvals. Lessons register v1.2 (note on M0-L1); ADR-001 v0.2 (§6); P1-S01 grid v0.6, spec v0.3, audit spec v0.3 updated to match | PM |
 | 2026-12-17 | sprints/M1/P1-S01/ (new) | P1-S01 Stage 1 artifacts | Added drafts for the first M1 sprint: P1-S01_comprehension_grid.md v0.5, P1-S01_spec.md v0.2, P1-S01_spec_audit.md v0.2 (all unsigned; G0/G1 pending) and golden_v1.csv (20 alerts, labels approved by the AML SME 2026-12-17; ruleset v0.1). Spec Part 4.4 records the AML SME's rule 6 interpretation: `POSSIBLE_INJECTION` does not block FP in Phase 1; to be re-assessed before auto-close | PM |
 | 2026-12-17 | 00_Project-Readme.md | Header; Open items | Version 0.6. Removed "a named approver for the G6 quality gate" from the first open item, now resolved in PM Context §2 | PM |
 | 2026-12-17 | PM Context | §2 | G6 quality-gate approver resolved: the Independent Reviewer role (human, separate from the maker) approves G6 and is the independent checker for M1 (golden labels, ADR-001 co-signer, G5 human reviewer, M1 close approver), closing the gap in lesson M0-L1. Convention set: documents refer to roles, and name the AI model where an AI performs a stage; personal names appear only in sign-off tables | PM |
@@ -161,7 +162,8 @@ Phase 1 builds the agentic process only: it scores every alert, recommends a dis
 | **Analyst decision log** | **Open.** Validation, auto-close governance and automation-bias checks need at least a simple log of analyst decisions (alert ID, decision, time taken), while no analyst action model is planned in Phase 1. | PM |
 | **LLM pinning** | **Open.** Pin the LLM model version and set temperature to 0 — recommended, not yet confirmed. | Agent/Integration Engineer |
 | **`screening_result` ownership** | **To confirm.** Proposed: the enclave produces the result and the Data Researcher writes it to AlertState; the Security Engineer owns the enclave build. | Backend/Orchestration Engineer + Security Engineer |
-| **G6 quality-gate approver** | **Resolved (2026-12-17).** The **Independent Reviewer** role — a human, separate from the maker — approves G6 (AI SDLC §7; 07_stage_gates). The same role acts as independent checker for M1: golden-label review, ADR-001 co-signer, human reviewer at G5 and M1 close approver (lesson M0-L1). Documents refer to roles; where an AI performs a stage, the model is named (AI SDLC §1). The person holding each role is recorded only in each sprint's sign-off tables. | PM / Engineering Lead |
+| **G6 quality-gate approver** | **Resolved (2026-12-18; supersedes 2026-12-17).** The PM / Engineering Lead is the named human approver for G6 and signs every other manual gate (G0–G8), golden-data approval and ADR approvals; see "Single-person sign-off" below. Documents refer to roles; where an AI performs a stage, the model is named (AI SDLC §1). Personal names appear only in sign-off tables. | PM / Engineering Lead |
+| **Single-person sign-off (Phase 1 build)** | **Accepted risk (2026-12-18).** One person holds all manual sign-off roles (maker and checker), contrary to lesson M0-L1. Pull requests stay required (0 approvals) for traceability. **Compensating controls:** (1) the G5 independent AI auditor (Gemini) independently re-derives every golden label and checks every sprint against its audit spec; (2) each gate is signed on a different day from the work it approves; (3) an independent human reviewer is restored **before validation on real alerts** (PID §2) and before any MRM review (§1.5). | PM / Engineering Lead |
 | **Evidence PII field list** | **Open.** AML SME and Security to define which evidence fields count as PII and are masked before leaving the Data Researcher. | AML SME + Security Engineer |
 
 ---

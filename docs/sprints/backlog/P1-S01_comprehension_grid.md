@@ -2,8 +2,8 @@
 
 **Project:** Typology AI Core
 **Template:** 10_comprehension_grid.md (v1.0)
-**Version:** 0.5 (draft for G0 review)
-**Last updated:** 2026-12-17
+**Version:** 0.6 (draft for G0 review)
+**Last updated:** 2026-12-18
 **Status:** Draft — not signed
 
 ---
@@ -26,8 +26,8 @@
 
 | # | Check | Source | Yes / No | Evidence / reference |
 | :--- | :--- | :--- | :--- | :--- |
-| R1 | Golden alerts for this feature received from the AML SME: input, expected disposition, expected reason, rule tested | MVP §4 (M1), §7; PID §5 | Yes | `golden_v1.csv` (20 alerts) drafted in Stage 1 by the strategic AI; all labels approved by the AML SME 2026-12-17; committed to `evaluation/golden/v1/` via pull request. The earlier `golden_candidates.csv` (card-fraud labels) is not golden data and moves to `evaluation/fixtures/`. |
-| R2 | The coding agent can read but not change the golden data | MVP §4 (M1) | Yes — interim control accepted | Full automated proof is a later M1 sprint. For P1-S01: golden files authored by the AML SME and merged only through a pull request approved by the Independent Reviewer (branch protection on `master`, 2026-12-17); protected paths in `.claude/settings.json` (repo-structure-proposal §4 #7). Accepted by AML SME 2026-12-17 (U2). |
+| R1 | Golden alerts for this feature received from the AML SME: input, expected disposition, expected reason, rule tested | MVP §4 (M1), §7; PID §5 | Yes | `golden_v1.csv` (20 alerts) drafted in Stage 1 by the strategic AI; all labels approved by the AML SME 2026-12-17; to be committed to `evaluation/golden/v1/` via pull request — the audit dry run on 2026-12-18 found it at `evaluation/golden_v1/v1/` (finding P1-S01-F01); move it before signing G0. The earlier `golden_candidates.csv` (card-fraud labels) is not golden data and moves to `evaluation/fixtures/`. |
+| R2 | The coding agent can read but not change the golden data | MVP §4 (M1) | Yes — interim control accepted | Full automated proof is a later M1 sprint. For P1-S01: golden files authored by the AML SME and merged only through a pull request (branch protection on `master`: PR required, 0 approvals, 2026-12-18); protected paths in `.claude/settings.json` (repo-structure-proposal §4 #7). Accepted by AML SME 2026-12-17 (U2). |
 | R3 | Sprint specification written, with functional and non-functional acceptance criteria | 06_AI_SDLC §2 | Yes (draft) | `P1-S01_spec.md` v0.1 |
 | R4 | Sprint audit specification written before the coding agent sees the implementation | 06_AI_SDLC §2 | Yes (draft) | `P1-S01_spec_audit.md` v0.1 |
 | R5 | Evaluation harness (golden dataset, test fixtures) drafted or co-reviewed with the specifications, not after coding | 06_AI_SDLC §2 | Yes | Golden format, coverage plan and invalid-case fixtures defined in spec Part 4 |
@@ -54,7 +54,7 @@
 | U11 | ADR-001 approval | ADR-001 status, §6 | Co-signed by the independent co-signer at P1-S01 G1 | — | Understood; the co-signature itself is a G1 deliverable | | Confirmed |
 | U12 | Exit check: tests exist before coding | MVP §4 M1 | Partly met by this sprint (golden data); fully met when the harness sprint closes | — | | | Confirmed |
 | U13 | Exit check: agent can read but not change golden data | MVP §4 M1 | See U2 | — | Interim control accepted (U2) | | Confirmed |
-| L-1 | Lesson M0-L1: named second approver | 15_lessons_learned_register | Independent Reviewer signs the dataset, G1, G5 and G6 | — | | | Confirmed |
+| L-1 | Lesson M0-L1: named second approver | 15_lessons_learned_register | Not applied in the Phase 1 build: one person holds all sign-off roles (single-person sign-off, accepted risk (16_PM-Context §2)). Compensating controls: G5 AI auditor re-derives every label; each gate signed on a different day from the work; independent human review restored before validation on real alerts | — | Accepted risk (2026-12-18) | | Confirmed |
 | L-2 | Lesson M0-L2: cited sources must exist | 15_lessons_learned_register | Every citation in P1-S01 documents points to a KB document and section; checked at G1 | — | | | Confirmed |
 | L-3 | Lesson M0-L3: status and approver kept separate | 15_lessons_learned_register | M1 status tracked only in the G1 Vision Decoupling Retrospective milestone table | — | | | Confirmed |
 
@@ -77,8 +77,6 @@
 
 | Role | Name | Date | Confirms |
 | :--- | :--- | :--- | :--- |
-| Engineering Lead / Architect | | | Readiness checks complete; technical items understood |
-| AML SME | | | Golden data, business rules and routing items understood |
-| Independent Reviewer (M0-L1) | | | Maker-checker in place; open items resolved |
+| Engineering Lead / Architect and AML SME (one person; single-person sign-off, accepted risk (16_PM-Context §2)) | | | Readiness checks complete; technical, golden-data, business-rule and routing items understood |
 
 Stage 2 planning begins once all readiness checks are Yes (or N/A with an accepted reason) and no row in Part 2 is Open.
