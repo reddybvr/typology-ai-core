@@ -1,9 +1,9 @@
 # Repository Structure Proposal — Typology AI Core
 
-**Version:** 0.2 (draft)
-**Last updated:** 2026-11-26
+**Version:** 0.5
+**Last updated:** 2026-12-20
 **Owner:** Engineering Lead
-**Status:** Implemented on branch `feature-repo-structure`; for review before merge to `main`
+**Status:** Implemented; merged from branch `feature-repo-structure` to `master` on 2026-12-08
 **Depends on / cross-referenced by:** 03_MVP-build, 05_Typology-AI-Core-High-Level-Design-V2, 06_AI_SDLC_Development_Build_Phase, 07_stage_gates_and_remediation, 16_PM-Context, ADR-001
 
 ---
@@ -26,7 +26,7 @@ typology-ai-core/
 
 ## 3. Target tree (implemented)
 
-Folders only, three levels deep, as of 2026-11-22 (`tree -a -d -L 3`, excluding `.venv`, `.git`, caches and build metadata). Key files at the root: `CLAUDE.md`, `pyproject.toml`, `.env.example`, `.gitignore`, `README.md`; `.claude/settings.json`; `.github/CODEOWNERS` and `pull_request_template.md`; `evaluation/thresholds.yaml`.
+Folders only, three levels deep, as of 2026-11-26 (`tree -a -d -L 3`, excluding `.venv`, `.git`, caches and build metadata). Key files at the root: `CLAUDE.md`, `pyproject.toml`, `.env.example`, `.gitignore`, `README.md`; `.claude/settings.json`; `.github/CODEOWNERS` and `pull_request_template.md`; `evaluation/thresholds.yaml`.
 
 ```
 .
@@ -75,8 +75,11 @@ Folders only, three levels deep, as of 2026-11-22 (`tree -a -d -L 3`, excluding 
 │       ├── src
 │       └── tests
 ├── sprints
-│   └── P1-S01
-│       └── evidence
+│   ├── backlog
+│   ├── active
+│   │   └── P1-M1-S01
+│   │       └── evidence
+│   └── closed
 ├── src
 │   └── typology_core
 │       ├── adapters
@@ -115,7 +118,7 @@ Not shown (generated, git-ignored): `.import_linter_cache/` and `src/*.egg-info/
 | 10 | `examples/` | Removed (L1) | No stated purpose | — |
 | 11 | `config/*` | Versioned subfolders | Every version stamped on decisions | 05_HLD §1a |
 | 12 | `db/{migrations, roles}` | Added | Reproducible tables; append-only rights | 05_HLD §3a |
-| 13 | `sprints/<SprintID>/evidence/` | Added; sole evidence location | One place for audit evidence | 06_AI_SDLC §6 |
+| 13 | `sprints/<backlog|active|closed>/<SprintID>/evidence/` | Added; sole evidence location; status folders added 2026-12-20 | One place for audit evidence | 06_AI_SDLC §6 |
 | 14 | `.github/CODEOWNERS`, PR template | Added | Maker-checker on controlled paths | 06_AI_SDLC §3 (Elevated) |
 | 15 | `scripts/` | Developer tools only; batch job in `src/typology_core/batch/` via `typology-batch` (L2) | Production entry point tested and linted | 03_MVP-build §2 |
 | 16 | `pyproject.toml` `[tool.importlinter]` | Four layer contracts | Layer rules enforced in CI | CLAUDE.md §3; ADR-001 |
@@ -127,6 +130,9 @@ Not shown (generated, git-ignored): `.import_linter_cache/` and `src/*.egg-info/
 - **Long-term retention:** ADR-002 (Proposed; retention period pending Compliance).
 - **Enclave in the same repository for the MVP:** separate package, own dependencies, import-linter contract, Security Engineer in CODEOWNERS; revisit before production.
 - **Zero raw PII downstream:** every evidence field masked unless listed in `config/masking/v1.yaml` (mandatory control, 07_stage_gates).
+- **Sprint ID (2026-12-20):** `P<phase>-M<milestone>-S<sprint>`, e.g. `P1-M1-S01` (06_AI_SDLC header).
+- **Sprint folders (2026-12-20):** Sprint folders: ready backlog items move from `sprints/backlog/` into `sprints/active/<SprintID>/` at G0; the whole sprint folder moves unchanged to `sprints/closed/<SprintID>/` after G8. Audit reports cite evidence paths relative to the sprint folder (e.g. `P1-M1-S01/evidence/P1-M1-S01_pii_review.md`), so they stay valid after the move.
+- **Default branch:** `master` (earlier drafts said `main`). Branch protection, CODEOWNERS reviews and CI apply to `master`.
 
 ## 6. Open items
 
@@ -134,5 +140,4 @@ Not shown (generated, git-ignored): `.import_linter_cache/` and `src/*.egg-info/
 - Golden-data `MANIFEST.sha256` checked in CI.
 - CODEOWNERS team names.
 - Dependency findings D1–D4 (langgraph conflict, out-of-scope packages, package name — still `agentic-ai-project`, rename to `typology-ai-core` — and langchain).
-- Sprint naming (`P1-S01` or alternative).
 - One PostgreSQL driver or two.

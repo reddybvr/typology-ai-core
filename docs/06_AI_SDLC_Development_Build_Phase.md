@@ -1,8 +1,8 @@
 # AI SDLC — Development / Build Phase
 
 **Status:** Approved
-**Version:** 1.2
-**Last updated:** 2026-12-12
+**Version:** 1.4
+**Last updated:** 2026-12-20
 **Owner:** PM / Engineering Lead
 **Scope:** Build phase only. Excludes project initiation, business-case approval, production deployment and post-production monitoring.
 
@@ -10,7 +10,7 @@
 
 **Principle:** Specification → Controlled Build → Evidence → Evaluation → Independent Challenge → Quality Gate → Retrospective → Handshake. AI tools are execution engines and can be replaced without changing this SDLC; the durable architecture is the specifications, controls, evidence, evaluations and gates.
 
-**Sprint ID:** `P<phase>-S<sprint>`, e.g. `P1-S03` (Phase 1, Sprint 3). Sprint numbers restart at S01 in each phase. Every sprint file is named `<SprintID>_<artifact>.md`, e.g. `P1-S03_changelog.md`.
+**Sprint ID:** `P<phase>-M<milestone>-S<sprint>`, e.g. `P1-M2-S03` (Phase 1, Milestone 2, Sprint 3 of that milestone). Sprint numbers restart at S01 in each milestone. Every sprint file is named `<SprintID>_<artifact>.md`, e.g. `P1-M2-S03_changelog.md`. Sessions inside a sprint are S1, S2 … (§3); work outside a coding session is committed as `<SprintID> S0 T0`.
 
 **Related files:**
 
@@ -102,7 +102,7 @@ A git diff cannot show whether an AI capability behaves correctly; an evaluation
 | Item | Rule |
 |---|---|
 | Who | A model separate from the builder, plus deterministic tests, predefined criteria and human oversight |
-| Inputs | Specification, audit specification, session commits, test and evaluation summaries, [`09_build_phase_checklist.md`](code_builder/09_build_phase_checklist.md); prepared as set in the audit specification (git diff scoped to the session's commits; raw traces only when a specific failure needs them). EVIDENCE artifacts (commit IDs, git diff, test results, decisions/exceptions, evaluation evidence) live under `sprints/<SprintID>/evidence/` — the single location for this; no other folder holds sprint evidence. |
+| Inputs | Specification, audit specification, session commits, test and evaluation summaries, [`09_build_phase_checklist.md`](code_builder/09_build_phase_checklist.md); prepared as set in the audit specification (git diff scoped to the session's commits; raw traces only when a specific failure needs them). EVIDENCE artifacts (commit IDs, git diff, test results, decisions/exceptions, evaluation evidence) live under `sprints/active/<SprintID>/evidence/` — the single location for this; no other folder holds sprint evidence. Sprint folders: ready backlog items move from `sprints/backlog/` into `sprints/active/<SprintID>/` at G0; the whole sprint folder moves unchanged to `sprints/closed/<SprintID>/` after G8. Audit reports cite evidence paths relative to the sprint folder (e.g. `P1-M1-S01/evidence/P1-M1-S01_pii_review.md`), so they stay valid after the move. |
 | Dimensions | 11, with illustrative weights totalling 100 ([`11_sprint_spec_audit_template.md`](auditor/11_sprint_spec_audit_template.md)) |
 | Pass rule | Score ≥ 85 AND mandatory minimums (Security, Privacy, AI Safety, applicable Regulatory Controls) AND zero unresolved Critical findings; a high score never offsets a critical failure |
 | Output | PASS / PASS WITH CONDITIONS / FAIL in `<SprintID>_audit_report.md` |

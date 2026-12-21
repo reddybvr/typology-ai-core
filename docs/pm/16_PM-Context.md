@@ -3,8 +3,8 @@
 **Purpose of this document:** A single working reference for the project manager — the architectural decisions already resolved, the open questions still outstanding, the C-suite pressure points to expect, and the governance frameworks needing alignment.
 
 **Document type:** PM Context
-**Version:** 1.4
-**Last updated:** 2026-12-18
+**Version:** 1.7
+**Last updated:** 2026-12-20
 **Owner:** PM
 **Depends on / cross-referenced by:** Project Charter, Project Initiation Document, MVP Definition, Project Playbook, High-Level Design V2, AI SDLC Build Phase
 
@@ -20,6 +20,9 @@ The decisions recorded in version 0.2 were developed through internal working re
 
 | **Date** | **Doc changed** | **Section** | **Change** | **Updated by** |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-20 | sprints/active/P1-M1-S01/P1-M1-S01_comprehension_grid.md; G1_Vision_Decoupling_Retrospective.md | G0; milestone status | P1-M1-S01 G0 passed: comprehension grid v1.0 signed by the PM / Engineering Lead and AML SME (single-person sign-off, accepted risk §2); R1 evidence updated to PR #3 (merged 2026-12-19). G1 Retrospective v0.4: M1 status set to "In progress"; correction row added for later MVP / PID / PM-Context versions | PM |
+| 2026-12-20 | 06_AI_SDLC header; repo-structure-proposal §3, §5, §6; 15_lessons_learned_register; sprint P1-S01 files | Sprint ID | Sprint ID format changed from `P<phase>-S<sprint>` to `P<phase>-M<milestone>-S<sprint>` so the milestone is visible to reviewers and auditors; sprint numbers restart at S01 in each milestone. P1-S01 renamed P1-M1-S01 (grid 0.8, spec 0.5, audit spec 0.5); KB files moved from `sprints/M1/P1-S01/` to `sprints/active/P1-M1-S01/` to match the repository; AI SDLC v1.4, repo proposal v0.5, lessons register v1.3. Earlier change-log rows keep the old ID as history | PM |
+| 2026-12-20 | 06_AI_SDLC §6; repo-structure-proposal §3, §4 #13, §5; sprints/M1/P1-S01/ (grid, spec, audit spec) | Sprint folders | Version 1.3 of AI SDLC, 0.4 of repo proposal, P1-S01 grid 0.7, spec 0.4, audit spec 0.4. Repository uses `sprints/backlog/`, `sprints/active/<SprintID>/` and `sprints/closed/<SprintID>/`; evidence path is `sprints/active/<SprintID>/evidence/`; the sprint folder moves unchanged to `closed/` after G8; audit reports cite paths relative to the sprint folder. Commit convention for work outside a coding session: `<SprintID> S0 T0:` (audit finding P1-S01-F04, option A) | PM |
 | 2026-12-18 | PM Context §2; 15_lessons_learned_register.md; ADR-001 §6; sprints/M1/P1-S01/ (grid, spec, audit spec) | Sign-off model | Decision: one person (PM / Engineering Lead) holds all manual sign-off roles in the Phase 1 build; the Independent Reviewer role (2026-12-17 row) is withdrawn. Recorded as an accepted risk with compensating controls in §2. Branch protection on `master` changed to PR required with 0 approvals. Lessons register v1.2 (note on M0-L1); ADR-001 v0.2 (§6); P1-S01 grid v0.6, spec v0.3, audit spec v0.3 updated to match | PM |
 | 2026-12-17 | sprints/M1/P1-S01/ (new) | P1-S01 Stage 1 artifacts | Added drafts for the first M1 sprint: P1-S01_comprehension_grid.md v0.5, P1-S01_spec.md v0.2, P1-S01_spec_audit.md v0.2 (all unsigned; G0/G1 pending) and golden_v1.csv (20 alerts, labels approved by the AML SME 2026-12-17; ruleset v0.1). Spec Part 4.4 records the AML SME's rule 6 interpretation: `POSSIBLE_INJECTION` does not block FP in Phase 1; to be re-assessed before auto-close | PM |
 | 2026-12-17 | 00_Project-Readme.md | Header; Open items | Version 0.6. Removed "a named approver for the G6 quality gate" from the first open item, now resolved in PM Context §2 | PM |

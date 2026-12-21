@@ -1,7 +1,7 @@
 # G1 — Vision Decoupling Retrospective
 
-**Version:** 0.3 (draft)
-**Last updated:** 2026-11-26
+**Version:** 0.4 (draft)
+**Last updated:** 2026-12-20
 **Owner:** PM
 **Status:** Living document — one section added per milestone
 **Depends on / cross-referenced by:** 03_MVP-build §4; 02_Project-Initiation §6; 16_PM-Context §0, §1.6; 15_lessons_learned_register.md
@@ -19,7 +19,7 @@ Status key: **Met** · **Fixed** (corrected, with date) · **Missing**
 | Milestone | Scope (03_MVP-build §4) | Status | Open gaps | Section |
 |---|---|---|---|---|
 | M0 — Alignment Gate | Build decisions settled | Decisions recorded; signed off (2026-11-26) | — | §M0 |
-| M1 — Evaluation Harness First | Golden alerts and harness before each feature | Not started | — | — |
+| M1 — Evaluation Harness First | Golden alerts and harness before each feature | In progress — P1-M1-S01 G0 passed (2026-12-20) | Golden-data protection and evaluation-harness sprints to follow | — |
 | M2 — Foundation | Batch pickup, AlertState, LangGraph, PostgreSQL, traces | Not started | — | — |
 | M3 — Evidence | Playbooks, evidence hash, completeness check | Not started | — | — |
 | M4 — Secure Enclave | Match results, tokenization, KMS controls | Not started | — | — |
@@ -57,6 +57,7 @@ Status key: **Met** · **Fixed** (corrected, with date) · **Missing**
 | 2026-11-26 | 05_Typology-AI-Core-High-Level-Design-V2.md | 0.5 | Phase 1 alignment note points to PM-Context §1.6 |
 | 2026-11-26 | 03_MVP-build.md | 0.4 | M0 row: "Decisions recorded (2026-10-31); sign-off pending" |
 | 2026-11-26 | 02_Project-Initiation.md | 0.4 | M0 row in §6: same wording |
+| 2026-12-20 | 03_MVP-build.md; 02_Project-Initiation.md; 16_PM-Context.md | 0.5 / 0.5 / 0.8 | Later versions from the M0 sign-off edit on 2026-11-26 (added as a new row; earlier rows unchanged) |
 
 ### Lessons
 
