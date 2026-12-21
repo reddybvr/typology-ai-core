@@ -12,6 +12,8 @@ Written before the coding agent sees any implementation (06_AI_SDLC §2). Any ch
 
 **Changes in v0.4 (2026-12-20):** evidence path is now `sprints/active/P1-M1-S01/evidence/` (sprint folder moves to `sprints/closed/` after G8).
 
+**Changes in v0.6 (2026-12-21):** sprint folder path corrected to `docs/sprints/active/P1-M1-S01/` (kept under `docs/`, not repo root).
+
 **Changes in v0.3 (2026-12-18):** single-person sign-off (accepted risk, 16_PM-Context §2) — Independent Reviewer removed from criteria 5, 6, 8, 9, the sign-off model and Part 5; the label check is the G5 auditor's independent re-derivation.
 
 **Changes from v0.1:** one golden file with labels instead of two files (grid U5); golden data v1 drafted in Stage 1 and approved by the AML SME on 2026-12-17; column names aligned to the AML SME's layout; G-020 decided (grid U9); acceptance criteria 1–5 and 9 rewritten; criterion 11 added.
@@ -40,7 +42,7 @@ Written before the coding agent sees any implementation (06_AI_SDLC §2). Any ch
 | In scope | (1) Golden-data file format (Part 4). (2) Golden data v1, `evaluation/golden/v1/golden_v1.csv`: drafted in Stage 1 by the strategic AI, labels approved by the AML SME on 2026-12-17, committed by the AML SME. (3) Pydantic v2 schema, validator and input-column loader (ADR-001). (4) Unit tests on synthetic fixtures. (5) Independent re-derivation of every label against ruleset v0.1 by the G5 AI auditor (Gemini). (6) Manual PII review. (7) ADR-001 approval at G1. |
 | Out of scope | Evaluation harness runner and reports (later M1 sprint). CI write protection and leakage controls — `MANIFEST.sha256`, import-linter contract, CODEOWNERS enforcement (later M1 sprint). Any pipeline code (M2 onward). Table-creation order — first M2 sprint (16_PM-Context change log, 2026-12-13). Intake cases such as duplicate alerts — added with the M2 golden increment. Golden data beyond 20 alerts. |
 | Dependencies on prior sprints | None. First sprint of Phase 1. Uses only approved documents and the merged repository structure (repo-structure-proposal v0.3). |
-| Independence | Delivers a complete, approved dataset and validator that stand alone even if no later sprint runs; every acceptance criterion is verified inside the sprint; the audit needs only `sprints/active/P1-M1-S01/evidence/`. |
+| Independence | Delivers a complete, approved dataset and validator that stand alone even if no later sprint runs; every acceptance criterion is verified inside the sprint; the audit needs only `docs/sprints/active/P1-M1-S01/evidence/`. |
 
 ---
 
@@ -68,8 +70,8 @@ Written before the coding agent sees any implementation (06_AI_SDLC §2). Any ch
 | :--- | :--- |
 | Performance / latency | N/A — 20 rows; no runtime component. |
 | Security | No secrets, credentials or tokens in any committed file (09_build_phase_checklist "Data leakage"). |
-| Observability | Each validator run writes to `sprints/active/P1-M1-S01/evidence/`: run timestamp, `dataset_version`, `ruleset_version`, SHA-256 of `golden_v1.csv`, row count, coverage counts and pass/fail. No pipeline trace IDs apply in this sprint. |
-| Other — sprint folder | Sprint folders: ready backlog items move from `sprints/backlog/` into `sprints/active/<SprintID>/` at G0; the whole sprint folder moves unchanged to `sprints/closed/<SprintID>/` after G8. Audit reports cite evidence paths relative to the sprint folder (e.g. `P1-M1-S01/evidence/P1-M1-S01_pii_review.md`), so they stay valid after the move. |
+| Observability | Each validator run writes to `docs/sprints/active/P1-M1-S01/evidence/`: run timestamp, `dataset_version`, `ruleset_version`, SHA-256 of `golden_v1.csv`, row count, coverage counts and pass/fail. No pipeline trace IDs apply in this sprint. |
+| Other — sprint folder | Sprint folders: ready backlog items move from `docs/sprints/backlog/` into `docs/sprints/active/<SprintID>/` at G0; the whole sprint folder moves unchanged to `docs/sprints/closed/<SprintID>/` after G8. Audit reports cite evidence paths relative to the sprint folder (e.g. `P1-M1-S01/evidence/P1-M1-S01_pii_review.md`), so they stay valid after the move. |
 | Other — versioning | Golden data is versioned (`dataset_version` = v1); every label carries `ruleset_version` = v0.1 (06_AI_SDLC §2). |
 | Other — sign-off model | One person holds all sign-off roles: single-person sign-off, accepted risk (16_PM-Context §2). Independent check by the G5 AI auditor (dimension 08); each gate signed on a different day from the work it approves. |
 

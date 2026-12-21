@@ -1,7 +1,7 @@
 # Repository Structure Proposal — Typology AI Core
 
-**Version:** 0.5
-**Last updated:** 2026-12-20
+**Version:** 0.6
+**Last updated:** 2026-12-21
 **Owner:** Engineering Lead
 **Status:** Implemented; merged from branch `feature-repo-structure` to `master` on 2026-12-08
 **Depends on / cross-referenced by:** 03_MVP-build, 05_Typology-AI-Core-High-Level-Design-V2, 06_AI_SDLC_Development_Build_Phase, 07_stage_gates_and_remediation, 16_PM-Context, ADR-001
@@ -53,7 +53,13 @@ Folders only, three levels deep, as of 2026-11-26 (`tree -a -d -L 3`, excluding 
 │   ├── auditor
 │   ├── code_builder
 │   ├── pm
-│   └── scrum_planner
+│   ├── scrum_planner
+│   └── sprints
+│       ├── backlog
+│       ├── active
+│       │   └── P1-M1-S01
+│       │       └── evidence
+│       └── closed
 ├── evaluation
 │   ├── fixtures
 │   │   └── synthetic
@@ -74,12 +80,6 @@ Folders only, three levels deep, as of 2026-11-26 (`tree -a -d -L 3`, excluding 
 │   └── relink
 │       ├── src
 │       └── tests
-├── sprints
-│   ├── backlog
-│   ├── active
-│   │   └── P1-M1-S01
-│   │       └── evidence
-│   └── closed
 ├── src
 │   └── typology_core
 │       ├── adapters
@@ -118,11 +118,11 @@ Not shown (generated, git-ignored): `.import_linter_cache/` and `src/*.egg-info/
 | 10 | `examples/` | Removed (L1) | No stated purpose | — |
 | 11 | `config/*` | Versioned subfolders | Every version stamped on decisions | 05_HLD §1a |
 | 12 | `db/{migrations, roles}` | Added | Reproducible tables; append-only rights | 05_HLD §3a |
-| 13 | `sprints/<backlog|active|closed>/<SprintID>/evidence/` | Added; sole evidence location; status folders added 2026-12-20 | One place for audit evidence | 06_AI_SDLC §6 |
+| 13 | `docs/sprints/<backlog|active|closed>/<SprintID>/evidence/` | Added; sole evidence location; status folders added 2026-12-20; kept under `docs/` (corrected 2026-12-21) | One place for audit evidence | 06_AI_SDLC §6 |
 | 14 | `.github/CODEOWNERS`, PR template | Added | Maker-checker on controlled paths | 06_AI_SDLC §3 (Elevated) |
 | 15 | `scripts/` | Developer tools only; batch job in `src/typology_core/batch/` via `typology-batch` (L2) | Production entry point tested and linted | 03_MVP-build §2 |
 | 16 | `pyproject.toml` `[tool.importlinter]` | Four layer contracts | Layer rules enforced in CI | CLAUDE.md §3; ADR-001 |
-| 17 | `docs/sprints`, `docs/prompts`, `docs/archive`, `docs/scriptsdocs` | Removed (S2, S3, S5) | One location each for sprints and prompts | 06_AI_SDLC §6 |
+| 17 | `docs/prompts`, `docs/archive`, `docs/scriptsdocs` | Removed (S2, S3, S5) | One location each for prompts | 06_AI_SDLC §6 |
 
 ## 5. Decisions
 
@@ -131,7 +131,7 @@ Not shown (generated, git-ignored): `.import_linter_cache/` and `src/*.egg-info/
 - **Enclave in the same repository for the MVP:** separate package, own dependencies, import-linter contract, Security Engineer in CODEOWNERS; revisit before production.
 - **Zero raw PII downstream:** every evidence field masked unless listed in `config/masking/v1.yaml` (mandatory control, 07_stage_gates).
 - **Sprint ID (2026-12-20):** `P<phase>-M<milestone>-S<sprint>`, e.g. `P1-M1-S01` (06_AI_SDLC header).
-- **Sprint folders (2026-12-20):** Sprint folders: ready backlog items move from `sprints/backlog/` into `sprints/active/<SprintID>/` at G0; the whole sprint folder moves unchanged to `sprints/closed/<SprintID>/` after G8. Audit reports cite evidence paths relative to the sprint folder (e.g. `P1-M1-S01/evidence/P1-M1-S01_pii_review.md`), so they stay valid after the move.
+- **Sprint folders (2026-12-20, path corrected 2026-12-21):** Sprint folders: ready backlog items move from `docs/sprints/backlog/` into `docs/sprints/active/<SprintID>/` at G0; the whole sprint folder moves unchanged to `docs/sprints/closed/<SprintID>/` after G8. Audit reports cite evidence paths relative to the sprint folder (e.g. `P1-M1-S01/evidence/P1-M1-S01_pii_review.md`), so they stay valid after the move.
 - **Default branch:** `master` (earlier drafts said `main`). Branch protection, CODEOWNERS reviews and CI apply to `master`.
 
 ## 6. Open items

@@ -3,8 +3,8 @@
 **Purpose of this document:** A single working reference for the project manager — the architectural decisions already resolved, the open questions still outstanding, the C-suite pressure points to expect, and the governance frameworks needing alignment.
 
 **Document type:** PM Context
-**Version:** 1.7
-**Last updated:** 2026-12-20
+**Version:** 1.8
+**Last updated:** 2026-12-21
 **Owner:** PM
 **Depends on / cross-referenced by:** Project Charter, Project Initiation Document, MVP Definition, Project Playbook, High-Level Design V2, AI SDLC Build Phase
 
@@ -20,6 +20,7 @@ The decisions recorded in version 0.2 were developed through internal working re
 
 | **Date** | **Doc changed** | **Section** | **Change** | **Updated by** |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-21 | repo-structure-proposal §3, §4 #13, #17, §5; 06_AI_SDLC §6; M1_audit_payload_template.md; sprint P1-M1-S01 files (grid, spec, spec audit, audit payload) | Sprint folder path | PM confirmed `docs/sprints/` (not repo-root `sprints/`) is the correct location. `sprints/active/P1-M1-S01/` (and its `evidence/` subfolder) moved to `docs/sprints/active/P1-M1-S01/`; all path references in the documents listed updated to match. Repo proposal v0.6, AI SDLC v1.5, audit payload template v0.5, spec v0.6. The 2026-12-20 row below (which states the opposite root-level path) is left unchanged as history | PM |
 | 2026-12-20 | sprints/active/P1-M1-S01/P1-M1-S01_comprehension_grid.md; G1_Vision_Decoupling_Retrospective.md | G0; milestone status | P1-M1-S01 G0 passed: comprehension grid v1.0 signed by the PM / Engineering Lead and AML SME (single-person sign-off, accepted risk §2); R1 evidence updated to PR #3 (merged 2026-12-19). G1 Retrospective v0.4: M1 status set to "In progress"; correction row added for later MVP / PID / PM-Context versions | PM |
 | 2026-12-20 | 06_AI_SDLC header; repo-structure-proposal §3, §5, §6; 15_lessons_learned_register; sprint P1-S01 files | Sprint ID | Sprint ID format changed from `P<phase>-S<sprint>` to `P<phase>-M<milestone>-S<sprint>` so the milestone is visible to reviewers and auditors; sprint numbers restart at S01 in each milestone. P1-S01 renamed P1-M1-S01 (grid 0.8, spec 0.5, audit spec 0.5); KB files moved from `sprints/M1/P1-S01/` to `sprints/active/P1-M1-S01/` to match the repository; AI SDLC v1.4, repo proposal v0.5, lessons register v1.3. Earlier change-log rows keep the old ID as history | PM |
 | 2026-12-20 | 06_AI_SDLC §6; repo-structure-proposal §3, §4 #13, §5; sprints/M1/P1-S01/ (grid, spec, audit spec) | Sprint folders | Version 1.3 of AI SDLC, 0.4 of repo proposal, P1-S01 grid 0.7, spec 0.4, audit spec 0.4. Repository uses `sprints/backlog/`, `sprints/active/<SprintID>/` and `sprints/closed/<SprintID>/`; evidence path is `sprints/active/<SprintID>/evidence/`; the sprint folder moves unchanged to `closed/` after G8; audit reports cite paths relative to the sprint folder. Commit convention for work outside a coding session: `<SprintID> S0 T0:` (audit finding P1-S01-F04, option A) | PM |

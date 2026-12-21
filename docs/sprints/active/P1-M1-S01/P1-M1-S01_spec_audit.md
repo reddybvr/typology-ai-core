@@ -37,9 +37,9 @@ Weights as in the template (total 100).
 | 06 | Responsible AI / Guardrails | 10 | Labels encode guardrails #2 and #3: every red-flag case labelled escalate; every failure case labelled medium, never fp. No ground-truth leakage (guardrail #6): the loader passes only allowlisted input columns; unit test proves no label column reaches its output (spec criterion 5) | `golden_v1.csv`; loader unit test |
 | 07 | Explainability / Traceability | 5 | Every label carries `ruleset_version` and `dataset_version`; every validator run records file hashes and versions | Validator evidence records |
 | 08 | AI Evaluations | 10 | **Auditor cross-check:** for each of the 20 alerts, re-derive the disposition and rule from the input columns of `golden_v1.csv` using ruleset v0.1 (spec Part 4.4, including the rule 6 interpretation) and the six-rule order; report any mismatch with the label columns as a finding. Threshold: 20 of 20 match | Auditor's own derivation table in the audit report |
-| 09 | Observability | 5 | Each validator run writes timestamp, versions, file SHA-256, counts and result to `sprints/active/P1-M1-S01/evidence/` (spec Part 3) | Evidence records |
+| 09 | Observability | 5 | Each validator run writes timestamp, versions, file SHA-256, counts and result to `docs/sprints/active/P1-M1-S01/evidence/` (spec Part 3) | Evidence records |
 | 10 | Testing | 5 | Validator and loader unit tests cover the valid file and every invalid case in spec Part 4.6; all pass | `pytest` output |
-| 11 | Documentation | 5 | Spec, audit spec, grid, change log and evidence follow `P1-M1-S01_<artifact>.md` naming and sit in `sprints/active/P1-M1-S01/` (evidence in its `evidence/` subfolder); every cited source exists in the KB (15_lessons_learned_register M0-L2) | File listing; citation check |
+| 11 | Documentation | 5 | Spec, audit spec, grid, change log and evidence follow `P1-M1-S01_<artifact>.md` naming and sit in `docs/sprints/active/P1-M1-S01/` (evidence in its `evidence/` subfolder); every cited source exists in the KB (15_lessons_learned_register M0-L2) | File listing; citation check |
 
 ---
 

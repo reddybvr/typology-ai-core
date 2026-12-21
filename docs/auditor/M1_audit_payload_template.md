@@ -2,8 +2,8 @@
 
 **Project:** Typology AI Core
 **Milestone:** M1 — Evaluation Harness First (MVP-build §4)
-**Template version:** 0.4 (draft)
-**Last updated:** 2026-12-20
+**Template version:** 0.5 (draft)
+**Last updated:** 2026-12-21
 **Artifact name per sprint:** `<SprintID>_audit_payload.md` (e.g. `P1-M1-S01_audit_payload.md`)
 **Used:** Stage 5 — Independent AI Audit, only after Gate G4 has passed (07_stage_gates). Paste the completed file into a **fresh session** of the independent auditor model (Gemini — a model separate from the builder, 06_AI_SDLC §1, §6).
 **Based on:** 06_AI_SDLC §6 and §10; `11_sprint_spec_audit_template.md`; `13_sprint_audit_report_template.md`; 07_stage_gates.
@@ -66,7 +66,7 @@ Summarisation levels follow `<SprintID>_spec_audit.md` Part 4.
 === 2.4 GOLDEN DATA — `evaluation/golden/v<N>/<file>` (full, unmodified) ===
 [PASTE, or "Not applicable — <reason>"]
 
-=== 2.5 VALIDATOR / HARNESS / CI OUTPUT — from `sprints/active/<SprintID>/evidence/` ===
+=== 2.5 VALIDATOR / HARNESS / CI OUTPUT — from `docs/sprints/active/<SprintID>/evidence/` ===
 [PASTE: run timestamp, versions (dataset, ruleset, pipeline where relevant), file SHA-256, counts, results]
 
 === 2.6 TEST RESULTS — full `pytest` output ===
