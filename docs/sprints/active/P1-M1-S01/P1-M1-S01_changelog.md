@@ -1,7 +1,59 @@
 # P1-M1-S01 — Sprint Change Log
 
-Per `12_sprint_changelog_template.md`. Records changes made after G1 approval, and process notes relevant to this sprint's audit history.
+**Template:** 12_sprint_changelog_template.md (v2.0)
+**Version:** 1.0
+**Last updated:** 2026-12-22
 
-| Date | Change | Reason |
-| :--- | :--- | :--- |
-| 2026-12-19 | `ba0728d` and PR #3 (`ba0728d`, `68aa7fc`) were made before the `S0 T0` commit-naming convention existed. History is not rewritten. | Finding P1-M1-S01-F04 (commit naming). CLAUDE.md §6 to be updated by the Engineering Lead with: "Commits outside a coding session use S0 T0 (e.g. `P1-M1-S01 S0 T0: ...`)." |
+Records changes after approval (G0 for the comprehension grid, G1 for the specification and audit specification) and process notes that bear on this sprint's audit. Entries are in time order (UTC). Entries are never edited after they are written; a correction is a new entry.
+
+---
+
+## Sprint metadata
+
+*   **Sprint ID:** P1-M1-S01
+*   **Milestone (MVP-build §4):** M1 — Evaluation Harness First
+*   **Change log owner:** PM / Engineering Lead (single-person sign-off, accepted risk, 16_PM-Context §2)
+
+---
+
+## Change log entries
+
+## [2026-12-19T19:13:56Z] — Commit naming (process note)
+*   **Item changed:** Commit history (no change made; note only)
+*   **Description:** Finding P1-M1-S01-F04 (audit dry-run, commit naming). Commits `ba0728d` and `68aa7fc` (merged through PR #3, merge commit `5baaceefb7ba2594e566a32aa35edd156ae2c801`) were made before the `<SprintID> S0 T0:` convention existed. History is not rewritten; both commits are in audit scope (audit payload block 2.3). CLAUDE.md §6 to be updated by the Engineering Lead with: "Commits outside a coding session use S0 T0 (e.g. `P1-M1-S01 S0 T0: ...`)." Timestamp is the PR #3 merge time.
+*   **Reason:** Keep the audit trail reconcilable without rewriting history (06_AI_SDLC §12).
+*   **Approved by:** reddybvr — PM / Engineering Lead
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-21T00:00:00Z] — Golden data location (F01)
+*   **Item changed:** Golden data file location; evidence records `P1-M1-S01_golden_v1_pr.md`, `P1-M1-S01_pii_review.md`
+*   **Description:** Finding P1-M1-S01-F01 (audit dry-run) closed. The AML SME moved `golden_v1.csv` from `evaluation/golden_v1/v1/` to `evaluation/golden/v1/` (commit `6d1550f`), matching spec Part 4.1. File content unchanged (SHA-256 `68550b724570d972cf708721f6ad8b707a15cac5f1ec98fcbe493a1665ebcb02`). Evidence records updated to the new path. Time of day not recorded; the commit time of `6d1550f` is authoritative.
+*   **Reason:** The file path did not match the specification.
+*   **Approved by:** reddybvr — PM / Engineering Lead and AML SME
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-21T00:00:01Z] — ADR-001 approval wording
+*   **Item changed:** Sprint specification criterion 10; audit specification dimension 05
+*   **Description:** ADR-001 v0.3 approved by the Engineering Lead (single-person sign-off, 2026-12-21). The stale "independent co-signer" wording was replaced with "single-person sign-off, accepted risk, 16_PM-Context §2 — no independent co-signer". Made before G1; logged for traceability. Time of day not recorded.
+*   **Reason:** Align with the sign-off model decided on 2026-12-18 (16_PM-Context §2).
+*   **Approved by:** reddybvr — PM / Engineering Lead
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-22T15:00:00Z] — Post-G0 comprehension grid corrections (v1.1)
+*   **Item changed:** `P1-M1-S01_comprehension_grid.md` v1.0 → v1.1
+*   **Description:** Reference corrections after G0: R1 records the branch flow (PR #3 → `develop`, then PR #<n> → `master`) and the file move (`6d1550f`); R3, R4, R6 and U8 versions updated; R8 branch-protection date corrected to 2026-12-18; U5 label-column list aligned with spec Part 4.2; G6 row corrected (one file split at load, not `labels.csv`); U11 aligned with the ADR-001 approval. No readiness check or decision changed; the G0 outcome stands.
+*   **Reason:** The signed grid had stale versions and two statements that contradicted spec Part 4.2 and guardrail #6 wording.
+*   **Approved by:** reddybvr — PM / Engineering Lead (v1.1 review row, grid Part 3)
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-22T15:00:01Z] — Pre-G1 document alignment
+*   **Item changed:** `P1-M1-S01_spec.md` v0.7; `P1-M1-S01_spec_audit.md` v0.6; `P1-M1-S01_audit_payload.md` v0.5
+*   **Description:** Spec: version header corrected, v0.5 note wording fixed ("from P1-S01 to P1-M1-S01"), repo-structure-proposal reference updated to v0.6. Audit spec: version bumped for the dimension 05 change; references updated to ADR-001 v0.3 and repo-structure-proposal v0.6. Audit payload: source versions, dimension 05, commit pattern `P1-M1-S01 S<n> T<n>` and the two-PR branch flow updated. No acceptance criterion, weight or threshold changed. Made before G1; logged for traceability.
+*   **Reason:** Keep the specification, audit specification and auditor payload consistent before G1 sign-off.
+*   **Approved by:** reddybvr — PM / Engineering Lead
+*   **Related Session/Task:** S0 T0
+---

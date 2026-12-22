@@ -1,6 +1,6 @@
 # P1-M1-S01 — Manual PII Review Record
 
-**Scope:** `evaluation/golden_v1/v1/golden_v1.csv` (20 rows, spec criterion 8)
+**Scope:** `evaluation/golden/v1/golden_v1.csv` (20 rows, spec criterion 8)
 **Reviewer:** reddybvr (PM / Engineering Lead and AML SME — single-person sign-off, accepted risk, `16_PM-Context.md` §2)
 **Date:** 2026-12-20
 

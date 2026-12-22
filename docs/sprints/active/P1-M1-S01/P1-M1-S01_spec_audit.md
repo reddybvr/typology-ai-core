@@ -2,11 +2,13 @@
 
 **Project:** Typology AI Core
 **Template:** 11_sprint_spec_audit_template.md (v1.0)
-**Version:** 0.5 (draft for G1 review)
-**Last updated:** 2026-12-20
+**Version:** 0.6 (draft for G1 review)
+**Last updated:** 2026-12-22
 **Status:** Draft — not approved
 
 Fixed before the coding agent sees the implementation, so the criteria cannot move after the solution exists (06_AI_SDLC §2). Any change after G1 approval is recorded in `P1-M1-S01_changelog.md`.
+
+**Changes in v0.6 (2026-12-22):** dimension 05 wording aligned with the ADR-001 v0.3 approval (single-person sign-off, no independent co-signer; 2026-12-21); Part 4 reference updated to repo-structure-proposal v0.6.
 
 ---
 
@@ -33,7 +35,7 @@ Weights as in the template (total 100).
 | 02 | Architecture Compliance | 15 | Validator uses Pydantic v2, `strict=True`, `extra="forbid"` (ADR-001 §2); code sits under `evaluation/`, not `src/`; golden file only at `evaluation/golden/v1/golden_v1.csv`; `golden_candidates.csv` not under `evaluation/golden/` (repo-structure-proposal §3, §4 #4) | Git diff scoped to sprint commits |
 | 03 | Security | 15 | No secrets or credentials in committed files; golden file merged only through a pull request (PR required, 0 approvals) | Git diff; pull-request record |
 | 04 | Data Privacy / PII | 10 | The golden file is synthetic; no real names, identifiers, account numbers or contact details (spec criterion 8) | Manual PII review record signed by the AML SME |
-| 05 | AI / Model Governance | 5 | Golden labels drafted in Stage 1 and approved by the AML SME, committed by the AML SME, never by the coding agent (06_AI_SDLC §2; spec criterion 9); ADR-001 co-signed | Git history; ADR-001 §6 |
+| 05 | AI / Model Governance | 5 | Golden labels drafted in Stage 1 and approved by the AML SME, committed by the AML SME, never by the coding agent (06_AI_SDLC §2; spec criterion 9); ADR-001 approved (single-person sign-off, accepted risk, 16_PM-Context §2 — no independent co-signer) | Git history; ADR-001 §6 |
 | 06 | Responsible AI / Guardrails | 10 | Labels encode guardrails #2 and #3: every red-flag case labelled escalate; every failure case labelled medium, never fp. No ground-truth leakage (guardrail #6): the loader passes only allowlisted input columns; unit test proves no label column reaches its output (spec criterion 5) | `golden_v1.csv`; loader unit test |
 | 07 | Explainability / Traceability | 5 | Every label carries `ruleset_version` and `dataset_version`; every validator run records file hashes and versions | Validator evidence records |
 | 08 | AI Evaluations | 10 | **Auditor cross-check:** for each of the 20 alerts, re-derive the disposition and rule from the input columns of `golden_v1.csv` using ruleset v0.1 (spec Part 4.4, including the rule 6 interpretation) and the six-rule order; report any mismatch with the label columns as a finding. Threshold: 20 of 20 match | Auditor's own derivation table in the audit report |
@@ -89,7 +91,7 @@ Possible outcomes: **PASS | PASS WITH CONDITIONS | FAIL**
 | Evaluation traces | Sampled or aggregated | N/A — no pipeline traces |
 | Golden data | — | **Full** `golden_v1.csv` (needed for the dimension 08 cross-check) |
 | Completed build-phase checklist (09) | Full | Full; items not applicable marked N/A with reason |
-| Architecture standards; security / governance controls | References | References: ADR-001, repo-structure-proposal v0.3, 07_stage_gates |
+| Architecture standards; security / governance controls | References | References: ADR-001 v0.3, repo-structure-proposal v0.6, 07_stage_gates |
 
 ---
 

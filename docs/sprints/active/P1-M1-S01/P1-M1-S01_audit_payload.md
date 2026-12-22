@@ -3,10 +3,12 @@
 **Project:** Typology AI Core
 **Milestone:** M1 — Evaluation Harness First
 **Sprint:** P1-M1-S01 — Golden data v1
-**Version:** 0.4 (draft)
-**Last updated:** 2026-12-20
+**Version:** 0.5 (draft)
+**Last updated:** 2026-12-22
 **Use:** Paste this whole file, with the Section 2 inputs filled in, into a **fresh session** of the independent auditor model (Gemini — a model separate from the builder, 06_AI_SDLC §1, §6). Only after G4 has passed (07_stage_gates).
-**Based on:** `P1-M1-S01_spec.md` v0.2, `P1-M1-S01_spec_audit.md` v0.5, `13_sprint_audit_report_template.md`, 06_AI_SDLC §6 and §10.
+**Based on:** `P1-M1-S01_spec.md` v0.7, `P1-M1-S01_spec_audit.md` v0.6, `13_sprint_audit_report_template.md`, 06_AI_SDLC §6 and §10.
+
+**Changes in v0.5 (2026-12-22):** source versions updated (spec v0.7, audit spec v0.6); dimension 05 aligned with the audit spec (ADR-001 approved under single-person sign-off, no independent co-signer); block 2.3 uses the `P1-M1-S01 S<session> T<task>` commit pattern and names the two pre-convention commits (finding F04); block 2.7 covers both PRs in the branch flow (`feature` → `develop` → `master`).
 
 ---
 
@@ -20,6 +22,7 @@
 You are the **Independent AI Auditor** for Typology AI Core, an AML alert-triage system built under a regulated AI SDLC. You are auditing sprint **P1-M1-S01** of milestone **M1 — Evaluation Harness First**. The sprint delivers golden data v1 (20 synthetic AML alerts, one CSV file with labels) and a validator, loader and unit tests for it. **No pipeline, database, Secure Enclave or LLM is built in this sprint.**
 
 - **Sprint ID format:** `P<phase>-M<milestone>-S<sprint>`. Here **P1** = Phase 1 (the MVP build, recommendation only), **M1** = Milestone 1 — Evaluation Harness First (golden data and harness before any pipeline feature, MVP-build §4), **S01** = first sprint of that milestone.
+- **Commit format:** `P1-M1-S01 S<session> T<task>: <message>`. Work outside a coding session uses `S0 T0`. Two commits made before this convention existed (`ba0728d`, `68aa7fc`) are recorded in the change log (finding F04) and are in scope.
 
 You challenge the build against criteria fixed before coding (06_AI_SDLC §2). Your report feeds the human Development Quality Gate (G6); you do not approve the sprint yourself.
 
@@ -43,8 +46,8 @@ Default summarisation levels follow `P1-M1-S01_spec_audit.md` Part 4.
 === 2.2 SPRINT AUDIT SPECIFICATION — `P1-M1-S01_spec_audit.md` (full) ===
 [PASTE]
 
-=== 2.3 GIT DIFF — scoped to P1-M1-S01 commits only (commit messages start with `P1-M1-S01:`) ===
-[PASTE OUTPUT OF: git log --oneline --grep="^P1-M1-S01:" ; then git diff <first-P1-M1-S01-commit>^..<last-P1-M1-S01-commit>]
+=== 2.3 GIT DIFF — scoped to P1-M1-S01 commits only ===
+[PASTE OUTPUT OF: git log --oneline --grep="^P1-M1-S01 S" ; plus the pre-convention commits `ba0728d` and `68aa7fc` (change log, finding F04); then the diff of exactly those commits, e.g. git show <commit> for each]
 
 === 2.4 GOLDEN DATA — `evaluation/golden/v1/golden_v1.csv` (full, unmodified) ===
 [PASTE]
@@ -55,10 +58,10 @@ Default summarisation levels follow `P1-M1-S01_spec_audit.md` Part 4.
 === 2.6 TEST RESULTS — full `pytest` output ===
 [PASTE RAW TERMINAL OUTPUT]
 
-=== 2.7 PULL-REQUEST RECORD — golden data PR ===
-[PASTE: PR link, author, merge date, merge commit ID (PR required, 0 approvals)]
+=== 2.7 PULL-REQUEST RECORD — `P1-M1-S01/evidence/P1-M1-S01_golden_v1_pr.md` ===
+[PASTE: for each PR in the flow (`feature-repo-structure` → `develop`, PR #3; `develop` → `master`, PR #<n>): link, author, merge date, merge commit ID (PR required, 0 approvals); plus the file-move commit `6d1550f`]
 
-=== 2.8 PII REVIEW RECORD ===
+=== 2.8 PII REVIEW RECORD — `P1-M1-S01/evidence/P1-M1-S01_pii_review.md` ===
 [PASTE: reviewer (AML SME), date, result]
 
 === 2.9 AML SME LABEL SELF-CHECK RECORD (optional) ===
@@ -73,7 +76,7 @@ Default summarisation levels follow `P1-M1-S01_spec_audit.md` Part 4.
 === 2.12 APPROVALS ===
 [PASTE: ADR-001 §6 approval table; signed G0 grid Part 3; signed G1 spec / audit spec Part 5]
 
-### SECTION 3: AUDIT CRITERIA (from `P1-M1-S01_spec_audit.md` v0.4 — do not change)
+### SECTION 3: AUDIT CRITERIA (from `P1-M1-S01_spec_audit.md` v0.6 — do not change)
 
 #### 3.1 Dimensions
 
@@ -83,7 +86,7 @@ Default summarisation levels follow `P1-M1-S01_spec_audit.md` Part 4.
 | 02 | Architecture Compliance | 15 | Validator uses Pydantic v2, `strict=True`, `extra="forbid"` (ADR-001 §2); code sits under `evaluation/`, not `src/`; golden file only at `evaluation/golden/v1/golden_v1.csv`; `golden_candidates.csv` not under `evaluation/golden/` (repo-structure-proposal §3, §4 #4) | Git diff scoped to sprint commits |
 | 03 | Security | 15 | No secrets or credentials in committed files; golden file merged only through a pull request (PR required, 0 approvals) | Git diff; pull-request record |
 | 04 | Data Privacy / PII | 10 | The golden file is synthetic; no real names, identifiers, account numbers or contact details (spec criterion 8) | Manual PII review record signed by the AML SME |
-| 05 | AI / Model Governance | 5 | Golden labels drafted in Stage 1 and approved by the AML SME, committed by the AML SME, never by the coding agent (06_AI_SDLC §2; spec criterion 9); ADR-001 co-signed | Git history; ADR-001 §6 |
+| 05 | AI / Model Governance | 5 | Golden labels drafted in Stage 1 and approved by the AML SME, committed by the AML SME, never by the coding agent (06_AI_SDLC §2; spec criterion 9); ADR-001 approved (single-person sign-off, accepted risk, 16_PM-Context §2 — no independent co-signer) | Git history; ADR-001 §6 |
 | 06 | Responsible AI / Guardrails | 10 | Labels encode guardrails #2 and #3: every red-flag case labelled escalate; every failure case labelled medium, never fp. No ground-truth leakage (guardrail #6): the loader passes only allowlisted input columns; unit test proves no label column reaches its output (spec criterion 5) | `golden_v1.csv`; loader unit test |
 | 07 | Explainability / Traceability | 5 | Every label carries `ruleset_version` and `dataset_version`; every validator run records file hashes and versions | Validator evidence records |
 | 08 | AI Evaluations | 10 | **Auditor cross-check:** for each of the 20 alerts, re-derive the disposition and rule from the input columns of `golden_v1.csv` using ruleset v0.1 (spec Part 4.4, including the rule 6 interpretation) and the six-rule order; report any mismatch with the label columns as a finding. Threshold: 20 of 20 match | Auditor's own derivation table in the audit report |
@@ -142,7 +145,7 @@ Evaluate in order; the first rule that matches decides.
 
 Produce the report in exactly this structure (`13_sprint_audit_report_template.md`):
 
-1. **Audit metadata:** Sprint ID P1-M1-S01; session IDs (from the diff); auditor model and version; audit date; audit specification `P1-M1-S01_spec_audit.md` v0.4. An inputs table listing 2.1–2.12, each Received Yes / No.
+1. **Audit metadata:** Sprint ID P1-M1-S01; session IDs (from the diff); auditor model and version; audit date; audit specification `P1-M1-S01_spec_audit.md` v0.6. An inputs table listing 2.1–2.12, each Received Yes / No.
 2. **Score by dimension:** one row per dimension (01–11): weight, score 0–100, weighted points, PASS / FAIL / UNVERIFIABLE, and the specific evidence (file and line, test name, or output line). Then the total.
 3. **Dimension 08 derivation table:** one row per alert G-001 to G-020: key inputs, your derived disposition and rule, the labelled disposition and rule, Match / Mismatch.
 4. **Critical-control status:** the four mandatory minimums (Pass / Fail, with evidence) and the six project controls (N/A confirmed, or a finding).

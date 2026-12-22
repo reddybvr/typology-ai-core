@@ -1,9 +1,9 @@
 # ADR-001 — Typing approach for state, node outputs and ports
 
-**Version:** 0.2 (draft)
-**Last updated:** 2026-12-18
+**Version:** 0.3
+**Last updated:** 2026-12-21
 **Owner:** Engineering Lead
-**Status:** Proposed — for approval at the first sprint's G1 gate (07_stage_gates_and_remediation.md)
+**Status:** Approved — P1-M1-S01 G1 (07_stage_gates_and_remediation.md)
 **Related:** 05_Typology-AI-Core-High-Level-Design-V2.md §1a, §1b, §1d, §2a–2c; 16_PM-Context.md §1.3, §2; CLAUDE.md §3
 
 ---
@@ -58,8 +58,8 @@ Three requirements drive the decision:
 
 ## 6. Approval
 
-The Engineering Lead drafted this ADR. In the Phase 1 build, one person holds all sign-off roles (accepted risk, 16_PM-Context §2, 2026-12-18), so the ADR is approved by that person; there is no independent co-signer. Compensating control: the G5 independent AI auditor checks ADR-001 compliance (P1-S01 audit spec, dimension 02).
+The Engineering Lead drafted this ADR. In the Phase 1 build, one person holds all sign-off roles (accepted risk, 16_PM-Context §2, 2026-12-18), so the ADR is approved by that person; there is no independent co-signer. Compensating control: the G5 independent AI auditor checks ADR-001 compliance (P1-M1-S01 audit spec, dimension 02).
 
 | Role | Name | Date |
 |---|---|---|
-| Engineering Lead (approver; single-person sign-off, accepted risk) | | |
+| Engineering Lead (approver; single-person sign-off, accepted risk) | reddybvr | 2026-12-21 |

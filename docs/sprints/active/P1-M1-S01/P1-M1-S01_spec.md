@@ -2,17 +2,19 @@
 
 **Project:** Typology AI Core
 **Template:** 17_sprint_spec_template.md (v1.0)
-**Version:** 0.5 (draft for G1 review)
-**Last updated:** 2026-12-20
+**Version:** 0.7 (draft for G1 review)
+**Last updated:** 2026-12-22
 **Status:** Draft — not approved
 
 Written before the coding agent sees any implementation (06_AI_SDLC §2). Any change after G1 approval is recorded in `P1-M1-S01_changelog.md` (12_sprint_changelog_template.md).
 
-**Changes in v0.5 (2026-12-20):** sprint ID renamed from P1-M1-S01 to P1-M1-S01 (06_AI_SDLC v1.4).
-
-**Changes in v0.4 (2026-12-20):** evidence path is now `sprints/active/P1-M1-S01/evidence/` (sprint folder moves to `sprints/closed/` after G8).
+**Changes in v0.7 (2026-12-22):** criterion 10 wording aligned with the ADR-001 v0.3 approval (single-person sign-off, no independent co-signer; 2026-12-21); Part 1 reference updated to repo-structure-proposal v0.6; version header corrected (the v0.6 note was added without a header change); v0.5 note wording corrected; notes put in newest-first order.
 
 **Changes in v0.6 (2026-12-21):** sprint folder path corrected to `docs/sprints/active/P1-M1-S01/` (kept under `docs/`, not repo root).
+
+**Changes in v0.5 (2026-12-20):** sprint ID renamed from P1-S01 to P1-M1-S01 (06_AI_SDLC v1.4).
+
+**Changes in v0.4 (2026-12-20):** evidence path is now `sprints/active/P1-M1-S01/evidence/` (sprint folder moves to `sprints/closed/` after G8).
 
 **Changes in v0.3 (2026-12-18):** single-person sign-off (accepted risk, 16_PM-Context §2) — Independent Reviewer removed from criteria 5, 6, 8, 9, the sign-off model and Part 5; the label check is the G5 auditor's independent re-derivation.
 
@@ -41,7 +43,7 @@ Written before the coding agent sees any implementation (06_AI_SDLC §2). Any ch
 | MVP feature(s) / build step(s) covered (MVP-build §3) | None directly. Supports MVP §4 M1 ("AML SME golden alerts … before each feature") and MVP §8 exit criterion 1 (golden dataset). |
 | In scope | (1) Golden-data file format (Part 4). (2) Golden data v1, `evaluation/golden/v1/golden_v1.csv`: drafted in Stage 1 by the strategic AI, labels approved by the AML SME on 2026-12-17, committed by the AML SME. (3) Pydantic v2 schema, validator and input-column loader (ADR-001). (4) Unit tests on synthetic fixtures. (5) Independent re-derivation of every label against ruleset v0.1 by the G5 AI auditor (Gemini). (6) Manual PII review. (7) ADR-001 approval at G1. |
 | Out of scope | Evaluation harness runner and reports (later M1 sprint). CI write protection and leakage controls — `MANIFEST.sha256`, import-linter contract, CODEOWNERS enforcement (later M1 sprint). Any pipeline code (M2 onward). Table-creation order — first M2 sprint (16_PM-Context change log, 2026-12-13). Intake cases such as duplicate alerts — added with the M2 golden increment. Golden data beyond 20 alerts. |
-| Dependencies on prior sprints | None. First sprint of Phase 1. Uses only approved documents and the merged repository structure (repo-structure-proposal v0.3). |
+| Dependencies on prior sprints | None. First sprint of Phase 1. Uses only approved documents and the merged repository structure (repo-structure-proposal v0.6). |
 | Independence | Delivers a complete, approved dataset and validator that stand alone even if no later sprint runs; every acceptance criterion is verified inside the sprint; the audit needs only `docs/sprints/active/P1-M1-S01/evidence/`. |
 
 ---
@@ -59,7 +61,7 @@ Written before the coding agent sees any implementation (06_AI_SDLC §2). Any ch
 | 7 | The validator and loader use Pydantic v2 models with `strict=True` and `extra="forbid"` (ADR-001 §2); unit tests pass for the valid file and each invalid case in Part 4.6. | `pytest` output in evidence |
 | 8 | The golden file contains synthetic data only: no real names, identifiers, account numbers or contact details. | Manual PII review by the AML SME, recorded in evidence |
 | 9 | The golden file was committed by the AML SME, not by the coding agent, through a pull request (PR required, no approval — branch protection on `master`, 2026-12-18); `golden_candidates.csv` is not under `evaluation/golden/`. | Git history; pull-request record |
-| 10 | ADR-001 is co-signed by the independent co-signer before G1 closes. | ADR-001 §6 approval table |
+| 10 | ADR-001 is approved before G1 closes (single-person sign-off, accepted risk, 16_PM-Context §2 — no independent co-signer). | ADR-001 §6 approval table |
 | 11 | The validator rejects any row whose `label_status` is not `approved`. | Unit test |
 
 ---
