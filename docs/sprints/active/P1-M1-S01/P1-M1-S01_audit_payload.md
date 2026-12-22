@@ -59,7 +59,7 @@ Default summarisation levels follow `P1-M1-S01_spec_audit.md` Part 4.
 [PASTE RAW TERMINAL OUTPUT]
 
 === 2.7 PULL-REQUEST RECORD — `P1-M1-S01/evidence/P1-M1-S01_golden_v1_pr.md` ===
-[PASTE: for each PR in the flow (`feature-repo-structure` → `develop`, PR #3; `develop` → `master`, PR #<n>): link, author, merge date, merge commit ID (PR required, 0 approvals); plus the file-move commit `6d1550f`]
+[PASTE: for each PR in the flow (`feature-repo-structure` → `develop`, PR #3; `feature-repo-structure` → `master`, PR #4): link, author, merge date, merge commit ID (PR required, 0 approvals); plus the file-move commit `6d1550f`]
 
 === 2.8 PII REVIEW RECORD — `P1-M1-S01/evidence/P1-M1-S01_pii_review.md` ===
 [PASTE: reviewer (AML SME), date, result]

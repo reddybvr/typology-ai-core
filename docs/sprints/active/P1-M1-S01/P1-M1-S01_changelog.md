@@ -44,7 +44,7 @@ Records changes after approval (G0 for the comprehension grid, G1 for the specif
 
 ## [2026-12-22T15:00:00Z] — Post-G0 comprehension grid corrections (v1.1)
 *   **Item changed:** `P1-M1-S01_comprehension_grid.md` v1.0 → v1.1
-*   **Description:** Reference corrections after G0: R1 records the branch flow (PR #3 → `develop`, then PR #<n> → `master`) and the file move (`6d1550f`); R3, R4, R6 and U8 versions updated; R8 branch-protection date corrected to 2026-12-18; U5 label-column list aligned with spec Part 4.2; G6 row corrected (one file split at load, not `labels.csv`); U11 aligned with the ADR-001 approval. No readiness check or decision changed; the G0 outcome stands.
+*   **Description:** Reference corrections after G0: R1 records the branch flow (PR #3 `feature-repo-structure` → `develop`, 2026-12-19; PR #4 `feature-repo-structure` → `master`, merge commit `db8c8f6a81b50bef55093cc9896e8eadbdc584bc`, 2026-12-22) and the file move (`6d1550f`); R3, R4, R6 and U8 versions updated; R8 branch-protection date corrected to 2026-12-18; U5 label-column list aligned with spec Part 4.2; G6 row corrected (one file split at load, not `labels.csv`); U11 aligned with the ADR-001 approval. No readiness check or decision changed; the G0 outcome stands.
 *   **Reason:** The signed grid had stale versions and two statements that contradicted spec Part 4.2 and guardrail #6 wording.
 *   **Approved by:** reddybvr — PM / Engineering Lead (v1.1 review row, grid Part 3)
 *   **Related Session/Task:** S0 T0
