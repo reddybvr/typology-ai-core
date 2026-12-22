@@ -3,8 +3,8 @@
 **Purpose of this document:** A single working reference for the project manager — the architectural decisions already resolved, the open questions still outstanding, the C-suite pressure points to expect, and the governance frameworks needing alignment.
 
 **Document type:** PM Context
-**Version:** 1.9
-**Last updated:** 2026-12-21
+**Version:** 2.0
+**Last updated:** 2026-12-22
 **Owner:** PM
 **Depends on / cross-referenced by:** Project Charter, Project Initiation Document, MVP Definition, Project Playbook, High-Level Design V2, AI SDLC Build Phase
 
@@ -20,6 +20,8 @@ The decisions recorded in version 0.2 were developed through internal working re
 
 | **Date** | **Doc changed** | **Section** | **Change** | **Updated by** |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-22 | sprint P1-M1-S01 (spec, spec audit, grid, changelog) | G1 | P1-M1-S01 G1 passed: spec v1.0 and spec audit v1.0 approved by the PM / Engineering Lead and AML SME (single-person sign-off, §2); ADR-001 v0.3 approved 2026-12-21; grid v1.2 (v1.1 review row signed). **Exception to compensating control (2):** signed on the same day as the spec v0.7 / audit spec v0.6 reference corrections (no criterion, weight or threshold changed); recorded in the P1-M1-S01 changelog for the G5 auditor | PM |
+| 2026-12-22 | PM Context (change log); sprint P1-M1-S01 changelog, evidence (golden_v1_pr.md) | Branch protection — correction | Correction: the `master` branch-protection setting "PR required, 0 approvals" was **decided** on 2026-12-18 (row below) but **applied** on 2026-12-22, before PR #4 was merged (`required_approving_review_count: 0`, `require_code_owner_reviews: false`; evidence `P1-M1-S01_golden_v1_pr.md`). A pull request was required throughout, so the traceability control held. Spec criterion 9 and grid R2 and R8 keep the 2026-12-18 decision date; the P1-M1-S01 changelog records this correction. The 2026-12-18 row is left as history | PM |
 | 2026-12-21 | evaluation/golden/v1/ (file moved); ADR-001 §6; sprint P1-M1-S01 spec (criterion 10), spec audit (dimension 05), evidence (golden_v1_pr.md, pii_review.md) | F01; G1 prep | Finding P1-M1-S01-F01 closed: AML SME moved and committed `golden_v1.csv` from `evaluation/golden_v1/v1/` to `evaluation/golden/v1/` (commit `6d1550f`), matching spec Part 4.1. ADR-001 approved (v0.3): single-person sign-off recorded for reddybvr, 2026-12-21; stale "independent co-signer" wording in spec criterion 10 and audit-spec dimension 05 corrected to match. G1 sign-off on the spec and audit spec themselves still pending | PM |
 | 2026-12-21 | repo-structure-proposal §3, §4 #13, #17, §5; 06_AI_SDLC §6; M1_audit_payload_template.md; sprint P1-M1-S01 files (grid, spec, spec audit, audit payload) | Sprint folder path | PM confirmed `docs/sprints/` (not repo-root `sprints/`) is the correct location. `sprints/active/P1-M1-S01/` (and its `evidence/` subfolder) moved to `docs/sprints/active/P1-M1-S01/`; all path references in the documents listed updated to match. Repo proposal v0.6, AI SDLC v1.5, audit payload template v0.5, spec v0.6. The 2026-12-20 row below (which states the opposite root-level path) is left unchanged as history | PM |
 | 2026-12-20 | sprints/active/P1-M1-S01/P1-M1-S01_comprehension_grid.md; G1_Vision_Decoupling_Retrospective.md | G0; milestone status | P1-M1-S01 G0 passed: comprehension grid v1.0 signed by the PM / Engineering Lead and AML SME (single-person sign-off, accepted risk §2); R1 evidence updated to PR #3 (merged 2026-12-19). G1 Retrospective v0.4: M1 status set to "In progress"; correction row added for later MVP / PID / PM-Context versions | PM |

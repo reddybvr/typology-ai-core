@@ -1,7 +1,7 @@
 # P1-M1-S01 — Sprint Change Log
 
 **Template:** 12_sprint_changelog_template.md (v2.0)
-**Version:** 1.0
+**Version:** 1.2
 **Last updated:** 2026-12-22
 
 Records changes after approval (G0 for the comprehension grid, G1 for the specification and audit specification) and process notes that bear on this sprint's audit. Entries are in time order (UTC). Entries are never edited after they are written; a correction is a new entry.
@@ -55,5 +55,21 @@ Records changes after approval (G0 for the comprehension grid, G1 for the specif
 *   **Description:** Spec: version header corrected, v0.5 note wording fixed ("from P1-S01 to P1-M1-S01"), repo-structure-proposal reference updated to v0.6. Audit spec: version bumped for the dimension 05 change; references updated to ADR-001 v0.3 and repo-structure-proposal v0.6. Audit payload: source versions, dimension 05, commit pattern `P1-M1-S01 S<n> T<n>` and the two-PR branch flow updated. No acceptance criterion, weight or threshold changed. Made before G1; logged for traceability.
 *   **Reason:** Keep the specification, audit specification and auditor payload consistent before G1 sign-off.
 *   **Approved by:** reddybvr — PM / Engineering Lead
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-22T18:30:00Z] — Branch-protection date (correction)
+*   **Item changed:** Record of when the `master` branch-protection setting took effect (no document text changed)
+*   **Description:** The setting "PR required, 0 approvals" was decided on 2026-12-18 (16_PM-Context §2) but applied on 2026-12-22, before PR #4 was merged (`P1-M1-S01/evidence/P1-M1-S01_golden_v1_pr.md`). Spec criterion 9 and grid R2 and R8 give 2026-12-18; read that as the decision date. A pull request was required for both PR #3 and PR #4, so criterion 9 (golden file merged only through a pull request) is unaffected. Recorded in 16_PM-Context v2.0 change log.
+*   **Reason:** Make the stated date match the evidence, so the audit trail is consistent (06_AI_SDLC §12).
+*   **Approved by:** reddybvr — PM / Engineering Lead
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-22T18:35:00Z] — G1 passed; same-day signing exception
+*   **Item changed:** `P1-M1-S01_spec.md` v0.7 → v1.0; `P1-M1-S01_spec_audit.md` v0.6 → v1.0 (approved); `P1-M1-S01_comprehension_grid.md` v1.1 → v1.2 (v1.1 review row signed; R3, R4, U8 point to the approved versions)
+*   **Description:** G1 signed by the Engineering Lead and AML SME (single-person sign-off) on 2026-12-22. **Exception to compensating control (2)** (16_PM-Context §2, "each gate is signed on a different day from the work it approves"): spec v0.7 and audit spec v0.6 were edited on the same day. Those edits were reference and wording corrections only (version headers, document versions cited, ADR-001 approval wording); no acceptance criterion, dimension, weight, threshold or ruleset value changed. The substance being approved was written between 2026-12-17 and 2026-12-21. From this point the specification and audit specification are fixed; any change is a new entry here.
+*   **Reason:** The PM / Engineering Lead chose to sign G1 on 2026-12-22 rather than wait a day; the exception is recorded so the auditor can assess it.
+*   **Approved by:** reddybvr — PM / Engineering Lead and AML SME
 *   **Related Session/Task:** S0 T0
 ---
