@@ -1,31 +1,37 @@
-# Memory — Working State (Typology AI Core)
+```markdown
+# Active Sprint Session Execution Registry (Sprint P1-M1-S01 — P1-M1-S01_spec)
 
-Short-lived session/sprint state. This file changes constantly — unlike `memory-bank.md`
-(stable facts), this is "where things stand right now." Overwrite freely; stale entries
-should be removed, not accumulated.
+**Current Task Focus:** Split 1: Core Harness, Session 1 — WBS 1: Pydantic Schema & Validator Models
+**Gate 4 Base Hash:** `b9cdf63b6c31cf1050f89b33aac45b870d1d120d` (HEAD before WBS 1's commit)
+**Baseline after WBS 1:** `pytest -q` `13` passed | `mypy --strict src/` not configured (CLAUDE.md §8) | `git ls-tree` `129`
+**Suite Tally (Net-New Arithmetic):** `<BASE>` baseline + `<DELTA>` net-new = `<TARGET>`
+**Escaped Review Defects per WBS (defects passing Cline GREEN and caught later — `[found | escaped]`):** `<[0 | 0]>`
 
-**Never record golden-data labels (guardrail #6, no ground-truth leakage) or real
-customer/PII data (guardrail #4) here — synthetic/de-identified references only.**
+<!--
+SCHEMA & PARSING RULES:
+- Row Order: Strictly by execution sequence (Split -> Session).
+- Scope / Files: Full repo-relative paths, Spec § anchors + Test IDs, and applicable gate flags:
+  (RED tests only) | (Red-once proof) | (Wrapper-routed) | (Live DB) | (Revert sandbox edits)
+- Review Tier: [SELF-APPROVE] | [SELF-APPROVE + TEST-READ] | [ARCHITECT REVIEW]
+- Builder Reasoning: Medium (for [ARCHITECT REVIEW]) | Low (for [SELF-APPROVE*])
+- Status: Pending | Done
+-->
 
-## Current sprint
+| Split | Session | WBS Item & Target | Scope / Files (Full Paths, Spec Anchors & Test IDs, Special Gates) | Net-New | Review Tier | Builder Reasoning | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Split 1: Core Harness | Session 1 | WBS 1: Pydantic Schema & Validator Models | `evaluation/harness/golden_schema.py`; Spec: §4.2, §2 (AC 7, 11) | +0 | [SELF-APPROVE] | Low | Done |
+| Split 1: Core Harness | Session 2 | WBS 2: Loader & Leakage Prevention | `evaluation/harness/validate_golden.py`, `tests/unit/test_loader.py`; Spec: §2 (AC 5) | +0 | [ARCHITECT REVIEW] | Medium | Pending |
+| Split 2: Test Fixtures | Session 3 | WBS 3: Invalid-case Fixtures & Unit Tests | `evaluation/fixtures/synthetic/*`, `tests/unit/test_validator.py`; Spec: §4.6, §2 (AC 7) | +0 | [SELF-APPROVE + TEST-READ] | Low | Pending |
+| Split 3: Golden Data | Session 4 | WBS 4: Draft Golden Data v1 | `evaluation/golden/v1/golden_v1.csv`; Spec: §4.4, §4.5, §2 (AC 1-4, 6) | +0 | [ARCHITECT REVIEW] | Medium | Pending |
+| Split 4: Evidence | Session 5 | WBS 5: Validator Evidence Output | `docs/sprints/active/P1-M1-S01/evidence/*`; Spec: §3 | +0 | [SELF-APPROVE] | Low | Pending |
 
-- **Sprint ID:**
-- **Phase:**
-- **Stage (AI SDLC 06_AI_SDLC_Development_Build_Phase.md):**
-- **Status:**
+# Audit Notes
+- **WBS 1:** +13 tests (0 -> 13), all passed; ruff check/format clean; mypy not configured (CLAUDE.md §8); evidence `docs/sprints/active/P1-M1-S01/evidence/P1-M1-S01_wbs1_golden_schema_tests.md`; commit `P1-M1-S01 S1 T1`.
+- **WBS 2:** <!-- append-only, 1 line: test delta, mypy status, commit/evidence ref -->
+- **WBS 3:** <!-- append-only, 1 line: test delta, mypy status, commit/evidence ref -->
+- **WBS 4:** <!-- append-only, 1 line: test delta, mypy status, commit/evidence ref -->
+- **WBS 5:** <!-- append-only, 1 line: test delta, mypy status, commit/evidence ref -->
 
-## In progress
-
-- [What's actively being worked on]
-
-## Open questions / decisions pending
-
-- [Unresolved items blocking progress]
-
-## Last stopping point
-
-- [Where work was paused, and what the next action should be]
-
-## Recent changes (most recent first)
-
-- [YYYY-MM-DD] —
+# Lessons Learnt Summary
+- **L1 (WBS 1):** <!-- Reusable engineering/process rule distilled from sprint execution -->
+```

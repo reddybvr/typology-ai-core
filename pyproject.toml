@@ -54,6 +54,11 @@ typology-batch = "typology_core.batch.job:main"
 [tool.ruff]
 line-length = 100
 
+[tool.pytest.ini_options]
+# Repo root on sys.path so tests can import top-level packages (e.g. evaluation/)
+# that aren't installed as part of the typology_core editable install.
+pythonpath = ["."]
+
 [tool.importlinter]
 root_packages = ["typology_core"]
 include_external_packages = true
