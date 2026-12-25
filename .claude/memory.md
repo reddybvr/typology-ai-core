@@ -27,7 +27,7 @@ SCHEMA & PARSING RULES:
 
 # Audit Notes
 - **WBS 1:** +13 tests (0 -> 13), all passed; ruff check/format clean; mypy not configured (CLAUDE.md §8); evidence `docs/sprints/active/P1-M1-S01/evidence/P1-M1-S01_wbs1_golden_schema_tests.md`; commit `P1-M1-S01 S1 T1`.
-- **WBS 2:** CONCUR — approved by reddybvr (Engineering Lead), 2026-12-25: loader (`load_golden_rows`, `load_pipeline_inputs`) + leakage-prevention tests per AC 5, plus round-trip value check. +4 tests (13 -> 17), all passed; ruff check/format clean (corrected after `P1-M1-S01 S0 T0` added ruff as a real dependency — see `167e8f3`); mypy not configured (CLAUDE.md §8); commit `P1-M1-S01 S1 T2`.
+- **WBS 2:** CONCUR — approved by reddybvr (Engineering Lead), 2026-12-25: loader (`load_golden_rows`, `load_pipeline_inputs`) + leakage-prevention tests per AC 5, plus round-trip value check. +4 tests (13 -> 17), all passed; ruff check/format clean (corrected after `P1-M1-S01 S0 T0` added ruff as a real dependency — see `167e8f3`); mypy not configured (CLAUDE.md §8); evidence `docs/sprints/active/P1-M1-S01/evidence/P1-M1-S01_wbs2_loader_tests.md`; commit `P1-M1-S01 S1 T2`.
 - **WBS 3:** <!-- append-only, 1 line: test delta, mypy status, commit/evidence ref -->
 - **WBS 4:** <!-- append-only, 1 line: test delta, mypy status, commit/evidence ref -->
 - **WBS 5:** <!-- append-only, 1 line: test delta, mypy status, commit/evidence ref -->
