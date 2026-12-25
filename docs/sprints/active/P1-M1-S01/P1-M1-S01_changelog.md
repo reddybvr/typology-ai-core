@@ -1,8 +1,8 @@
 # P1-M1-S01 — Sprint Change Log
 
 **Template:** 12_sprint_changelog_template.md (v2.0)
-**Version:** 1.2
-**Last updated:** 2026-12-22
+**Version:** 1.3
+**Last updated:** 2026-12-25
 
 Records changes after approval (G0 for the comprehension grid, G1 for the specification and audit specification) and process notes that bear on this sprint's audit. Entries are in time order (UTC). Entries are never edited after they are written; a correction is a new entry.
 
@@ -71,5 +71,21 @@ Records changes after approval (G0 for the comprehension grid, G1 for the specif
 *   **Description:** G1 signed by the Engineering Lead and AML SME (single-person sign-off) on 2026-12-22. **Exception to compensating control (2)** (16_PM-Context §2, "each gate is signed on a different day from the work it approves"): spec v0.7 and audit spec v0.6 were edited on the same day. Those edits were reference and wording corrections only (version headers, document versions cited, ADR-001 approval wording); no acceptance criterion, dimension, weight, threshold or ruleset value changed. The substance being approved was written between 2026-12-17 and 2026-12-21. From this point the specification and audit specification are fixed; any change is a new entry here.
 *   **Reason:** The PM / Engineering Lead chose to sign G1 on 2026-12-22 rather than wait a day; the exception is recorded so the auditor can assess it.
 *   **Approved by:** reddybvr — PM / Engineering Lead and AML SME
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-25T00:00:00Z] — Commit naming convention added to CLAUDE.md (F04 closed)
+*   **Item changed:** `CLAUDE.md` §6 (Commit message format)
+*   **Description:** Finding P1-M1-S01-F04 closed. The Engineering Lead added the promised sentence to CLAUDE.md §6: "Commits outside a coding session use S0 T0 (e.g. `P1-M1-S01 S0 T0: ...`)." §6 also now uses the current Sprint ID format (`P<phase>-M<milestone>-S<sprint>`, restarting at S01 each milestone), matching 16_PM-Context's 2026-12-20 Sprint ID change — CLAUDE.md had not been updated with that change until now. No commit history rewritten; `ba0728d` and `68aa7fc` remain documented exceptions (see the 2026-12-19T19:13:56Z entry above). Time of day not recorded.
+*   **Reason:** Close the open promise from the F04 process note so CLAUDE.md matches actual commit practice and the audit trail has no outstanding items.
+*   **Approved by:** reddybvr — PM / Engineering Lead
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-25T00:00:01Z] — CONCUR evidence requirement added to CLAUDE.md (process note)
+*   **Item changed:** `CLAUDE.md` §5 (How a session runs), step 2 (CONCUR)
+*   **Description:** PM review of 07_stage_gates_and_remediation.md's G3 gate ("CONCUR given" must be evidenced, outcome noted in the Session Register) found that CLAUDE.md §5 described the CONCUR step without requiring any record of it. The Engineering Lead added: "Record the CONCUR (approver, date, approved plan) in the Session Register before ACT." No prior sprint session ran without this wording; raised and fixed directly against CLAUDE.md, not through the sprint's formal findings register. Time of day not recorded.
+*   **Reason:** Align CLAUDE.md with the G3 evidence requirement so a session's CONCUR step always leaves a traceable record.
+*   **Approved by:** reddybvr — PM / Engineering Lead
 *   **Related Session/Task:** S0 T0
 ---
