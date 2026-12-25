@@ -35,6 +35,7 @@ dev = [
   # raw evidence/PII run in notebooks/ never lands in git history (guardrail #4).
   # Run `uv run nbstripout --install` once per clone to activate the filter.
   "nbstripout==0.8.1",
+  "ruff==0.17.8",  # CLAUDE.md §8 lint/format commands
 ]
 
 [project.optional-dependencies]
@@ -53,6 +54,9 @@ postgres-checkpoint = [
 typology-batch = "typology_core.batch.job:main"
 [tool.ruff]
 line-length = 100
+# notebook-outputs.yml treats an empty .ipynb under notebooks/ as a valid
+# placeholder; ruff requires valid notebook JSON, so exclude the folder.
+exclude = ["notebooks"]
 
 [tool.pytest.ini_options]
 # Repo root on sys.path so tests can import top-level packages (e.g. evaluation/)
