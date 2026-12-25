@@ -1,0 +1,2 @@
+alert_id,alert_type,evidence_status,screening_status,match_score,match_type,list_name,pattern_signal,risk_score,memo_text,expected_disposition,expected_reason,expected_flags,rule_tested,notes,ruleset_version,dataset_version,label_status,unexpected_field
+G-909,TM_GENERIC,complete,completed,0.95,exact,OFAC_SDN,none,0.10,,escalate,SANCTIONS_HIT,,1,Synthetic fixture for the extra-column invalid case (spec Part 4.6),v0.1,v1,approved,some_value
