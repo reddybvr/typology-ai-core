@@ -5,7 +5,11 @@ pipeline-facing loader returns only the allowlisted input columns.
 """
 
 import csv
+import hashlib
+from datetime import UTC, datetime
 from pathlib import Path
+
+from pydantic import ValidationError
 
 from evaluation.harness.golden_schema import INPUT_COLUMNS, GoldenRow
 
@@ -115,3 +119,102 @@ def coverage_report(rows: list[GoldenRow]) -> dict[str, int]:
         if row.alert_type == "UNKNOWN_TEST_TYPE":
             report["unknown_alert_type"] += 1
     return report
+
+
+def run_validator(path: Path) -> dict[str, object]:
+    """Run every check above against `path` and summarize the result.
+
+    Never raises: a check failure is recorded in the returned dict's
+    `checks`/`pass` fields instead, per spec Part 3 (Observability) --
+    run timestamp, dataset_version, ruleset_version, SHA-256, row count,
+    coverage counts and pass/fail.
+    """
+    run_timestamp = datetime.now(UTC).isoformat()
+    sha256 = hashlib.sha256(path.read_bytes()).hexdigest()
+    checks: dict[str, str] = {}
+
+    try:
+        check_header_exact(path)
+        checks["header_exact"] = "pass"
+    except ValueError as exc:
+        checks["header_exact"] = f"fail: {exc}"
+
+    try:
+        rows = load_golden_rows(path)
+    except ValidationError as exc:
+        return {
+            "run_timestamp": run_timestamp,
+            "sha256": sha256,
+            "dataset_version": None,
+            "ruleset_version": None,
+            "row_count": 0,
+            "coverage": {},
+            "checks": {**checks, "load_golden_rows": f"fail: {exc}"},
+            "pass": False,
+        }
+    checks["load_golden_rows"] = "pass"
+
+    try:
+        check_row_count(rows)
+        checks["row_count"] = "pass"
+    except ValueError as exc:
+        checks["row_count"] = f"fail: {exc}"
+
+    try:
+        check_unique_alert_ids(rows)
+        checks["unique_alert_ids"] = "pass"
+    except ValueError as exc:
+        checks["unique_alert_ids"] = f"fail: {exc}"
+
+    coverage = coverage_report(rows)
+    rule_ok = all(coverage[f"rule_{n}"] >= 2 for n in range(1, 7))
+    checks["rule_coverage"] = "pass" if rule_ok else "fail: a rule has fewer than 2 alerts"
+    fail_safe_ok = all(
+        coverage[path_name] >= 1
+        for path_name in ("blocked_source", "empty_step", "screening_failed", "unknown_alert_type")
+    )
+    checks["fail_safe_coverage"] = (
+        "pass" if fail_safe_ok else "fail: a fail-safe path has no covering alert"
+    )
+
+    dataset_versions = {row.dataset_version for row in rows}
+    ruleset_versions = {row.ruleset_version for row in rows}
+
+    return {
+        "run_timestamp": run_timestamp,
+        "sha256": sha256,
+        "dataset_version": next(iter(dataset_versions)) if len(dataset_versions) == 1 else None,
+        "ruleset_version": next(iter(ruleset_versions)) if len(ruleset_versions) == 1 else None,
+        "row_count": len(rows),
+        "coverage": coverage,
+        "checks": checks,
+        "pass": all(status.startswith("pass") for status in checks.values()),
+    }
+
+
+def write_validator_evidence(result: dict[str, object], output_path: Path) -> Path:
+    """Write a run_validator() result to a markdown evidence file (spec Part 3)."""
+    lines = [
+        "# P1-M1-S01 — Validator Run Evidence",
+        "",
+        f"**Run timestamp:** {result['run_timestamp']}",
+        f"**dataset_version:** {result['dataset_version']}",
+        f"**ruleset_version:** {result['ruleset_version']}",
+        f"**SHA-256 (golden_v1.csv):** {result['sha256']}",
+        f"**Row count:** {result['row_count']}",
+        f"**Overall result:** {'PASS' if result['pass'] else 'FAIL'}",
+        "",
+        "## Checks",
+        "",
+    ]
+    checks = result["checks"]
+    assert isinstance(checks, dict)
+    for name, status in checks.items():
+        lines.append(f"- `{name}`: {status}")
+    lines.extend(["", "## Coverage counts", ""])
+    coverage = result["coverage"]
+    assert isinstance(coverage, dict)
+    for name, count in coverage.items():
+        lines.append(f"- `{name}`: {count}")
+    output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return output_path
