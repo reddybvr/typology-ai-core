@@ -1,8 +1,8 @@
 # P1-M1-S01 — Sprint Change Log
 
 **Template:** 12_sprint_changelog_template.md (v2.0)
-**Version:** 1.3
-**Last updated:** 2026-12-25
+**Version:** 1.4
+**Last updated:** 2026-12-26
 
 Records changes after approval (G0 for the comprehension grid, G1 for the specification and audit specification) and process notes that bear on this sprint's audit. Entries are in time order (UTC). Entries are never edited after they are written; a correction is a new entry.
 
@@ -87,5 +87,13 @@ Records changes after approval (G0 for the comprehension grid, G1 for the specif
 *   **Description:** PM review of 07_stage_gates_and_remediation.md's G3 gate ("CONCUR given" must be evidenced, outcome noted in the Session Register) found that CLAUDE.md §5 described the CONCUR step without requiring any record of it. The Engineering Lead added: "Record the CONCUR (approver, date, approved plan) in the Session Register before ACT." No prior sprint session ran without this wording; raised and fixed directly against CLAUDE.md, not through the sprint's formal findings register. Time of day not recorded.
 *   **Reason:** Align CLAUDE.md with the G3 evidence requirement so a session's CONCUR step always leaves a traceable record.
 *   **Approved by:** reddybvr — PM / Engineering Lead
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-26T00:00:00Z] — G4 passed; build-phase checklist filled and approved
+*   **Item changed:** `P1-M1-S01_build_phase_checklist.md` (new, `evidence/`)
+*   **Description:** Gate G4 (Stage 4 — AI-Specific Evaluation, 06_AI_SDLC §5) passed. All 5 WBS items (Stage 3) were already Done; the remaining G4 requirement was a filled `09_build_phase_checklist.md` for this sprint, which did not exist yet. Drafted against this sprint's actual scope (a golden-data validator; no agent, LLM or pipeline exists in Milestone 1 yet): 4 of 15 items marked Complete with evidence (ruleset/dataset versioning; PII review and evidence non-leakage; the harness's existing injection case `G-020`), 11 marked N/A with reasons, mirroring how the spec audit's own mandatory controls table (Part 2) already treats "no pipeline exists" items. Reviewed and approved by the Evaluation owner. Time of day not recorded.
+*   **Reason:** `09_build_phase_checklist.md` must be complete before the Stage 5 audit (07_stage_gates, G4 row); no item may be left blank.
+*   **Approved by:** reddybvr — Evaluation owner (PM / Engineering Lead, single-person sign-off, 16_PM-Context §2)
 *   **Related Session/Task:** S0 T0
 ---
