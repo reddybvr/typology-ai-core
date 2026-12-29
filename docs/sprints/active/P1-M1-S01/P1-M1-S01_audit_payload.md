@@ -3,10 +3,12 @@
 **Project:** Typology AI Core
 **Milestone:** M1 — Evaluation Harness First
 **Sprint:** P1-M1-S01 — Golden data v1
-**Version:** 0.5 (draft)
-**Last updated:** 2026-12-22
+**Version:** 0.6 (draft)
+**Last updated:** 2026-12-28
 **Use:** Paste this whole file, with the Section 2 inputs filled in, into a **fresh session** of the independent auditor model (Gemini — a model separate from the builder, 06_AI_SDLC §1, §6). Only after G4 has passed (07_stage_gates).
-**Based on:** `P1-M1-S01_spec.md` v0.7, `P1-M1-S01_spec_audit.md` v0.6, `13_sprint_audit_report_template.md`, 06_AI_SDLC §6 and §10.
+**Based on:** `P1-M1-S01_spec.md` v1.0, `P1-M1-S01_spec_audit.md` v1.0, `13_sprint_audit_report_template.md`, 06_AI_SDLC §6 and §10.
+
+**Changes in v0.6 (2026-12-28):** source versions updated to the approved spec v1.0 and audit spec v1.0 (both parked at v0.7/v0.6 since 2026-12-22, when G1 approved them without a content change); references in §3 and §5 updated to match; no criterion, weight, threshold or ruleset value changed.
 
 **Changes in v0.5 (2026-12-22):** source versions updated (spec v0.7, audit spec v0.6); dimension 05 aligned with the audit spec (ADR-001 approved under single-person sign-off, no independent co-signer); block 2.3 uses the `P1-M1-S01 S<session> T<task>` commit pattern and names the two pre-convention commits (finding F04); block 2.7 covers both PRs in the branch flow (`feature` → `develop` → `master`).
 
@@ -76,7 +78,7 @@ Default summarisation levels follow `P1-M1-S01_spec_audit.md` Part 4.
 === 2.12 APPROVALS ===
 [PASTE: ADR-001 §6 approval table; signed G0 grid Part 3; signed G1 spec / audit spec Part 5]
 
-### SECTION 3: AUDIT CRITERIA (from `P1-M1-S01_spec_audit.md` v0.6 — do not change)
+### SECTION 3: AUDIT CRITERIA (from `P1-M1-S01_spec_audit.md` v1.0 — do not change)
 
 #### 3.1 Dimensions
 
@@ -145,7 +147,7 @@ Evaluate in order; the first rule that matches decides.
 
 Produce the report in exactly this structure (`13_sprint_audit_report_template.md`):
 
-1. **Audit metadata:** Sprint ID P1-M1-S01; session IDs (from the diff); auditor model and version; audit date; audit specification `P1-M1-S01_spec_audit.md` v0.6. An inputs table listing 2.1–2.12, each Received Yes / No.
+1. **Audit metadata:** Sprint ID P1-M1-S01; session IDs (from the diff); auditor model and version; audit date; audit specification `P1-M1-S01_spec_audit.md` v1.0. An inputs table listing 2.1–2.12, each Received Yes / No.
 2. **Score by dimension:** one row per dimension (01–11): weight, score 0–100, weighted points, PASS / FAIL / UNVERIFIABLE, and the specific evidence (file and line, test name, or output line). Then the total.
 3. **Dimension 08 derivation table:** one row per alert G-001 to G-020: key inputs, your derived disposition and rule, the labelled disposition and rule, Match / Mismatch.
 4. **Critical-control status:** the four mandatory minimums (Pass / Fail, with evidence) and the six project controls (N/A confirmed, or a finding).

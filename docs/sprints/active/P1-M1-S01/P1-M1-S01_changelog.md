@@ -1,8 +1,8 @@
 # P1-M1-S01 — Sprint Change Log
 
 **Template:** 12_sprint_changelog_template.md (v2.0)
-**Version:** 1.4
-**Last updated:** 2026-12-26
+**Version:** 1.10
+**Last updated:** 2026-12-29
 
 Records changes after approval (G0 for the comprehension grid, G1 for the specification and audit specification) and process notes that bear on this sprint's audit. Entries are in time order (UTC). Entries are never edited after they are written; a correction is a new entry.
 
@@ -95,5 +95,78 @@ Records changes after approval (G0 for the comprehension grid, G1 for the specif
 *   **Description:** Gate G4 (Stage 4 — AI-Specific Evaluation, 06_AI_SDLC §5) passed. All 5 WBS items (Stage 3) were already Done; the remaining G4 requirement was a filled `09_build_phase_checklist.md` for this sprint, which did not exist yet. Drafted against this sprint's actual scope (a golden-data validator; no agent, LLM or pipeline exists in Milestone 1 yet): 4 of 15 items marked Complete with evidence (ruleset/dataset versioning; PII review and evidence non-leakage; the harness's existing injection case `G-020`), 11 marked N/A with reasons, mirroring how the spec audit's own mandatory controls table (Part 2) already treats "no pipeline exists" items. Reviewed and approved by the Evaluation owner. Time of day not recorded.
 *   **Reason:** `09_build_phase_checklist.md` must be complete before the Stage 5 audit (07_stage_gates, G4 row); no item may be left blank.
 *   **Approved by:** reddybvr — Evaluation owner (PM / Engineering Lead, single-person sign-off, 16_PM-Context §2)
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-28T00:00:00Z] — AML SME label self-check recorded (F06 closed)
+*   **Item changed:** `evidence/P1-M1-S01_label_selfcheck.md` (new, `evidence/`)
+*   **Description:** Finding P1-M1-S01-F06 closed. Spec acceptance criterion 6 requires an AML SME self-check of the 20 golden labels recorded on a different day from authoring, in addition to the G5 auditor's independent re-derivation. The only prior self-check was recorded in the comprehension grid's U7 row on 2026-12-17, the same day as authoring — not a separate day as the criterion requires. This gap was disclosed (not fabricated) in the audit payload block 2.9 and was not addressed by the G5 audit report dated 2026-12-26. The AML SME re-checked all 20 rows against Ruleset v0.1 on 2026-12-28 and recorded 0 discrepancies, independently confirming the G5 auditor's dimension 08 result. Raised by the architect's review of the G5 audit report; this entry and the new evidence record are the architect-suggested remediation (Option A: self-check now, no change to the approved spec). **Numbering note:** this finding was first drafted as "F05"; renumbered to F06 before publication because F05 was already in use (see the 2026-12-28T00:00:01Z entry below).
+*   **Reason:** Close the disclosed gap in criterion 6 so the audit trail has no outstanding items before accepting the G5 PASS outcome.
+*   **Approved by:** reddybvr — PM / Engineering Lead and AML SME
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-28T00:00:01Z] — Finding-ID numbering clarified; dry-run vs. real-audit reuse (F07)
+*   **Item changed:** No document content changed; process note only, raised by the architect's review of the G5 audit report (comment 6)
+*   **Description:** Finding **P1-M1-S01-F07** opened and closed by this entry. Nothing in the sprint's documents recorded that `P1-M1-S01-F01`–`F04`, as they appear in the G5 audit report's findings register (2026-12-26), are the same finding IDs and descriptions first raised in the 2026-12-18 audit dry run (`P1-M1-S01_comprehension_grid.md` R1; changelog entries above) — the real audit reused the dry-run IDs for already-closed items rather than minting new ones. Separately, the dry run also closed its own **F05** before G1 (`.DS_Store` removal from the repository; `P1-M1-S01_comprehension_grid.md` R1: "`.DS_Store` removal (F05) done"). That dry-run F05 is unrelated to, and is a different item from, the AML SME self-check finding first drafted as "F05" in this changelog and renumbered to **F06** (entry above) specifically to avoid colliding with it. Going forward: dry-run finding IDs (F01–F05, closed before G1) are never reused for a new, distinct item; any new finding raised after G1 takes the next unused number — F06, F07, and this entry's F07 continue that sequence without colliding with the dry run's F01–F05.
+*   **Reason:** Keep finding IDs unambiguous between the pre-G1 audit dry run and the real G5 audit, so the audit trail does not read as though two different problems share one ID.
+*   **Approved by:** reddybvr — PM / Engineering Lead
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-28T00:00:02Z] — Session 1 executed before the Session Register existed (F08)
+*   **Item changed:** No document content changed; process note only, raised by the architect's review of the G5 audit report (comment 5)
+*   **Description:** Finding **P1-M1-S01-F08** opened and closed by this entry. Nothing in the sprint's documents recorded that WBS 1 / Session 1 (commit `d460c77`, `P1-M1-S01 S1 T1`, 2026-12-23T09:33:56-05:00) was committed before the Active Sprint Session Execution Registry (`.claude/memory.md`) existed at all — the registry was only created two days later, in commit `3dcc055` ("add plan-wbs-item/act-wbs-item skills and registry init docs", 2026-12-25T13:33:08-05:00). The Session Register is the Stage 2 / Gate G2 artifact ("Sessions, tasks and concurrence levels approved", `07_stage_gates_and_remediation.md`); no separate, dated G2 sign-off exists apart from the registry's own creation. So Session 1 was, as actually executed, planned and retroactively registered after the fact rather than planned-then-executed in the PLAN → CONCUR → ACT order CLAUDE.md §5 describes. History is not rewritten (06_AI_SDLC §12, consistent with how the F04 commit-naming exception was handled). No guardrail, schema, PII or security impact resulted: WBS 1 was a `[SELF-APPROVE]`, Low-reasoning session (Pydantic schema and validator models only, per the registry's own Scope/Files and Review Tier columns), and its content was unchanged by the later registry creation.
+*   **Reason:** Make the actual session/registry timeline match what the audit trail implies, so a reader does not assume the Session Register existed before Session 1 ran.
+*   **Approved by:** reddybvr — PM / Engineering Lead
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-28T23:50:00Z] — Corrections: finding IDs, G5 report reissue, CONCUR, G4, concurrence-level wording
+*   **Item changed:** Change log only (entries 2026-12-25T00:00:01Z, 2026-12-26T00:00:00Z, 2026-12-28T00:00:00Z, 2026-12-28T00:00:01Z, 2026-12-28T00:00:02Z); no document or code changed
+*   **Description:** (1) **Finding IDs.** The G5 audit report's IDs are authoritative: the AML SME self-check finding is **P1-M1-S01-F05** (the 2026-12-28T00:00:00Z entry's "F06" means G5 F05). Dry-run findings F01–F07 are referred to as "dry-run F01–F07" (not F01–F05 as the 2026-12-28T00:00:01Z entry stated). Findings raised by the PM outside the audit use a separate series: the entry labelled "F07" is **P1-M1-S01-PM01** and the entry labelled "F08" is **P1-M1-S01-PM02**. F-numbers are not reused. (2) **G5 report reissue.** The first G5 report (2026-12-26) did not raise the criterion 6 gap; after the PM queried criterion 6, the auditor issued a corrected report adding F05 (High). The first version was not retained; the corrected `P1-M1-S01_audit_report.md` is authoritative. The 2026-12-28T00:00:00Z entry's "not addressed by the G5 audit report" refers to the first version, and the gap was raised by the PM's query, not by the architect's review. The earlier self-check noted in grid U7 / spec Part 4.5 was performed by the strategic AI, not the AML SME. (3) **CONCUR wording.** The statement "No prior sprint session ran without this wording" (2026-12-25T00:00:01Z) is withdrawn; Session 1 ran before the wording was added (see PM02). (4) **G4 same-day exception.** The build-phase checklist was drafted and approved on 2026-12-26: exception to compensating control (2), 16_PM-Context §2 — not recorded as such at the time. (5) **Concurrence-level wording.** PM02's description of WBS 1 as a "`[SELF-APPROVE]`, Low-reasoning session" uses the Session Register's own Review Tier label; the defined concurrence levels in `06_AI_SDLC_Development_Build_Phase.md` §3 are Auto-approved, Standard and Elevated. `[SELF-APPROVE]` maps to **Auto-approved** (no schema, API-contract or security-boundary impact).
+*   **Reason:** Keep finding IDs unambiguous and the change log consistent with the audit report and the actual order of events (06_AI_SDLC §10, §12).
+*   **Approved by:** reddybvr — PM / Engineering Lead
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-28T23:55:00Z] — Gate G2 (Plan) signed late
+*   **Item changed:** `.claude/memory.md` (Active Sprint Session Execution Registry) — G2 sign-off line added; no session/task rows changed
+*   **Description:** Gate G2 ("Sessions, tasks and concurrence levels approved", `07_stage_gates_and_remediation.md`) had never been evidenced with a dated approval, as raised in PM02 above. The Session Register was created in commit `3dcc055` (2026-12-25) after Session 1 had already run (commit `d460c77`, 2026-12-23) — a gap, not a sign-off. All 5 sessions in the register are now Done and their content stands unchanged. The Engineering Lead signs G2 now, late, against the register as it exists today: sessions, WBS tasks and Review Tiers (Session 1 Auto-approved per the above; Sessions 2 and 4 Standard/architect-reviewed per their CONCUR records; Sessions 3 and 5 Auto-approved) are approved as executed. This is a late sign-off, not a claim that G2 preceded Session 1 — parallel to the G1 same-day-signing exception recorded 2026-12-22.
+*   **Reason:** 07_stage_gates_and_remediation.md requires every gate to pass only on recorded evidence; G2 had none until this entry, which PM02 flagged would otherwise block G6.
+*   **Approved by:** reddybvr — Engineering Lead (G2 approver, `07_stage_gates_and_remediation.md`), 2026-12-28, late sign-off
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-28T23:59:00Z] — Gate G6 (Development Quality Gate) decision: PASS
+*   **Item changed:** No document content changed; this entry is the Gate G6 deliverable (`06_AI_SDLC_Development_Build_Phase.md` §1: "Quality-gate decision recorded — `08_definition_of_done.md` met")
+*   **Description:** Decided against `docs/scrum_planner/08_definition_of_done.md`'s nine steps (step 9, Close, is G7's own gate and is not assessed here):
+    1. **Analysis** — Met. Comprehension grid v1.2 signed (G0, 2026-12-20/22); `P1-M1-S01_spec.md` v1.0 and `P1-M1-S01_spec_audit.md` v1.0 approved (G1, 2026-12-22); golden data received from the AML SME 2026-12-17.
+    2. **Plan review** — Met, with a disclosed exception. Sessions 2 and 4 had CONCUR from the Engineering Lead before ACT; Sessions 1, 3 and 5 were Auto-approved, no CONCUR required. The Session Register itself (the plan review artifact) was created 2026-12-25, after Session 1 had already run 2026-12-23, and G2 was not signed until 2026-12-28 (PM02; late sign-off entry above) — disclosed, not hidden, and judged not to block G6 because Session 1 was Auto-approved scope (Pydantic schema only) with no schema/PII/security impact.
+    3. **Development** — Met. Each session built only its registry-listed Scope/Files; no scope creep noted across WBS 1–5.
+    4. **Verification** — Met. `ruff check`/`format` clean and `pytest` passing at every WBS step; 35/35 passing at completion.
+    5. **Testing** — Met, with a disclosed exception. Validator run PASS (`P1-M1-S01_validator_run.md`); build-phase checklist complete and approved (G4, 2026-12-26) — drafted and approved the same day, an undocumented exception to compensating control (2) at the time, now logged (PM-Context 2026-12-28 row).
+    6. **Independent review** — Met. G5 outcome PASS WITH CONDITIONS (98/100, `P1-M1-S01_audit_report.md`); its one condition, F05, is resolved (`P1-M1-S01_label_selfcheck.md`, 0 discrepancies) and the audit report's human-approver row is now signed (reddybvr, 2026-12-28).
+    7. **Evidence and documentation** — Met. `evidence/` holds every WBS, PII, PR, checklist, validator-run and self-check record; `P1-M1-S01_changelog.md` is current through this entry (v1.8).
+    8. **Acceptance** — Met. This entry is the quality-gate decision. MVP-build §4's M1 exit checks are both satisfied by this sprint's own completion: "tests exist before coding" (comprehension grid U12 — fully met now that the harness sprint closes) and "coding agent can read but not change golden data" (U13 — `evaluation/golden/**` deny-listed in `CLAUDE.md` §4, confirmed as the interim control).
+    **Decision: G6 PASS.** Two items (2 and 5) carry disclosed, logged exceptions rather than clean passes; neither involved schema, PII, security or guardrail impact, so they do not block the gate. Step 9 (Close — retrospective, lessons, changelog reconciliation) is G7's own gate and follows next.
+*   **Reason:** `07_stage_gates_and_remediation.md` requires G6 to be decided by a named human approver against recorded evidence before the sprint can proceed to G7.
+*   **Approved by:** reddybvr — Named human approver (G6, `07_stage_gates_and_remediation.md`), 2026-12-28
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-28T23:59:30Z] — Parked reference corrections; audit report moved to the sprint folder
+*   **Item changed:** `P1-M1-S01_audit_payload.md` v0.5 → v0.6; `P1-M1-S01_comprehension_grid.md` v1.2 → v1.3; `P1-M1-S01_audit_report.md` moved from `docs/auditor/` to `docs/sprints/active/P1-M1-S01/`
+*   **Description:** Three items from the latest review, all parked since 2026-12-22. (1) The audit payload template still cited "`P1-M1-S01_spec.md` v0.7, `P1-M1-S01_spec_audit.md` v0.6" in its header, §3 and §5, even though both were approved to v1.0 at G1 on 2026-12-22; all three updated to v1.0. (2) The comprehension grid's R3 and R4 rows said "Yes (draft)"; v1.2 (2026-12-22) had already updated the versions they cite to the G1-approved spec v1.0 / audit spec v1.0 but left the stale "(draft)" status text — corrected to "Yes". (3) `P1-M1-S01_audit_report.md` lived in `docs/auditor/`, which `repo-structure-proposal.md`'s tree and `06_AI_SDLC_Development_Build_Phase.md` §1 use for templates only (`11_sprint_spec_audit_template.md`, `13_sprint_audit_report_template.md`); every other per-sprint instance (spec, spec audit, comprehension grid, changelog, evidence) already lives under `docs/sprints/active/P1-M1-S01/`. Moved the report there to match; the PM-Context 2026-12-28 row's path reference updated accordingly. **Not in scope of this entry** (noted, not fixed): `docs/auditor/` also still holds separately-created copies of `P1-M1-S01_spec.md`, `P1-M1-S01_spec_audit.md` and `P1-M1-S01_audit_payload.md` alongside the templates — the same placement question applies to them but wasn't raised in this review.
+*   **Reason:** Clear the three items parked 2026-12-22 and keep per-sprint artifacts in one consistent location, as the repo structure proposal intends.
+*   **Approved by:** reddybvr — PM / Engineering Lead
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-29T00:05:00Z] — Correction to G6 decision entry
+*   **Item changed:** Change log only (entry 2026-12-28T23:59:00Z); no document or code changed
+*   **Description:** (1) **M1 exit checks.** Step 8 overstated them. P1-M1-S01 is not the harness sprint (spec Part 1, out of scope: "Evaluation harness runner and reports (later M1 sprint)"). U12 ("tests exist before coding") is **partly met** — golden data v1 and its validator exist; the harness runner does not yet. U13 ("coding agent can read but not change golden data") is met by the **interim control** only (grid R2); automated proof is a later M1 sprint. M1 is not closed; the G6 PASS covers this sprint only. (2) **G6 same-day exception.** G6 was decided on 2026-12-28, the same day as the F05 self-check, the G5 human-approver sign-off and the late G2 sign-off: exception to compensating control (2), 16_PM-Context §2. (3) **Exception count.** The sprint's disclosed gate-timing exceptions are G1 (same day, 2026-12-22), G2 (late, 2026-12-28), G4 (same day, 2026-12-26) and G6 (same day, 2026-12-28); none involved schema, PII, security or guardrail impact. The G6 PASS decision stands.
+*   **Reason:** Keep the G6 evidence accurate about milestone scope and gate timing (06_AI_SDLC §12).
+*   **Approved by:** reddybvr — PM / Engineering Lead
 *   **Related Session/Task:** S0 T0
 ---

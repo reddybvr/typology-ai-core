@@ -2,6 +2,7 @@
 # Active Sprint Session Execution Registry (Sprint P1-M1-S01 — P1-M1-S01_spec)
 
 **Current Task Focus:** Split 4: Evidence, Session 5 — WBS 5: Validator Evidence Output (all WBS items in this sprint now Done)
+**Gate 2 (Plan) Sign-off:** reddybvr — Engineering Lead, 2026-12-28, late sign-off against this register as executed (`P1-M1-S01_changelog.md` 2026-12-28T23:55:00Z; closes PM02/F08)
 **Gate 4 Base Hash:** `b9cdf63b6c31cf1050f89b33aac45b870d1d120d` (HEAD before WBS 1's commit)
 **Baseline after WBS 1:** `pytest -q` `13` passed | `mypy --strict src/` not configured (CLAUDE.md §8) | `git ls-tree` `129`
 **Suite Tally (Net-New Arithmetic):** `<BASE>` baseline + `<DELTA>` net-new = `<TARGET>`

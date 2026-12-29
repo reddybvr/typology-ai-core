@@ -3,8 +3,8 @@
 **Purpose of this document:** A single working reference for the project manager — the architectural decisions already resolved, the open questions still outstanding, the C-suite pressure points to expect, and the governance frameworks needing alignment.
 
 **Document type:** PM Context
-**Version:** 2.0
-**Last updated:** 2026-12-22
+**Version:** 2.1
+**Last updated:** 2026-12-28
 **Owner:** PM
 **Depends on / cross-referenced by:** Project Charter, Project Initiation Document, MVP Definition, Project Playbook, High-Level Design V2, AI SDLC Build Phase
 
@@ -20,6 +20,7 @@ The decisions recorded in version 0.2 were developed through internal working re
 
 | **Date** | **Doc changed** | **Section** | **Change** | **Updated by** |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-28 | sprint P1-M1-S01 changelog; `.claude/memory.md`; evidence (`P1-M1-S01_label_selfcheck.md`); `docs/sprints/active/P1-M1-S01/P1-M1-S01_audit_report.md` | G2; G4; G5 | Gate G2 (Plan) signed late on 2026-12-28 — after Session 1 had already run (2026-12-23) and after G5 (2026-12-26); recorded as a known late gate, not independently verified by the G5 auditor (`P1-M1-S01_changelog.md` 2026-12-28T23:55:00Z; finding PM02). Gate G4 (Stage 4 Evaluation) passed 2026-12-26: build-phase checklist drafted and approved same day — **exception to compensating control (2)** noted retroactively on 2026-12-28 (not recorded as an exception at the time). Gate G5 (Independent Audit) outcome: **PASS WITH CONDITIONS** (98/100; one open finding, P1-M1-S01-F05 — AML SME self-check on criterion 6 not recorded on a separate day from authoring, raised in a corrected report after the PM queried criterion 6). F05's condition resolved 2026-12-28 by an AML SME self-check (`P1-M1-S01_label_selfcheck.md`): 0 discrepancies across all 20 labels, independently confirming the auditor's dimension 08 re-derivation. Audit report's human-approver row signed (reddybvr, 2026-12-28) | PM |
 | 2026-12-22 | sprint P1-M1-S01 (spec, spec audit, grid, changelog) | G1 | P1-M1-S01 G1 passed: spec v1.0 and spec audit v1.0 approved by the PM / Engineering Lead and AML SME (single-person sign-off, §2); ADR-001 v0.3 approved 2026-12-21; grid v1.2 (v1.1 review row signed). **Exception to compensating control (2):** signed on the same day as the spec v0.7 / audit spec v0.6 reference corrections (no criterion, weight or threshold changed); recorded in the P1-M1-S01 changelog for the G5 auditor | PM |
 | 2026-12-22 | PM Context (change log); sprint P1-M1-S01 changelog, evidence (golden_v1_pr.md) | Branch protection — correction | Correction: the `master` branch-protection setting "PR required, 0 approvals" was **decided** on 2026-12-18 (row below) but **applied** on 2026-12-22, before PR #4 was merged (`required_approving_review_count: 0`, `require_code_owner_reviews: false`; evidence `P1-M1-S01_golden_v1_pr.md`). A pull request was required throughout, so the traceability control held. Spec criterion 9 and grid R2 and R8 keep the 2026-12-18 decision date; the P1-M1-S01 changelog records this correction. The 2026-12-18 row is left as history | PM |
 | 2026-12-21 | evaluation/golden/v1/ (file moved); ADR-001 §6; sprint P1-M1-S01 spec (criterion 10), spec audit (dimension 05), evidence (golden_v1_pr.md, pii_review.md) | F01; G1 prep | Finding P1-M1-S01-F01 closed: AML SME moved and committed `golden_v1.csv` from `evaluation/golden_v1/v1/` to `evaluation/golden/v1/` (commit `6d1550f`), matching spec Part 4.1. ADR-001 approved (v0.3): single-person sign-off recorded for reddybvr, 2026-12-21; stale "independent co-signer" wording in spec criterion 10 and audit-spec dimension 05 corrected to match. G1 sign-off on the spec and audit spec themselves still pending | PM |

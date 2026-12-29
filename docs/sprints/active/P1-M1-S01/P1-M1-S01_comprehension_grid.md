@@ -2,9 +2,11 @@
 
 **Project:** Typology AI Core
 **Template:** 10_comprehension_grid.md (v1.0)
-**Version:** 1.2
-**Last updated:** 2026-12-22
+**Version:** 1.3
+**Last updated:** 2026-12-28
 **Status:** Signed — G0 passed 2026-12-20 (v1.0). v1.1 corrects references after G0; the readiness outcome is unchanged (`P1-M1-S01_changelog.md`, 2026-12-22)
+
+**Changes in v1.3 (2026-12-28):** R3 and R4's "Yes (draft)" corrected to "Yes" — v1.2 updated the cited versions to the G1-approved spec v1.0 / audit spec v1.0 but left the stale "(draft)" status text in place.
 
 **Changes in v1.2 (2026-12-22):** R3, R4 and U8 updated to the G1-approved versions (spec v1.0, audit spec v1.0); v1.1 review row signed.
 
@@ -32,8 +34,8 @@
 | :--- | :--- | :--- | :--- | :--- |
 | R1 | Golden alerts for this feature received from the AML SME: input, expected disposition, expected reason, rule tested | MVP §4 (M1), §7; PID §5 | Yes | `golden_v1.csv` (20 alerts) drafted in Stage 1 by the strategic AI; all labels approved by the AML SME 2026-12-17; committed by the AML SME and merged to `develop` via PR #3 (2026-12-19), then separately merged to `master` via PR #4 (`feature-repo-structure` → `master`, merge commit `db8c8f6a81b50bef55093cc9896e8eadbdc584bc`, 2026-12-22) (`P1-M1-S01/evidence/P1-M1-S01_golden_v1_pr.md`). Moved to `evaluation/golden/v1/golden_v1.csv` on 2026-12-21 (commit `6d1550f`; audit dry-run finding F01 closed). `.DS_Store` removal (F05) done. `golden_candidates.csv` is not golden data and is out of `evaluation/golden/`. |
 | R2 | The coding agent can read but not change the golden data | MVP §4 (M1) | Yes — interim control accepted | Full automated proof is a later M1 sprint. For P1-M1-S01: golden files authored by the AML SME and merged only through a pull request (branch protection on `master`: PR required, 0 approvals, 2026-12-18); protected paths in `.claude/settings.json` (repo-structure-proposal §4 #7). Accepted by AML SME 2026-12-17 (U2). |
-| R3 | Sprint specification written, with functional and non-functional acceptance criteria | 06_AI_SDLC §2 | Yes (draft) | `P1-M1-S01_spec.md` v1.0 (approved at G1, 2026-12-22) |
-| R4 | Sprint audit specification written before the coding agent sees the implementation | 06_AI_SDLC §2 | Yes (draft) | `P1-M1-S01_spec_audit.md` v1.0 (approved at G1, 2026-12-22) |
+| R3 | Sprint specification written, with functional and non-functional acceptance criteria | 06_AI_SDLC §2 | Yes | `P1-M1-S01_spec.md` v1.0 (approved at G1, 2026-12-22) |
+| R4 | Sprint audit specification written before the coding agent sees the implementation | 06_AI_SDLC §2 | Yes | `P1-M1-S01_spec_audit.md` v1.0 (approved at G1, 2026-12-22) |
 | R5 | Evaluation harness (golden dataset, test fixtures) drafted or co-reviewed with the specifications, not after coding | 06_AI_SDLC §2 | Yes | Golden format, coverage plan and invalid-case fixtures defined in spec Part 4 |
 | R6 | Lessons Learned Register reviewed; lessons applied are listed in Part 2 | 15_lessons_learned_register | Yes | v1.3 reviewed; M0-L1 to M0-L3 applied (rows L-1 to L-3 below) |
 | R7 | Previous sprint's retrospective held | 06_AI_SDLC §8 | N/A — with reason | First sprint of Phase 1. The M0 milestone retrospective was held (G1 Vision Decoupling Retrospective §M0, 2026-11-26). |
