@@ -2,13 +2,15 @@
 
 **Project:** Typology AI Core
 **Template:** 14_sprint_retrospective_template.md (v2.0)
-**Version:** 0.3 (draft for G7 review)
+**Version:** 1.0
 **Last updated:** 2026-12-31
+
+**Changes in v1.0 (2026-12-31):** approved at G7; Part 3 signed.
 
 **Changes in v0.3 (2026-12-31):** lesson L1 retitled and its corrective action changed to match the replacement of compensating control (2) by a review note (16_PM-Context §2, 2026-12-31). Part 3 G7 sign-off no longer needs a different day; it needs a review note.
 
 **Changes in v0.2 (2026-12-31):** lesson L4 category changed from "Recurring audit finding" to "Governance / guardrail gap" (it occurred in one sprint only).
-**Status:** Draft — not approved
+**Status:** Approved (G7), 2026-12-31
 
 ---
 
@@ -147,7 +149,7 @@
 ## Part 3 — Sprint close checks (Gate G7, AI SDLC §16)
 
 *   **Retrospective held (this document):** Yes, on approval of this draft
-*   **Lessons logged in the Lessons Learned Register:** Yes — L1–L5 added in `15_lessons_learned_register.md` v1.4 (2026-12-31), on commit
+*   **Lessons logged in the Lessons Learned Register:** Yes — L1–L5 added in `15_lessons_learned_register.md` v1.4 (2026-12-31)
 *   **Change log reconciled (AI SDLC §12):** Yes — v1.10; no open items. Add a G7 entry when this is signed.
-*   **PM (G7 approver):** [Name] — [Date]
-*   **Review note (16_PM-Context §2, control (2)):** [What was checked and what was found]
+*   **PM (G7 approver):** reddybvr — 2026-12-31
+*   **Review note (16_PM-Context §2, control (2)):** Part 1 answers checked against the cited changelog v1.10 entries; L1–L5 match register v1.4; changelog has no open items. No gaps.
