@@ -1,8 +1,8 @@
 # P1-M1-S01 — Sprint Change Log
 
 **Template:** 12_sprint_changelog_template.md (v2.0)
-**Version:** 1.10
-**Last updated:** 2026-12-29
+**Version:** 1.11
+**Last updated:** 2026-12-31
 
 Records changes after approval (G0 for the comprehension grid, G1 for the specification and audit specification) and process notes that bear on this sprint's audit. Entries are in time order (UTC). Entries are never edited after they are written; a correction is a new entry.
 
@@ -168,5 +168,13 @@ Records changes after approval (G0 for the comprehension grid, G1 for the specif
 *   **Description:** (1) **M1 exit checks.** Step 8 overstated them. P1-M1-S01 is not the harness sprint (spec Part 1, out of scope: "Evaluation harness runner and reports (later M1 sprint)"). U12 ("tests exist before coding") is **partly met** — golden data v1 and its validator exist; the harness runner does not yet. U13 ("coding agent can read but not change golden data") is met by the **interim control** only (grid R2); automated proof is a later M1 sprint. M1 is not closed; the G6 PASS covers this sprint only. (2) **G6 same-day exception.** G6 was decided on 2026-12-28, the same day as the F05 self-check, the G5 human-approver sign-off and the late G2 sign-off: exception to compensating control (2), 16_PM-Context §2. (3) **Exception count.** The sprint's disclosed gate-timing exceptions are G1 (same day, 2026-12-22), G2 (late, 2026-12-28), G4 (same day, 2026-12-26) and G6 (same day, 2026-12-28); none involved schema, PII, security or guardrail impact. The G6 PASS decision stands.
 *   **Reason:** Keep the G6 evidence accurate about milestone scope and gate timing (06_AI_SDLC §12).
 *   **Approved by:** reddybvr — PM / Engineering Lead
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-31T00:00:00Z] — Gate G7 (Sprint Retrospective) passed
+*   **Item changed:** `P1-M1-S01_retrospective.md` v0.3 → v1.0 (approved); `15_lessons_learned_register.md` v1.3 → v1.4 (lessons P1-M1-S01-L1 to L5 added); `16_PM-Context.md` v2.1 → v2.2 (compensating control (2) replaced by a per-gate review note)
+*   **Description:** Gate G7 (`06_AI_SDLC_Development_Build_Phase.md` §1: "Retrospective held, lessons logged") passed. The retrospective (Part 1) answered six questions on specification quality, agent performance, human gates, evaluation coverage, audit findings and rework, each with cited evidence. Part 2 produced five lessons (L1–L5), logged in the register the same day. The most significant lesson, L1, led to a standing-control change: compensating control (2) ("each gate is signed on a different day from the work it approves") is replaced by a one-line review note per gate sign-off, recorded in `16_PM-Context.md` §2 (2026-12-31 row) — the different-day rule had been broken at G1, G2, G4 and G6 in this sprint, none with schema, PII, security or guardrail impact. Part 3 sign-off: retrospective held; lessons logged; change log reconciled (no open items); PM (G7 approver) reddybvr, 2026-12-31; review note: "Part 1 answers checked against the cited changelog v1.10 entries; L1–L5 match register v1.4; changelog has no open items. No gaps."
+*   **Reason:** `07_stage_gates_and_remediation.md` requires G7 to be evidenced by a held retrospective with lessons logged and the change log reconciled before the sprint closes.
+*   **Approved by:** reddybvr — PM (G7 approver, `07_stage_gates_and_remediation.md`), 2026-12-31
 *   **Related Session/Task:** S0 T0
 ---
