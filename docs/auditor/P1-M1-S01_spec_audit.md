@@ -2,11 +2,13 @@
 
 **Project:** Typology AI Core
 **Template:** 11_sprint_spec_audit_template.md (v1.0)
-**Version:** 0.6 (draft for G1 review)
+**Version:** 1.0
 **Last updated:** 2026-12-22
-**Status:** Draft — not approved
+**Status:** Approved — G1 passed 2026-12-22
 
 Fixed before the coding agent sees the implementation, so the criteria cannot move after the solution exists (06_AI_SDLC §2). Any change after G1 approval is recorded in `P1-M1-S01_changelog.md`.
+
+**Changes in v1.0 (2026-12-22):** approved at G1; no content change from v0.6. Criteria are now fixed; any change is recorded in `P1-M1-S01_changelog.md`. Signed on the same day as the v0.7 / v0.6 reference corrections: exception to compensating control (2), recorded in `P1-M1-S01_changelog.md` (2026-12-22) and 16_PM-Context v2.0.
 
 **Changes in v0.6 (2026-12-22):** dimension 05 wording aligned with the ADR-001 v0.3 approval (single-person sign-off, no independent co-signer; 2026-12-21); Part 4 reference updated to repo-structure-proposal v0.6.
 
@@ -99,4 +101,4 @@ Possible outcomes: **PASS | PASS WITH CONDITIONS | FAIL**
 
 | Role | Name | Date |
 | :--- | :--- | :--- |
-| Engineering Lead and AML SME (one person; single-person sign-off, accepted risk (16_PM-Context §2)) | | |
+| Engineering Lead and AML SME (one person; single-person sign-off, accepted risk (16_PM-Context §2)) | reddybvr | 2026-12-22 |

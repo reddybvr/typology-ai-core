@@ -3,7 +3,7 @@ name: sprint-start
 description: Scaffold a new sprint's starting artifacts (spec, audit spec, comprehension grid) at Stage 1 / Gate G0-G1 of the AI SDLC.
 ---
 
-Given a Sprint ID (format `P<phase>-S<sprint>`, e.g. `P1-S03`):
+Given a Sprint ID (format `P<phase>-M<milestone>-S<sprint>`, e.g. `P1-M1-S03`):
 
 1. Confirm the Sprint ID and which milestone it belongs to
    (see `docs/code_builder/03_MVP-build.md` for milestones M0–M5).

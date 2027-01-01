@@ -2,11 +2,13 @@
 
 **Project:** Typology AI Core
 **Template:** 17_sprint_spec_template.md (v1.0)
-**Version:** 0.7 (draft for G1 review)
+**Version:** 1.0
 **Last updated:** 2026-12-22
-**Status:** Draft — not approved
+**Status:** Approved — G1 passed 2026-12-22
 
 Written before the coding agent sees any implementation (06_AI_SDLC §2). Any change after G1 approval is recorded in `P1-M1-S01_changelog.md` (12_sprint_changelog_template.md).
+
+**Changes in v1.0 (2026-12-22):** approved at G1; no content change from v0.7. Signed on the same day as the v0.7 / v0.6 reference corrections: exception to compensating control (2), recorded in `P1-M1-S01_changelog.md` (2026-12-22) and 16_PM-Context v2.0.
 
 **Changes in v0.7 (2026-12-22):** criterion 10 wording aligned with the ADR-001 v0.3 approval (single-person sign-off, no independent co-signer; 2026-12-21); Part 1 reference updated to repo-structure-proposal v0.6; version header corrected (the v0.6 note was added without a header change); v0.5 note wording corrected; notes put in newest-first order.
 
@@ -170,4 +172,4 @@ Missing column · extra column · columns out of order · duplicate `alert_id` �
 
 | Role | Name | Date |
 | :--- | :--- | :--- |
-| Engineering Lead and AML SME (one person; single-person sign-off, accepted risk (16_PM-Context §2)) | | |
+| Engineering Lead and AML SME (one person; single-person sign-off, accepted risk (16_PM-Context §2)) | reddybvr | 2026-12-22 |

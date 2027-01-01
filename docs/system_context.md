@@ -1,7 +1,7 @@
 # System Context — Typology AI Core
 
-**Version:** 0.1 (draft for review)
-**Last updated:** 2026-11-16
+**Version:** 0.2 (draft for review)
+**Last updated:** 2026-12-25
 **Owner:** PM
 
 ## Role
@@ -36,7 +36,7 @@ public sanctions files. Out of scope: Kafka, pgvector/RAG, Langfuse/OpenTelemetr
 - Project docs in this folder. PM-Context.md is the source of truth for shared facts and decisions.
 - Process: AI_SDLC_Development_Build_Phase.md, stage_gates_and_remediation.md,
   build_phase_checklist.md, definition_of_done.md, lessons_learned_register.md and the sprint templates.
-- Sprint IDs: P<phase>-S<sprint> (e.g. P1-S03); files named <SprintID>_<artifact>.md.
+- Sprint IDs: P<phase>-M<milestone>-S<sprint> (e.g. P1-M1-S03); files named <SprintID>_<artifact>.md.
 
 ## Working rules
 - Ground every statement in the project documents and cite the file and section.

@@ -1,7 +1,9 @@
-# G1 — Vision Decoupling Retrospective
+# P1 — Milestone Retrospective
 
-**Version:** 0.4 (draft)
-**Last updated:** 2026-12-20
+**Version:** 0.5 (draft)
+**Last updated:** 2026-12-31
+**Formerly:** `G1_Vision_Decoupling_Retrospective.md` (renamed 2026-12-31, commit `8334b6c`); references to "G1 Vision Decoupling Retrospective" in earlier documents and change-log rows mean this file
+**Changes in v0.5 (2026-12-31):** renamed ("G1" clashed with sprint gate G1; the file covers Phase 1 milestones); M1 status row updated for the P1-M1-S01 close
 **Owner:** PM
 **Status:** Living document — one section added per milestone
 **Depends on / cross-referenced by:** 03_MVP-build §4; 02_Project-Initiation §6; 16_PM-Context §0, §1.6; 15_lessons_learned_register.md
@@ -19,7 +21,7 @@ Status key: **Met** · **Fixed** (corrected, with date) · **Missing**
 | Milestone | Scope (03_MVP-build §4) | Status | Open gaps | Section |
 |---|---|---|---|---|
 | M0 — Alignment Gate | Build decisions settled | Decisions recorded; signed off (2026-11-26) | — | §M0 |
-| M1 — Evaluation Harness First | Golden alerts and harness before each feature | In progress — P1-M1-S01 G0 passed (2026-12-20) | Golden-data protection and evaluation-harness sprints to follow | — |
+| M1 — Evaluation Harness First | Golden alerts and harness before each feature | In progress — P1-M1-S01 closed (G8, 2026-12-31): golden data v1 and validator delivered | Evaluation harness runner; golden-data protection (`MANIFEST.sha256`, import-linter, CODEOWNERS) | — |
 | M2 — Foundation | Batch pickup, AlertState, LangGraph, PostgreSQL, traces | Not started | — | — |
 | M3 — Evidence | Playbooks, evidence hash, completeness check | Not started | — | — |
 | M4 — Secure Enclave | Match results, tokenization, KMS controls | Not started | — | — |

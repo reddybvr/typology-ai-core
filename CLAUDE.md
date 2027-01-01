@@ -1,5 +1,5 @@
 # CLAUDE.md — Typology AI Core
-**Version:** 0.2  **Last updated:** 2026-11-17  **Owner:** Engineering Lead
+**Version:** 0.3  **Last updated:** 2026-12-24  **Owner:** Engineering Lead
 
 ## 1. What this repository is
 Typology AI Core is an agentic AI system that automates first-level (L1) AML alert research: gathering evidence through fixed playbooks, screening watchlists inside a Secure Enclave, scoring risk, and assigning every alert a disposition (False Positive, Medium, or Escalate) through fixed, versioned rules — never model judgment.
@@ -36,7 +36,7 @@ Ask before touching (elevated concurrence, per AI SDLC §3): `services/enclave/*
 ## 5. How a session runs
 PLAN → CONCUR → ACT → VERIFY → COMMIT → EVIDENCE (`06_AI_SDLC_Development_Build_Phase.md` §4):
 1. **PLAN** — propose files, design changes, dependencies, tests and steps.
-2. **CONCUR** — where a review gate applies (set at session-planning time: Auto-approved / Standard / Elevated), the reviewer approves or adjusts the plan before ACT.
+2. **CONCUR** — where a review gate applies (set at session-planning time: Auto-approved / Standard / Elevated), the reviewer approves or adjusts the plan before ACT. Record the CONCUR (approver, date, approved plan) in the Session Register before ACT.
 3. **ACT** — implement only the approved session scope.
 4. **VERIFY** — unit, integration, static/security and applicable AI-specific tests.
 5. **COMMIT** — only after VERIFY passes; one commit per session (or WBS task).
@@ -45,8 +45,8 @@ PLAN → CONCUR → ACT → VERIFY → COMMIT → EVIDENCE (`06_AI_SDLC_Developm
 **Stop-and-re-classify rule (§3):** if schema, API-contract, PII, security or permission impact appears mid-build on a session planned as Auto-approved, stop and get it re-classified (to Standard or Elevated) before ACT continues. Log the re-classification in the sprint change log.
 
 ## 6. Commit message format
-`P<phase>-S<sprint> S<session> T<task>: <summary>`, e.g. `P1-S01 S1 T2: add Secure Enclave screening port`.
-Sprint numbers restart at `S01` each phase. One commit per session or WBS task — don't batch unrelated tasks into a single commit message.
+`P<phase>-M<milestone>-S<sprint> S<session> T<task>: <summary>`, e.g. `P1-M1-S01 S1 T2: add Secure Enclave screening port`.
+Sprint numbers restart at `S01` each milestone. One commit per session or WBS task — don't batch unrelated tasks into a single commit message. Commits outside a coding session use S0 T0 (e.g. `P1-M1-S01 S0 T0: ...`).
 
 ## 7. Data rules
 - Synthetic / de-identified data only outside the Secure Enclave.
