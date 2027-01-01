@@ -2,9 +2,11 @@
 
 **Project:** Typology AI Core
 **Template:** 18_sprint_handshake_template.md (v1.0)
-**Version:** 1.0
+**Version:** 1.1
 **Last updated:** 2026-12-31
 **Status:** Signed (G8), 2026-12-31
+
+**Changes in v1.1 (2026-12-31):** Part 1 (WBS 4 row, note) and Part 2 replaced with the reviewed text. The signed v1.0 (commit `8334b6c`) carried an earlier draft's AC 4 deferral, which contradicted its own Part 3 and review note; AC 4's boundary-value clause is a manual check by design, so nothing is deferred. Sign-off and review note unchanged.
 
 Every item of sprint work is either confirmed done, or explicitly handed off to the next sprint — nothing is silently dropped (AI SDLC §9).
 
@@ -30,8 +32,10 @@ One row per WBS task / session item from the Session Register (`.claude/memory.m
 | WBS 1 — Pydantic schema and validator models (Session 1, `S1 T1`) | Done | — | — |
 | WBS 2 — Loader and leakage prevention, AC 5 (Session 2, `S1 T2`) | Done | — | — |
 | WBS 3 — Invalid-case fixtures and unit tests, AC 7 (Session 3, `S1 T3`) | Done | — | — |
-| WBS 4 — Golden data v1 verification, AC 1, 2, 4 (Session 4, `S1 T4`) | Done, with one clause not automated (see Part 2) | Scope change — AC 4's boundary-value clause was left out of the automated check at CONCUR (Session Register, WBS 4 note) | Next M1 sprint (ID set at its G0) |
+| WBS 4 — Golden data v1 verification, AC 1, 2, 4 (Session 4, `S1 T4`) | Done | — | — |
 | WBS 5 — Validator evidence output (Session 5, `S1 T5`) | Done | — | — |
+
+**Note on WBS 4 / AC 4:** AC 4's boundary-value clause is checked manually, by design, not by code: spec Part 4.4 does not list discrete boundary values, so automating it would mean inventing a list (`evidence/P1-M1-S01_wbs4_golden_v1_verification.md`, "Not covered, by design"). The boundary rows G-010 (match_score 0.70), G-015 (risk_score 0.30) and G-016 (risk_score 0.70) were re-checked with 0 discrepancies (`evidence/P1-M1-S01_label_selfcheck.md`). Nothing is deferred.
 
 **Out of scope by design** (spec Part 1), listed so nothing is silently dropped; none is a deferral of this sprint's work:
 
@@ -46,12 +50,8 @@ One row per WBS task / session item from the Session Register (`.claude/memory.m
 
 ## Part 2 — Deferred item detail
 
-## Deferred: Automated check for AC 4's boundary-value clause
-*   **Original sprint:** P1-M1-S01 (WBS 4)
-*   **Reason deferred:** Scope change at WBS 4 CONCUR (Engineering Lead, 2026-12-25): the automated coverage check covers AC 4's routing-rule and fail-safe clauses only; the boundary-value clause ("each boundary value in Part 4.4 has 1 alert") was "explicitly out of scope — not automated, not fabricated" (Session Register, WBS 4 note).
-*   **Work already done (if any):** The coverage check in `evaluation/harness/validate_golden.py` and `tests/unit/test_golden_v1_file.py` checks the two other AC 4 clauses against `golden_v1.csv`. The G5 auditor rated dimension 01 PASS ("coverage met") and re-derived all 20 labels; the self-check (`P1-M1-S01_label_selfcheck.md`) found 0 discrepancies. No separate evidence record names the boundary-value check.
-*   **What the next sprint needs to know to resume:** Add a test that maps each boundary value in spec Part 4.4 to at least one `alert_id` in `golden_v1.csv` and fails if any is missing. `evaluation/golden/**` is deny-listed (CLAUDE.md §4), so the test reads the file and never changes it. Fits naturally with the harness-runner sprint.
-*   **Carried to:** Next M1 sprint (ID set at its G0)
+None. No WBS item or acceptance criterion of this sprint is deferred (Part 1).
+
 ---
 
 ## Part 3 — Sign-off (Gate G8)
