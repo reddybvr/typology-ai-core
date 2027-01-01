@@ -1,7 +1,7 @@
 # P1-M1-S01 — Sprint Change Log
 
 **Template:** 12_sprint_changelog_template.md (v2.0)
-**Version:** 1.11
+**Version:** 1.12
 **Last updated:** 2026-12-31
 
 Records changes after approval (G0 for the comprehension grid, G1 for the specification and audit specification) and process notes that bear on this sprint's audit. Entries are in time order (UTC). Entries are never edited after they are written; a correction is a new entry.
@@ -176,5 +176,13 @@ Records changes after approval (G0 for the comprehension grid, G1 for the specif
 *   **Description:** Gate G7 (`06_AI_SDLC_Development_Build_Phase.md` §1: "Retrospective held, lessons logged") passed. The retrospective (Part 1) answered six questions on specification quality, agent performance, human gates, evaluation coverage, audit findings and rework, each with cited evidence. Part 2 produced five lessons (L1–L5), logged in the register the same day. The most significant lesson, L1, led to a standing-control change: compensating control (2) ("each gate is signed on a different day from the work it approves") is replaced by a one-line review note per gate sign-off, recorded in `16_PM-Context.md` §2 (2026-12-31 row) — the different-day rule had been broken at G1, G2, G4 and G6 in this sprint, none with schema, PII, security or guardrail impact. Part 3 sign-off: retrospective held; lessons logged; change log reconciled (no open items); PM (G7 approver) reddybvr, 2026-12-31; review note: "Part 1 answers checked against the cited changelog v1.10 entries; L1–L5 match register v1.4; changelog has no open items. No gaps."
 *   **Reason:** `07_stage_gates_and_remediation.md` requires G7 to be evidenced by a held retrospective with lessons logged and the change log reconciled before the sprint closes.
 *   **Approved by:** reddybvr — PM (G7 approver, `07_stage_gates_and_remediation.md`), 2026-12-31
+*   **Related Session/Task:** S0 T0
+---
+
+## [2026-12-31T00:00:01Z] — Gate G8 (Handshake) passed; sprint closed
+*   **Item changed:** `P1-M1-S01_handshake.md` v1.0 (new, signed); `16_PM-Context.md` v2.2 → v2.3 (G6/G7/G8 row); `G1_Vision_Decoupling_Retrospective.md` v0.4 → v0.5 (M1 status row)
+*   **Description:** Gate G8 (`07_stage_gates_and_remediation.md`) passed. All five WBS items in the Session Register are Done. One clause is handed off: the automated check for AC 4's boundary-value clause, left out at the WBS 4 CONCUR (2026-12-25), goes to the next M1 sprint (handshake Part 2). Items out of scope by design (spec Part 1) are listed in the handshake with their receiving milestone. No deferral-related lesson was raised. Review note: "WBS 1–5 checked against the Session Register and evidence/wbs1–5 records; AC 4 boundary clause confirmed manual by design (wbs4 record, label self-check G-010/G-015/G-016); out-of-scope items match spec Part 1. No gaps." After this entry the sprint folder moves unchanged to `docs/sprints/closed/P1-M1-S01/`.
+*   **Reason:** `07_stage_gates_and_remediation.md` requires every item to be confirmed done or handed off before the sprint closes and the next sprint's G0 starts.
+*   **Approved by:** reddybvr — Sprint team (G8), 2026-12-31
 *   **Related Session/Task:** S0 T0
 ---

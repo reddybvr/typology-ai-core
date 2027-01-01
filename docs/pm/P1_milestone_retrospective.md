@@ -1,7 +1,7 @@
 # G1 — Vision Decoupling Retrospective
 
-**Version:** 0.4 (draft)
-**Last updated:** 2026-12-20
+**Version:** 0.5 (draft)
+**Last updated:** 2026-12-31
 **Owner:** PM
 **Status:** Living document — one section added per milestone
 **Depends on / cross-referenced by:** 03_MVP-build §4; 02_Project-Initiation §6; 16_PM-Context §0, §1.6; 15_lessons_learned_register.md
@@ -19,7 +19,7 @@ Status key: **Met** · **Fixed** (corrected, with date) · **Missing**
 | Milestone | Scope (03_MVP-build §4) | Status | Open gaps | Section |
 |---|---|---|---|---|
 | M0 — Alignment Gate | Build decisions settled | Decisions recorded; signed off (2026-11-26) | — | §M0 |
-| M1 — Evaluation Harness First | Golden alerts and harness before each feature | In progress — P1-M1-S01 G0 passed (2026-12-20) | Golden-data protection and evaluation-harness sprints to follow | — |
+| M1 — Evaluation Harness First | Golden alerts and harness before each feature | In progress — P1-M1-S01 closed (G8, 2026-12-31): golden data v1 and validator delivered | Evaluation harness runner; golden-data protection (`MANIFEST.sha256`, import-linter, CODEOWNERS); AC 4 boundary-value check (P1-M1-S01 handshake) | — |
 | M2 — Foundation | Batch pickup, AlertState, LangGraph, PostgreSQL, traces | Not started | — | — |
 | M3 — Evidence | Playbooks, evidence hash, completeness check | Not started | — | — |
 | M4 — Secure Enclave | Match results, tokenization, KMS controls | Not started | — | — |
