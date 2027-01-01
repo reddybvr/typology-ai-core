@@ -1,5 +1,5 @@
 # CLAUDE.md — Typology AI Core
-**Version:** 0.3  **Last updated:** 2026-12-24  **Owner:** Engineering Lead
+**Version:** 0.4  **Last updated:** 2027-01-01  **Owner:** Engineering Lead
 
 ## 1. What this repository is
 Typology AI Core is an agentic AI system that automates first-level (L1) AML alert research: gathering evidence through fixed playbooks, screening watchlists inside a Secure Enclave, scoring risk, and assigning every alert a disposition (False Positive, Medium, or Escalate) through fixed, versioned rules — never model judgment.
@@ -34,7 +34,7 @@ Must match the `.claude/settings.json` deny list:
 Ask before touching (elevated concurrence, per AI SDLC §3): `services/enclave/**`, `services/relink/**`, `infra/policies/**`, `db/roles/**` — Secure Enclave, PII handling, and permission/role surfaces.
 
 ## 5. How a session runs
-PLAN → CONCUR → ACT → VERIFY → COMMIT → EVIDENCE (`06_AI_SDLC_Development_Build_Phase.md` §4):
+PLAN → CONCUR → ACT → VERIFY → COMMIT → EVIDENCE (`06_AI_SDLC_Development_Build_Phase.md` §4). No session starts before the Session Register (`.claude/memory.md`) is committed for this sprint and Gate G2 is signed.
 1. **PLAN** — propose files, design changes, dependencies, tests and steps.
 2. **CONCUR** — where a review gate applies (set at session-planning time: Auto-approved / Standard / Elevated), the reviewer approves or adjusts the plan before ACT. Record the CONCUR (approver, date, approved plan) in the Session Register before ACT.
 3. **ACT** — implement only the approved session scope.

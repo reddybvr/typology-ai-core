@@ -1,8 +1,8 @@
 # Project README — Typology AI Core
 
 **Status:** Working draft for internal review — this document set is not final or audited until formal sign-off (see Project Charter §13).
-**Version:** 0.5
-**Last updated:** 2026-11-26
+**Version:** 0.6
+**Last updated:** 2026-12-17
 **Owner:** PM
 
 ---
@@ -63,7 +63,7 @@ This project is documented across nineteen numbered files (00–18) plus the ADR
 
 ## Open items to resolve before these documents can be considered final
 
-* Named owners still needed in place of role placeholders (e.g., "Backend/Orchestration Engineer") in each document header, and a named approver for the G6 quality gate (see 07_stage_gates_and_remediation.md).
+* Named owners still needed in place of role placeholders (e.g., "Backend/Orchestration Engineer") in each document header.
 * No dollar figures or baseline metrics (current alert volume, cost per manual review, research time per alert) yet — needed before validation starts.
 * LLM vendor and production risk model sourcing remain open decisions — tracked in pm/16_PM-Context.md §2.
 * Items pending confirmation (batch-job safeguards, prompt-injection tools, Phase 1 KPI target owner, analyst decision log, LLM pinning) — tracked in pm/16_PM-Context.md §2.

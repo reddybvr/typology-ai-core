@@ -2,8 +2,9 @@
 
 **Project:** Typology AI Core
 **Milestone:** M1 — Evaluation Harness First (MVP-build §4)
-**Template version:** 0.5 (draft)
-**Last updated:** 2026-12-21
+**Template version:** 0.6 (draft)
+**Last updated:** 2027-01-01
+**Changes in v0.6 (2027-01-01):** lessons P1-M1-S01-L3, L4 and L5 applied (15_lessons_learned_register v1.4): save every issued report; three finding-ID series; block 2.9 required when the spec names a self-check, and a spec-to-payload check at G1. Block 2.3 commit pattern corrected to `<SprintID> S<n> T<n>:`.
 **Artifact name per sprint:** `<SprintID>_audit_payload.md` (e.g. `P1-M1-S01_audit_payload.md`)
 **Used:** Stage 5 — Independent AI Audit, only after Gate G4 has passed (07_stage_gates). Paste the completed file into a **fresh session** of the independent auditor model (Gemini — a model separate from the builder, 06_AI_SDLC §1, §6).
 **Based on:** 06_AI_SDLC §6 and §10; `11_sprint_spec_audit_template.md`; `13_sprint_audit_report_template.md`; 07_stage_gates.
@@ -19,6 +20,9 @@
 | Section 3.1 / 3.2 | Paste Part 1 and Part 2 of `<SprintID>_spec_audit.md` **verbatim** — do not shorten |
 | Section 3.3 | Paste the current approved ruleset from the spec (e.g. ruleset v0.1, spec Part 4.4) if the sprint touches golden labels; otherwise write "Not applicable" |
 | Section 5 item 3 | Keep the derivation table only if the audit spec includes a label cross-check; otherwise delete it |
+| Spec-to-payload check (at G1) | Map every "How it will be verified" item in the spec to a Section 2 block and a planned evidence file, naming the role that produces it. A self-check named in the spec goes in block 2.9, which is then required (lesson P1-M1-S01-L5) |
+| After the auditor replies | Save each report exactly as issued, as `<SprintID>_audit_report_v<n>.md`, **before** asking follow-up questions. A reissued report is a new file plus a change-log entry, never an overwrite (lesson P1-M1-S01-L3) |
+| Finding IDs | Three series, never reused or renumbered: `<SprintID>-DR-Fnn` (audit dry run), `<SprintID>-Fnn` (G5 auditor; the report's IDs are authoritative), `<SprintID>-PMnn` (raised by the PM outside the audit) (lesson P1-M1-S01-L4) |
 
 Sections 1, 4 and 5 are fixed for every M1 sprint. Change them only by updating this template.
 
@@ -60,8 +64,8 @@ Summarisation levels follow `<SprintID>_spec_audit.md` Part 4.
 === 2.2 SPRINT AUDIT SPECIFICATION — `<SprintID>_spec_audit.md` (full) ===
 [PASTE]
 
-=== 2.3 GIT DIFF — scoped to <SprintID> commits only (commit messages start with `<SprintID>:`) ===
-[PASTE OUTPUT OF: git log --oneline --grep="^<SprintID>:" ; then git diff <first-commit>^..<last-commit>]
+=== 2.3 GIT DIFF — scoped to <SprintID> commits only (commit messages start with `<SprintID> S<n> T<n>:`; `S0 T0` = work outside a session) ===
+[PASTE OUTPUT OF: git log --oneline --grep="^<SprintID> S" ; then git diff <first-commit>^..<last-commit>]
 
 === 2.4 GOLDEN DATA — `evaluation/golden/v<N>/<file>` (full, unmodified) ===
 [PASTE, or "Not applicable — <reason>"]
@@ -78,8 +82,8 @@ Summarisation levels follow `<SprintID>_spec_audit.md` Part 4.
 === 2.8 PII REVIEW RECORD ===
 [PASTE, or "Not applicable — <reason>"]
 
-=== 2.9 SELF-CHECK RECORD (optional) ===
-[PASTE: what was checked, date (different from the work it checks), discrepancies found / resolved — or "Not provided"]
+=== 2.9 SELF-CHECK RECORD (required when the spec names a self-check) ===
+[PASTE: who checked (role), what was checked, date, discrepancies found / resolved — or "Not applicable — the spec names no self-check"]
 
 === 2.10 BUILD-PHASE CHECKLIST — `09_build_phase_checklist.md`, completed at G4 ===
 [PASTE; items not applicable marked N/A with reason]
@@ -125,10 +129,10 @@ Produce the report in exactly this structure (`13_sprint_audit_report_template.m
 2. **Score by dimension:** one row per dimension (01–11): weight, score 0–100, weighted points, PASS / FAIL / UNVERIFIABLE, and the specific evidence (file and line, test name, or output line). Then the total.
 3. **Derivation table** (only if the audit spec requires a label cross-check): one row per golden alert: key inputs, your derived disposition and rule, the labelled disposition and rule, Match / Mismatch.
 4. **Critical-control status:** the four mandatory minimums (Pass / Fail, with evidence) and the six project controls (Applies with result, or N/A confirmed).
-5. **Findings register:** Finding ID (`<SprintID>-F01`, `-F02` …), Severity, Dimension, Description, Evidence Reference, Remediation Required, Status (Open).
+5. **Findings register:** Finding ID (`<SprintID>-F01`, `-F02` …, numbered from F01 for this audit; never reuse dry-run IDs `<SprintID>-DR-Fnn` or PM IDs `<SprintID>-PMnn`), Severity, Dimension, Description, Evidence Reference, Remediation Required, Status (Open).
 6. **Outcome:** overall score; mandatory minimums met (Yes / No); count of unresolved Critical findings; **PASS / PASS WITH CONDITIONS / FAIL**; conditions list or return-to stage.
 7. **Sign-off block** left blank for the human approver (PM / Engineering Lead; single-person sign-off, accepted risk (16_PM-Context §2)).
 
-Do not merge dimensions into one row. Do not soften a FAIL. Once issued, the report is not edited; corrections are new entries cross-referenced in the change log (06_AI_SDLC §10).
+Do not merge dimensions into one row. Do not soften a FAIL. Once issued, the report is not edited; a corrected report is issued as a new version (`_v2`, `_v3` …), and corrections are cross-referenced in the change log (06_AI_SDLC §10).
 
 *** END OF AUDITOR PAYLOAD MANIFEST ***
